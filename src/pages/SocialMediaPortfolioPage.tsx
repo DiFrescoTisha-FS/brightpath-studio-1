@@ -10,6 +10,7 @@ import {
   livingBetterLifeSocialCaseStudy,
 } from '@/data/caseStudies';
 import { PageMeta } from '@/components/PageMeta';
+import { PORTFOLIO_BACKGROUNDS } from '@/config/pageBackgrounds';
 
 type ViewState = 'grid' | 'dale-tiffany-social' | 'living-better-life-social';
 
@@ -53,8 +54,26 @@ export default function SocialMediaPortfolioPage() {
     );
   }
 
+  // Same artwork and treatment as the Portfolio page (see
+  // src/config/pageBackgrounds.ts). No overlays on top of it.
+  const bgImages = theme === 'dark' ? PORTFOLIO_BACKGROUNDS.dark : PORTFOLIO_BACKGROUNDS.light;
+
   return (
-    <div className="min-h-screen bg-background pt-32 pb-16">
+    <>
+      {/* Responsive background images */}
+      <style>{`
+        @media (max-width: 767px) {
+          .social-media-page-bg {
+            background-image: url('${bgImages.mobile}');
+          }
+        }
+        @media (min-width: 768px) {
+          .social-media-page-bg {
+            background-image: url('${bgImages.desktop}');
+          }
+        }
+      `}</style>
+    <div className="social-media-page-bg min-h-screen pt-32 pb-16 bg-cover bg-center bg-no-repeat md:bg-fixed">
       <PageMeta
         title="Social Media Content"
         description="Social media content and strategy work from BrightPath Web Studio — Dale Tiffany luxury lighting, Living Better Life wellness, and more."
@@ -87,5 +106,6 @@ export default function SocialMediaPortfolioPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

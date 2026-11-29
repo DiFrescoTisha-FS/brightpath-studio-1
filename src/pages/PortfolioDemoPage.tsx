@@ -15,18 +15,7 @@ import { useAppStore } from '@/store/appStore';
 import { useParams, useSearchParams } from "react-router-dom";
 import { trackEvent } from '@/utils/analytics';
 import { PageMeta } from '@/components/PageMeta';
-
-// Background images by theme and device
-const BG_IMAGES = {
-  light: {
-    desktop: 'https://res.cloudinary.com/djqw1de3s/image/upload/brightpath/background-images/773F3E3F-CEF6-4DA0-BB15-AC025AEAA336_qhyuw3',
-    mobile: 'https://res.cloudinary.com/djqw1de3s/image/upload/brightpath/background-images/E163A136-43C0-4F7A-A3BC-D9F60A029A6E_nonghd',
-  },
-  dark: {
-    desktop: 'https://res.cloudinary.com/djqw1de3s/image/upload/brightpath/background-images/A8DC3DBB-E83E-4F6D-8BE0-EB82145DF29A_cyrlwi',
-    mobile: 'https://res.cloudinary.com/djqw1de3s/image/upload/brightpath/background-images/786F78DB-EC9D-478E-9F21-52905E7BEB81_rsel8f',
-  },
-};
+import { PORTFOLIO_BACKGROUNDS as BG_IMAGES } from '@/config/pageBackgrounds';
 
 type ViewState = 'grid' | 'dale-tiffany' | 'angel-city' | 'awestruck' | 'bamvsthewrld';
 

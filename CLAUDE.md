@@ -131,7 +131,8 @@ Site:
    (soft 404).
 8. **Site-wide gradient accessibility review.** About 60 legacy-gradient headings remain
    outside the Contact page, and many fail on light surfaces. The plan is under
-   "Surface-based gold".
+   "Surface-based gold". Deferred again by the owner on Nov 29, 2026. For example, the light
+   gold word in the Portfolio and Social Media headings measures about 1.7:1.
 9. **Production ships React's development build** (`NODE_ENV=development` in the Netlify
    environment).
 10. **Image weight.** `public/images` is about 116 MB, mostly unreferenced, and `/case-study`
@@ -154,6 +155,25 @@ Environment:
 Future enhancement:
 
 17. **Newsletter archive** on the website, for past editions of The BrightPath Update.
+
+Case study views (deferred by the owner, Nov 29, 2026, when `/social-media` got the Portfolio
+artwork). They still use the older backgrounds: plain grounds, alternating `bg-muted/30` or
+grey `#273442` bands. There's no approved case-study background to reuse, so each needs its
+own design and visual approval. Keep the dark overlays on the client hero photos: they protect
+the white hero text and don't hide BrightPath artwork.
+
+18. **Dale Tiffany social media case study** (`SocialMediaCaseStudyPage.tsx`). It opens
+    from a `/social-media` card and also has its own prerendered URL,
+    `/portfolio/dale-tiffany-social-media`, via `CaseStudyPage.tsx`.
+19. **Living Better Life social media case study**: the same component, also at
+    `/portfolio/living-better-life-social-media`.
+20. **Web project case study views** (`WebProjectCaseStudyPage.tsx`, `DaleTiffanyCaseStudy.tsx`,
+    opened from `/portfolio`).
+21. **Light-mode subtitle contrast on the Portfolio artwork.** The subtitle
+    (`text-muted-foreground`) measures 4.29–4.40:1 on the light artwork, just under 4.5:1, on
+    both `/portfolio` and `/social-media` (measured Nov 29, 2026). It was 4.76:1 on the old
+    white `/social-media` ground. A fix changes the text colour, so it needs approval. Reusing
+    `.services-body`, as on the About artwork, is the obvious candidate.
 
 ## Project Overview
 Portfolio website for Tisha Di Fresco / BrightPath Web Studio LLC. Built with React + TypeScript + Vite + Tailwind CSS + Framer Motion.
@@ -232,6 +252,9 @@ Portfolio website for Tisha Di Fresco / BrightPath Web Studio LLC. Built with Re
   functions. It lives outside `netlify/functions` so Netlify doesn't deploy it as a function
 - `src/utils/analytics.ts` + `netlify/functions/analytics-region.js` - GA4 loader and its
   U.S.-only region check
+- `src/config/pageBackgrounds.ts` - `PORTFOLIO_BACKGROUNDS`, the four Cloudinary artwork
+  URLs (light/dark × mobile/desktop) shared by `/portfolio` and `/social-media`. Both pages
+  apply them unveiled: `bg-cover bg-center bg-no-repeat md:bg-fixed`, with no overlays
 - `src/config/contact.ts` - `BUSINESS`, the single source for public contact details and the
   business social URLs (`BUSINESS.social`, rendered via `SOCIAL_LINKS` in the footer and on the
   Contact page). `index.html` JSON-LD, including `sameAs`, must be kept in sync by hand. The
