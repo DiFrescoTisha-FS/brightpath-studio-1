@@ -184,9 +184,8 @@ the white hero text and don't hide BrightPath artwork.
     measures 4.74–5.04:1 (5th percentile), and passes the 3:1 large-text bar on the
     backdrop; it was about 1.7:1. Dark mode is pixel-identical. This is **not** the full
     reconciliation of the two title components (item 8).
-23. **Light-mode card text on the `/portfolio` and `/social-media` artwork: all findings
-    resolved on PR #31** (Nov 29, 2026, owner-approved; the item closes when PR #31 is
-    merged). In light mode the cards have **no surface of their own**, so their text sits
+23. **CLOSED (Nov 29, 2026). Light-mode card text on the `/portfolio` and `/social-media`
+    artwork: every finding resolved and verified on PR #31** (owner-approved). In light mode the cards have **no surface of their own**, so their text sits
     directly on the artwork. The fix is CSS only, in `globals.css` ("Listing-page cards,
     light mode"). It's scoped to `html.light :is(.portfolio-page-bg, .social-media-page-bg)
     .group`, and the card components appear on no other page. Dark mode is pixel-identical,
@@ -206,10 +205,10 @@ the white hero text and don't hide BrightPath artwork.
       `#846300`, cream label, 5.18:1 at rest, 4.77:1 on hover (`brightness(0.88)`, no opacity
       drop).
     - **"Also see my Social Media & Content Strategy work →"** (below the Portfolio grid)
-      takes the lede colour in light mode: 7.57:1 or more, was 3.98–4.34:1. Its hover keeps
-      the theme gold `#846300` (`hover:text-primary`), which measures 4.67:1 typical, with
-      single pixels down to 4.42:1 at 390px, **in the hover state only**. Not changed;
-      noted for the owner.
+      takes the lede colour in light mode: 7.57:1 or more, was 3.98–4.34:1. In light mode
+      it hovers to the approved deep gold `#604400` (`hover:text-[#604400]`, scoped to this
+      link only): 7.16:1 or more at every pixel, at 390/768/1440px. The theme-gold hover
+      dipped to 4.42:1. Dark mode keeps white at rest and theme gold on hover.
     - **Measuring note:** use position-aware gradient sampling (`POSITIONAL=1` in the
       session's `textcontrast.cjs`). "Every pixel against the lightest stop" understates
       gradients.
