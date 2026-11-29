@@ -184,32 +184,45 @@ the white hero text and don't hide BrightPath artwork.
     measures 4.74–5.04:1 (5th percentile), and passes the 3:1 large-text bar on the
     backdrop; it was about 1.7:1. Dark mode is pixel-identical. This is **not** the full
     reconciliation of the two title components (item 8).
-23. **Light-mode card text on the `/portfolio` and `/social-media` artwork. Found Nov 29,
-    2026; not fixed, awaiting owner approval.** In light mode the cards have **no surface
-    of their own** (fully transparent), so card text sits directly on the artwork. Measured
-    at 390/768/1440px:
-    - **Grey text** (`text-muted-foreground`, slate-500): descriptions, industry labels, the
-      metric rows and the bullet measure 4.05–4.37:1, under 4.5. On `/social-media` this is
-      a **regression from PR #31**: on the old white ground it was 4.76:1. On `/portfolio`
-      it predates PR #31. The tag pills (`bg-muted`) were already 4.32:1 on white. The
-      approved `.services-body` colour in light mode measures 6.2–6.4:1 for all of these
-      (lowest single pixel about 3.95:1, on artwork linework at 390px).
-    - **Card titles and small labels in the legacy bright gradient** (for example
-      "AweStruck Intelligence", "Dale Tiffany", "Living Better Life", the small "Social
-      Media" label): about 1.6–1.8:1. Pre-existing (1.92:1 on white). The deep gradient is
-      the candidate (gradient review, item 8).
-    - **CTA buttons** "View Project" / "View Case Study": cream label on a `#846300 →`
-      bright-yellow gradient fill, about 1.8:1 at the yellow end. Pre-existing. The
-      approved light CTA is a solid `#846300` fill with a cream label (5.18:1).
-    - Passing: the gold category labels (`#846300`, 4.7–5.1:1), the cream-on-gold badges
-      (5.18:1), the navy "Social Media" title words. "Hover to preview" is invisible until
-      hover, and then sits on a white pill; it isn't a failure.
+23. **Light-mode card text on the `/portfolio` and `/social-media` artwork: resolved on PR
+    #31** (Nov 29, 2026, owner-approved). In light mode the cards have **no surface of their
+    own**, so their text sits directly on the artwork. The fix is CSS only, in `globals.css`
+    ("Listing-page cards, light mode"). It's scoped to
+    `html.light :is(.portfolio-page-bg, .social-media-page-bg) .group`, and the card
+    components appear on no other page. Dark mode is pixel-identical, and card sizes are
+    unchanged.
+    - Grey text (descriptions, industry labels, metrics, tags) uses the `.services-body`
+      light colour. It was 4.05–4.37:1 (a regression from PR #31 on `/social-media`, where
+      the white ground gave 4.76:1) and is now 6.18–6.44:1 (5th percentile). Residual: at
+      390px on `/social-media`, single pixels where contour linework crosses two descriptions
+      dip to 3.95:1 and 4.30:1. The lede value `rgba(26,34,56,0.82)` would hold at least
+      4.63:1 there; that's not applied, pending an owner decision.
+    - Gradient card titles and the small "Social Media" labels use the deep gold gradient
+      (an added selector on `.text-gold-deep-gradient`). They were about 1.6–1.8:1 and are
+      now 4.72–5.04:1 (5th percentile). Lowest single pixel: 4.31:1 ("Bamvsthewrld", 390px).
+    - "View Project" / "View Case Study" use the approved light primary CTA: solid
+      `#846300`, cream label, 5.18:1 at rest and 4.77:1 on hover (`brightness(0.88)`, no
+      opacity drop). They were about 1.8:1.
+    - Not changed: the "Also see my Social Media & Content Strategy work →" link under the
+      Portfolio grid (not a card) still uses `text-muted-foreground` at 3.98–4.34:1. The
+      "Hover to preview" pills are hidden until hover.
 24. **Cloudinary background URLs are unversioned** (found Nov 29, 2026). Cloudinary sends
     `max-age=2592000` (30 days), so after an asset is replaced under the same public ID, a
     browser that already has the old file can keep showing it for up to 30 days. The
     Cloudinary CDN itself served the replacement immediately. A fix is to add the asset's
     version segment (`/v<timestamp>/`) to the URL whenever an image is replaced. That's a
     code change, so it needs approval.
+    - **Cloudinary ignores the version value** when choosing the asset (a stale or made-up
+      `v…` still serves the current file). It only changes the cache key. So the Contact
+      page's pinned `v1779684787…` URLs pick up re-exports too, and a bumped version is a
+      safe cache-buster.
+    - **Proposed for the newsletter image** (the only code reference is
+      `src/styles/globals.css:187`, `--newsletter-art-light`):
+      `…/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/v1795965334/brightpath/background-images/Optimized_Golden_Lighthouse_on_Topographic_Coast_imar8l`
+      (version = the upload time, Nov 29, 2026 15:15:34 UTC; verified 200, 1920×1080).
+    - **Better workflow for future re-exports:** upload them under a **new public ID** and
+      switch the URL in a PR. Replacing in place publishes to production immediately, with no
+      preview, and can't be rolled back by a deploy.
 25. **Light background grounds are cooler or greyer than the cream page** (measured Nov 29,
     2026, from the image files). The paper colour of the brightest 60% of each image,
     against cream `#FAF6EF` (R−B 11):
@@ -224,6 +237,16 @@ the white hero text and don't hide BrightPath artwork.
     section edges into `#FAF6EF`, so the grey reads by comparison. The owner's re-edited
     newsletter image (Nov 29) measures `#FFF6E7` (R−B 24), a true champagne. Any change to
     the grade or veils is a design decision.
+26. **Cloudinary `c_limit` doesn't apply: images are upscaled** (found Nov 29, 2026).
+    `buildCloudinaryUrl` (`src/utils/cloudinary.ts`) and the CSS variables join
+    transformations with `/`, which Cloudinary treats as chained steps. `w_1200` therefore
+    resizes on its own, and the following `c_limit` has no dimensions and does nothing.
+    - Measured: the 941×1672 portrait backgrounds are served at 1200×2132 (1.28× upscaled).
+      The 1374×1145 About timeline art is requested at `w_1920` (1.4×).
+    - The comma form `w_1200,c_limit` serves 941×1672 untouched.
+    - Fixing it changes the delivered size of every image built this way, so it needs its
+      own approval and visual check. Exporting the light art at or above the requested width
+      avoids the upscale either way.
 
 ## Project Overview
 Portfolio website for Tisha Di Fresco / BrightPath Web Studio LLC. Built with React + TypeScript + Vite + Tailwind CSS + Framer Motion.

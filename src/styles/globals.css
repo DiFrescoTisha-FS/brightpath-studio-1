@@ -1767,12 +1767,48 @@ html.dark .contact-light-card .text-brand-gold {
   color: #846300;
 }
 
-.text-gold-deep-gradient {
+.text-gold-deep-gradient,
+/* Listing-page cards (/portfolio, /social-media), light mode: their gradient
+   titles and small gradient labels sit straight on the light artwork, where
+   the bright gradient measured ~1.6–1.8:1. See "Listing-page cards" below. */
+html.light :is(.portfolio-page-bg, .social-media-page-bg) .group .bg-clip-text {
   background-image: linear-gradient(to right, #846300, #604400);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+}
+
+/* --- Listing-page cards, light mode (owner-approved Nov 29, 2026) -------
+   The /portfolio and /social-media cards have no surface of their own in
+   light mode, so their text sits directly on the light page artwork. Scoped
+   to those two pages' background wrappers (the cards appear nowhere else) and
+   to light mode only; dark mode and every other page are untouched. Text
+   styling only — the artwork, its treatment and the cards' layout are not
+   changed. Measured on rendered pixels in CLAUDE.md, maintenance item 23.
+   - Grey card text (descriptions, industry labels, metrics, tags): the
+     approved `.services-body` light colour. `text-muted-foreground` measured
+     4.05–4.37:1 here.
+   - Gradient titles and small labels: the deep gold gradient, via the
+     `.text-gold-deep-gradient` rule above.
+   - "View Project" / "View Case Study": the approved light primary CTA —
+     solid #846300 with a cream label (5.18:1), hover darkens the same gold
+     with brightness(0.88), as `html.light .studio-cta--primary` does. The
+     bright gradient fill measured ~1.8:1 at its yellow end. */
+html.light :is(.portfolio-page-bg, .social-media-page-bg) .group .text-muted-foreground {
+  color: rgba(26, 34, 56, 0.74);
+}
+
+html.light :is(.portfolio-page-bg, .social-media-page-bg) .group button.bg-gradient-to-r {
+  background: #846300;
+  color: #faf6ef;
+}
+
+html.light :is(.portfolio-page-bg, .social-media-page-bg) .group button.bg-gradient-to-r:hover {
+  background: #846300;
+  color: #faf6ef;
+  opacity: 1;
+  filter: brightness(0.88);
 }
 
 /* --- Tailwind `--primary` as text, light theme only --------------------
