@@ -1039,20 +1039,11 @@ html.dark .home-services__art {
   filter: brightness(0.9) saturate(0.82) contrast(1.12);
 }
 
-/* Light mode needs the opposite treatment. There is almost no overlay here to
-   remove, so the faintness is the artwork's own low contrast against cream —
-   the only lever that moves it is grading the art itself.
-
-   It has to be `brightness`, not `contrast`. The light artwork is near-white
-   with its contour linework only a few values below the cream ground, so a
-   contrast lift clips all of it to pure white: a trial at contrast(1.14)
-   erased the topographic lines across these sections entirely, dropping the
-   share of the section carrying visible artwork from 95% to 2%. Easing
-   brightness down instead separates the artwork from the cream without
-   touching the top of the range, so the linework survives. */
-html.light .home-services__art {
-  filter: brightness(0.955) saturate(1.18);
-}
+/* Light mode carries no CSS grade (removed Nov 29, 2026): the champagne
+   light artwork is graded in Photoshop, so it shows in its own colours.
+   If a grade is ever reintroduced, use `brightness`, never `contrast` — a
+   contrast lift clips the near-white linework to pure white (a trial at
+   contrast(1.14) erased the topographic lines entirely). */
 
 html.dark .home-services__veil {
   background:
@@ -1157,10 +1148,6 @@ html.dark .home-reviews {
    since it carries less fine linework to lose. */
 html.dark .home-reviews__art {
   filter: brightness(0.87) saturate(0.8) contrast(1.11);
-}
-
-html.light .home-reviews__art {
-  filter: brightness(0.955) saturate(1.18);
 }
 
 html.dark .home-reviews__veil {
@@ -1461,7 +1448,6 @@ html.dark .newsletter-band__art {
 
 html.light .newsletter-band__art {
   background-image: var(--home-art-services-light);
-  filter: brightness(0.955) saturate(1.18);
 }
 
 .newsletter-band__veil {
@@ -1507,13 +1493,11 @@ html.light .newsletter-band__veil {
 
   /* The newsletter's own artwork. Its lighthouse sits lower than the
      Services emblem, so the image is anchored at 42% rather than the top to
-     keep the lighthouse whole from 1440 to 1920px. It's already rich, so it
-     takes the standard light grade; a stronger saturate turned the glow
-     lemon-yellow. */
+     keep the lighthouse whole from 1440 to 1920px. No CSS grade: the art is
+     graded in Photoshop. */
   html.light .newsletter-band__art {
     background-image: var(--newsletter-art-light);
     background-position: left 42%;
-    filter: brightness(0.955) saturate(1.18);
   }
 
   /* Heading protection moves up with the shorter band, and the band's top
@@ -2057,7 +2041,6 @@ html.dark .services-cta__art {
 
 html.light .services-cta__art {
   background-image: var(--home-art-compass-light);
-  filter: brightness(0.955) saturate(1.18);
 }
 
 .services-cta__scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
@@ -2267,11 +2250,9 @@ html.light .services-atmos {
 }
 
 /* Homepage grading values, reused verbatim so the tonality matches — change
-   `.home-services__art` and this follows. Light mode is graded up rather than
-   left alone: with almost no overlay to remove, the artwork's own contrast
-   against cream is the whole limit, and only a filter moves it. */
+   `.home-services__art` and this follows. Dark mode only: the light artwork
+   is graded in Photoshop and carries no CSS filter (removed Nov 29, 2026). */
 html.dark .services-atmos::before { filter: brightness(0.9) saturate(0.82) contrast(1.12); }
-html.light .services-atmos::before { filter: brightness(0.955) saturate(1.18); }
 
 /* Shared content scrims. Every atmosphere section except Our Process centres
    its heading and lede at the top and puts cards (which carry their own
