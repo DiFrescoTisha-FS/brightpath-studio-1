@@ -37,11 +37,11 @@ const ID = {
   lighthouseGift: 'brightpath/home-page/lighthouse-gift_t93s4t',
   awestruckCardHero: 'brightpath/portfolio/case-studies/awestruck/card-hero_mocn2q',
   homepageServicesBgDark: 'brightpath/background-images/39D0F6A1-1E44-47D3-AF62-76DA60A068D2_vrt9t4',
-  homepageServicesBgLight: 'brightpath/background-images/09733844-51EB-4FED-9D45-96D27F6B5721_h0pgqv',
+  homepageServicesBgLight: 'brightpath/background-images/Lighthouse_recolred_resized_kqoevq',
   homepageServicesBgDarkMobile: 'brightpath/background-images/775767A6-F757-46B8-BEDB-07E2CAFAE02A_tzca8a.png',
   homepageServicesBgLightMobile: 'brightpath/background-images/DD66B962-520A-4DB7-B601-AF7B05C10EA4_x49gkb',
   homepageTestimonialsBgDark: 'brightpath/background-images/A8DC3DBB-E83E-4F6D-8BE0-EB82145DF29A_cyrlwi',
-  homepageTestimonialsBgLight: 'brightpath/background-images/773F3E3F-CEF6-4DA0-BB15-AC025AEAA336_qhyuw3',
+  homepageTestimonialsBgLight: 'brightpath/background-images/brightpath-compass-light-desktop-warm_rhzuza',
   homepageTestimonialsBgDarkMobile: 'brightpath/background-images/786F78DB-EC9D-478E-9F21-52905E7BEB81_rsel8f',
   homepageTestimonialsBgLightMobile: 'brightpath/background-images/E163A136-43C0-4F7A-A3BC-D9F60A029A6E_nonghd',
 } as const;

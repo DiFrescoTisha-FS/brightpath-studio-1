@@ -254,6 +254,44 @@ the white hero text and don't hide BrightPath artwork.
     - Fixing it changes the delivered size of every image built this way, so it needs its
       own approval and visual check. Exporting the light art at or above the requested width
       avoids the upscale either way.
+27. **Light-mode desktop artwork refresh: in progress on PR #31** (Nov 29, 2026; the new
+    artwork awaits owner approval). The owner recoloured the two primary light **desktop**
+    images in Photoshop to the champagne-cream of the newsletter art, and uploaded them under
+    **new** public IDs in `brightpath/background-images/`:
+
+    | Replaces | New public ID | Size | Paper colour |
+    |---|---|---|---|
+    | `773F3E3F-…_qhyuw3` (compass) | `brightpath-compass-light-desktop-warm_rhzuza` (v1795973643) | 2880×1200, WebP 43 KB | `#FFF6E4`, was `#F6F5F4` |
+    | `09733844-…_h0pgqv` (lighthouse) | `Lighthouse_recolred_resized_kqoevq` (v1795973043) | 2880×1200, WebP 84 KB | `#FFF6E6`, was `#F0ECE9` |
+
+    - Both keep the old 2.40:1 ratio, so every crop and position carries over.
+    - All six references were swapped:
+      - `pageBackgrounds.ts` (Portfolio and Social Media);
+      - `cloudinaryAssets.ts` (homepage "How I Help" and Reviews);
+      - `globals.css` `--home-art-services-light` (Services Build, Included and Tech Stack,
+        plus the newsletter band emblem **below 1440px at every width, phones included**);
+      - `globals.css` `--home-art-compass-light` (Services Process and closing CTA);
+      - `ContactPage.tsx`. Contact keeps its versioned form, minus the old `.png`
+        extension, which would transcode the WebP into a multi-MB PNG.
+    - **Unchanged:** the mobile images (`x49gkb`, `nonghd`), the newsletter's ≥1440px art,
+      the About timeline art (`rydpdh`, still the greyer `#F5EFE6`), all dark art and all CSS
+      treatments.
+    - **Measured:**
+      - dark mode pixel-identical (23 section screenshots);
+      - 372 light text elements across the affected sections: no new failures, median
+        change +0.06;
+      - pre-existing failures that remain: Services "Ongoing maintenance" (`#846300` on art,
+        4.09 → 4.44:1) and the homepage "Failed to load reviews." error text (about 3.0:1,
+        only seen when the API fails);
+      - one new single-pixel dip: a Services lede at 768px, lowest pixel 3.42:1, typical
+        6.04:1.
+    - **Treatments that now work against the warm art (reported; not changed):**
+      - The light grade `brightness(0.955) saturate(1.18)` (homepage, Services, band) turns
+        the champagne into a darker tan: rendered `#F4E5D0` against `#FFF9E9` ungraded on
+        Portfolio. It was introduced to lift grey art off the cream.
+      - The cream veils `#FAF6EF` (R−B 11, cooler than the art's 22–33) wash the art toward
+        a paler cream behind headings (`#F6F0E2`) and at section edges (`#F9F3EA`).
+      - Any change to either is a design decision.
 
 ## Project Overview
 Portfolio website for Tisha Di Fresco / BrightPath Web Studio LLC. Built with React + TypeScript + Vite + Tailwind CSS + Framer Motion.

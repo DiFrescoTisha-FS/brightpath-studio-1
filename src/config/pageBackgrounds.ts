@@ -13,7 +13,7 @@
  */
 export const PORTFOLIO_BACKGROUNDS = {
   light: {
-    desktop: 'https://res.cloudinary.com/djqw1de3s/image/upload/brightpath/background-images/773F3E3F-CEF6-4DA0-BB15-AC025AEAA336_qhyuw3',
+    desktop: 'https://res.cloudinary.com/djqw1de3s/image/upload/brightpath/background-images/brightpath-compass-light-desktop-warm_rhzuza',
     mobile: 'https://res.cloudinary.com/djqw1de3s/image/upload/brightpath/background-images/E163A136-43C0-4F7A-A3BC-D9F60A029A6E_nonghd',
   },
   dark: {

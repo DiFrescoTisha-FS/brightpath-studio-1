@@ -168,9 +168,9 @@
        sections can reuse the real motifs — lighthouse, topographic linework,
        route dots, compass rose — instead of a separate invented decoration.
        Same reason as the timeline vars above: CSS can't import from TS. */
-    --home-art-services-light: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/brightpath/background-images/09733844-51EB-4FED-9D45-96D27F6B5721_h0pgqv');
+    --home-art-services-light: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/brightpath/background-images/Lighthouse_recolred_resized_kqoevq');
     --home-art-services-dark: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/brightpath/background-images/39D0F6A1-1E44-47D3-AF62-76DA60A068D2_vrt9t4');
-    --home-art-compass-light: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/brightpath/background-images/773F3E3F-CEF6-4DA0-BB15-AC025AEAA336_qhyuw3');
+    --home-art-compass-light: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/brightpath/background-images/brightpath-compass-light-desktop-warm_rhzuza');
     --home-art-compass-dark: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/brightpath/background-images/A8DC3DBB-E83E-4F6D-8BE0-EB82145DF29A_cyrlwi');
 
     /* Portrait-oriented variants of the same two artworks, at w_1200. The

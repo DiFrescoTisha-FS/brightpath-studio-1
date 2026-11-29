@@ -46,7 +46,7 @@ const newSubmissionId = (): string => {
 // Background images by theme and device
 const BG_IMAGES = {
   light: {
-    desktop: 'https://res.cloudinary.com/djqw1de3s/image/upload/v1779684787/brightpath/background-images/09733844-51EB-4FED-9D45-96D27F6B5721_h0pgqv.png',
+    desktop: 'https://res.cloudinary.com/djqw1de3s/image/upload/v1795973043/brightpath/background-images/Lighthouse_recolred_resized_kqoevq',
     mobile: 'https://res.cloudinary.com/djqw1de3s/image/upload/v1779713339/brightpath/background-images/DD66B962-520A-4DB7-B601-AF7B05C10EA4_x49gkb.png',
   },
   dark: {
