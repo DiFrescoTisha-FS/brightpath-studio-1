@@ -98,6 +98,13 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   (Nov 25). If the CLI looks hung, check for offloaded files first (see auto-memory
   `icloud-desktop-offloading.md`).
 - Fuller running log: the Claude auto-memory file `brightpath-state-2026-10.md`.
+- **Paused Nov 29, 2026 — resume here.** PR #31 (`feature/social-media-background`) is
+  **open and unmerged**, and production is still on `6b09c7be…`. The owner has visually approved:
+  - the new desktop light art (register item 27);
+  - the removal of the six light-mode artwork filters.
+
+  The next work is the **champagne palette** (register item 28): an audit only so far, with every
+  decision still pending. Don't merge PR #31 or implement item 28 without the owner's go-ahead.
 
 ### Outstanding maintenance (each is its own future session; nothing here is approved yet)
 
@@ -292,6 +299,103 @@ the white hero text and don't hide BrightPath artwork.
       - The cream veils `#FAF6EF` (R−B 11, cooler than the art's 22–33) wash the art toward
         a paler cream behind headings (`#F6F0E2`) and at section edges (`#F9F3EA`).
       - Any change to either is a design decision.
+
+28. **Champagne light palette (`#FFF6E7`): audited Nov 29, 2026; nothing implemented, all
+    decisions pending.** The owner set `#FFF6E7` as the standard light background, aiming for a
+    cohesive palette with seamless joins between illustrated and plain sections. Preserve card
+    surfaces, navigation, typography, the accessible golds, the artwork, layouts and responsive
+    behaviour. Dark mode stays untouched.
+    - **Why:** the new desktop art is champagne (`#FFF6E4`/`#FFF6E6`), but every light background
+      and fade is still cream `#FAF6EF` or cooler, so plain sections, the hero and the edge fades
+      read grey or cool.
+    - **Measured** (light, left-margin trace per page, PR #31 preview):
+      - **1440px:**
+        - Homepage and Services joins are seamless (ΔE ≤ 0.7) because every veil fades to
+          cream. Plain-section middles are cooler: `home-work` `#F5EFE3`, `home-story`
+          `#F6EEDE`.
+        - **Portfolio/Contact → newsletter band: visible seam, ΔE 10.0 / 8.0.**
+        - **Reviews:** white page (`--background` `#FFFFFF`), ΔE 5.3 into the band.
+        - **About:** grey timeline art (`#F0ECE6`) plus `bg-gray-100` (`#F3F4F6`) sections; seams
+          ΔE 5–7, and hard art edges (approved Oct 5). The white body shows during the
+          `opacity: 0, y: 50` reveals.
+      - **390px:** the mobile art (`x49gkb`, `nonghd`) is still the old grey (homepage
+        `#E8E6E2`).
+    - **Contrast on champagne vs cream:** champagne is fractionally lighter, so text gets slightly
+      better:
+
+      | Text | On cream | On champagne |
+      |---|---|---|
+      | Navy | 14.66 | 14.73 |
+      | `#846300` | 5.18 | 5.20 |
+      | `#604400` | 8.39 | 8.43 |
+      | 0.74 grey | 6.48 | 6.50 |
+      | 0.82 lede | 8.44 | 8.48 |
+    - **Do not find-and-replace `#FAF6EF`.** It has two roles:
+      - **Background colour, change:** `html.light .studio-hero` plus the critical CSS at
+        `index.html:45`; `.home-work`; `.home-story`; `.site-footer`; `.services-page`;
+        `.services-section--tonal` / `--warm`; `.services-atmos--warm::after`; `LegalPage.tsx`.
+      - **Fades, veils and scrims, same alphas, recolour:** `.studio-hero__scrim` (desktop and
+        stacked); `.home-services__veil`; `.home-reviews__veil`; `.newsletter-band__veil`;
+        `.services-hero__scrim`; the `.services-atmos` scrim and feather variables (plus
+        Process); `.services-cta__scrim`.
+      - **Label text on gold, KEEP:** `--primary-foreground`; `html.light .studio-cta--primary`;
+        `.nav-cta`; `html.light button.bg-primary` / `a.bg-primary`; the listing-card buttons;
+        `FlipCard.css:71`. Cream on `#846300` is 5.18:1.
+      - **Also keep:**
+        - the dark-mode creams `#f5f0e8` / `rgba(245,240,232)`;
+        - the gold glow pools;
+        - the Contact cards, Services cards and white header.
+
+        `--card` is undefined, so `bg-card` is transparent.
+    - **Proposed tokens** (light `:root`; only `html.light` rules use them):
+      ```css
+      /* RGB triplets so fades can reuse them with alpha: rgb(var(--ground-champagne) / 0.74) */
+      --ground-champagne:      255 246 231; /* #FFF6E7 section grounds, fades, veils */
+      --ground-champagne-lift: 251 240 221; /* #FBF0DD plain-section lift (was #F5EFE3/#F6F0E5/#F7F1E6) */
+      --ground-champagne-deep: 248 236 213; /* #F8ECD5 footer close, bottom settles (was #F3ECDD, 243/236/221, 241/233/218) */
+      ```
+      - A Tailwind `champagne` colour for TSX: `LegalPage`, the About light sections.
+      - Keep a literal `#FFF6E7` in `index.html:45`.
+      - Add `html.light body { background-color: rgb(var(--ground-champagne)); }` instead of
+        changing `--background`, which also drives `bg-background/80` chips and the deferred
+        case-study pages.
+    - **Hero recommendation (V3), light only; composition, type and layout unchanged:**
+      1. hero background → champagne;
+      2. recolour the scrim stops, with the bottom settle `241,233,218` → `246,233,210`;
+      3. **remove the whole-photo cream veil** (desktop 0.10 → 0.06; stacked 0.14 → 0.10);
+      4. **drop `brightness(1.06)`**, keep `saturate(1.03)`;
+      5. change the "How I Help" veil's top feather to champagne.
+
+      Measured by injecting CSS in a test browser:
+      - photo shadows L* 13.4 → 5.5 (1440) and 31.0 → 20.4 (390); detail sd 28.2 → 29.6;
+      - seam ΔE stays ≤ 1.4, except 4.7 at 390px until the mobile art is re-exported;
+      - hero text contrast unchanged (+0.02).
+
+      Without step 5 the seam is ΔE 8.6–10.5.
+
+      Optional, each to be measured: the desktop mask reaching full opacity earlier; more photo
+      on phones; a warmer Photoshop re-grade of `brightpath-hero-image.webp` (no CSS filter).
+    - **Phased plan** (each phase: page trace, contrast scans, dark mode pixel-identical):
+      1. tokens plus every background and fade in **one** change, including hero V3 and the
+         champagne band and footer. Changing backgrounds without fades creates seams.
+      2. `html.light body` champagne: Reviews, and the About reveal flashes.
+      3. About gray-100 → `champagne-lift`. This changes an approved treatment, so it needs
+         approval.
+      4. Owner re-exports under new public IDs: the mobile `x49gkb` / `nonghd` and the About
+         `rydpdh`.
+      5. Then measure whether the 0.72–0.74 heading pools can be lighter.
+    - **Pending owner decisions:**
+      1. token names and values;
+      2. hero V3;
+      3. About gray-100 → champagne;
+      4. a champagne body (Reviews);
+      5. ship desktop first, or wait for the mobile/About art;
+      6. merge PR #31 before or after this work.
+    - **Also open from PR #31:**
+      - newsletter button corner radius (2px `.studio-cta`) vs the Portfolio card buttons (6px
+        `rounded-md`), owner to choose;
+      - Services lede single-pixel dips (lowest 3.52:1, typical 6.3:1);
+      - the homepage reviewer names in the legacy gradient (1.84:1), part of item 8.
 
 ## Project Overview
 Portfolio website for Tisha Di Fresco / BrightPath Web Studio LLC. Built with React + TypeScript + Vite + Tailwind CSS + Framer Motion.
