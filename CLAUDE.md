@@ -184,28 +184,35 @@ the white hero text and don't hide BrightPath artwork.
     measures 4.74–5.04:1 (5th percentile), and passes the 3:1 large-text bar on the
     backdrop; it was about 1.7:1. Dark mode is pixel-identical. This is **not** the full
     reconciliation of the two title components (item 8).
-23. **Light-mode card text on the `/portfolio` and `/social-media` artwork: resolved on PR
-    #31** (Nov 29, 2026, owner-approved). In light mode the cards have **no surface of their
-    own**, so their text sits directly on the artwork. The fix is CSS only, in `globals.css`
-    ("Listing-page cards, light mode"). It's scoped to
-    `html.light :is(.portfolio-page-bg, .social-media-page-bg) .group`, and the card
-    components appear on no other page. Dark mode is pixel-identical, and card sizes are
-    unchanged.
-    - Grey text (descriptions, industry labels, metrics, tags) uses the `.services-body`
-      light colour. It was 4.05–4.37:1 (a regression from PR #31 on `/social-media`, where
-      the white ground gave 4.76:1) and is now 6.18–6.44:1 (5th percentile). Residual: at
-      390px on `/social-media`, single pixels where contour linework crosses two descriptions
-      dip to 3.95:1 and 4.30:1. The lede value `rgba(26,34,56,0.82)` would hold at least
-      4.63:1 there; that's not applied, pending an owner decision.
-    - Gradient card titles and the small "Social Media" labels use the deep gold gradient
-      (an added selector on `.text-gold-deep-gradient`). They were about 1.6–1.8:1 and are
-      now 4.72–5.04:1 (5th percentile). Lowest single pixel: 4.31:1 ("Bamvsthewrld", 390px).
-    - "View Project" / "View Case Study" use the approved light primary CTA: solid
-      `#846300`, cream label, 5.18:1 at rest and 4.77:1 on hover (`brightness(0.88)`, no
-      opacity drop). They were about 1.8:1.
-    - Not changed: the "Also see my Social Media & Content Strategy work →" link under the
-      Portfolio grid (not a card) still uses `text-muted-foreground` at 3.98–4.34:1. The
-      "Hover to preview" pills are hidden until hover.
+23. **Light-mode card text on the `/portfolio` and `/social-media` artwork: all findings
+    resolved on PR #31** (Nov 29, 2026, owner-approved; the item closes when PR #31 is
+    merged). In light mode the cards have **no surface of their own**, so their text sits
+    directly on the artwork. The fix is CSS only, in `globals.css` ("Listing-page cards,
+    light mode"). It's scoped to `html.light :is(.portfolio-page-bg, .social-media-page-bg)
+    .group`, and the card components appear on no other page. Dark mode is pixel-identical,
+    and card sizes are unchanged. Final measurements: 246 light-mode text elements across
+    both pages at 390/768/1440px, **none below its threshold at any measured pixel.**
+    - **Grey text** (descriptions, industry labels, metrics, tags) uses the Services hero
+      lede light colour `rgba(26,34,56,0.82)`, the same as the subtitles. It was 4.05–4.37:1
+      and is now 7.86:1 or more (5th percentile), lowest pixel 4.63:1. `.services-body`
+      (0.74) was tried first and dipped to 3.95:1 on linework at 390px.
+    - **Gradient card titles and small labels** use the deep gold gradient (an added selector
+      on `.text-gold-deep-gradient`). They were 1.6–1.8:1 and are now 4.97:1 or more, lowest
+      pixel 4.67:1. "Bamvsthewrld" at 390px reads 4.69:1 when each pixel is compared with
+      the gradient colour actually at its position. The 4.31:1 reported earlier compared
+      pixels at the dark `#604400` end with the lighter `#846300` stop, so no colour change
+      was needed.
+    - **"View Project" / "View Case Study"** use the approved light primary CTA: solid
+      `#846300`, cream label, 5.18:1 at rest, 4.77:1 on hover (`brightness(0.88)`, no opacity
+      drop).
+    - **"Also see my Social Media & Content Strategy work →"** (below the Portfolio grid)
+      takes the lede colour in light mode: 7.57:1 or more, was 3.98–4.34:1. Its hover keeps
+      the theme gold `#846300` (`hover:text-primary`), which measures 4.67:1 typical, with
+      single pixels down to 4.42:1 at 390px, **in the hover state only**. Not changed;
+      noted for the owner.
+    - **Measuring note:** use position-aware gradient sampling (`POSITIONAL=1` in the
+      session's `textcontrast.cjs`). "Every pixel against the lightest stop" understates
+      gradients.
 24. **Cloudinary background URLs are unversioned** (found Nov 29, 2026). Cloudinary sends
     `max-age=2592000` (30 days), so after an asset is replaced under the same public ID, a
     browser that already has the old file can keep showing it for up to 30 days. The
@@ -216,8 +223,9 @@ the white hero text and don't hide BrightPath artwork.
       `v…` still serves the current file). It only changes the cache key. So the Contact
       page's pinned `v1779684787…` URLs pick up re-exports too, and a bumped version is a
       safe cache-buster.
-    - **Proposed for the newsletter image** (the only code reference is
-      `src/styles/globals.css:187`, `--newsletter-art-light`):
+    - **Applied to the newsletter image on PR #31** (owner-approved Nov 29, 2026; the only
+      code reference is `src/styles/globals.css:187`, `--newsletter-art-light`). Bump the
+      version on the next re-export:
       `…/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/v1795965334/brightpath/background-images/Optimized_Golden_Lighthouse_on_Topographic_Coast_imar8l`
       (version = the upload time, Nov 29, 2026 15:15:34 UTC; verified 200, 1920×1080).
     - **Better workflow for future re-exports:** upload them under a **new public ID** and

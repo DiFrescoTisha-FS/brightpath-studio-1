@@ -182,9 +182,12 @@
     --home-art-compass-dark-mobile: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1200/c_limit/dpr_auto/brightpath/background-images/786F78DB-EC9D-478E-9F21-52905E7BEB81_rsel8f');
 
     /* The newsletter band's own light artwork (lighthouse left, contours and
-       glow right), used from 1440px only. Separate from the Services art so
+       glow right), used from 1440px only. Versioned (`v1795965334` = the owner's
+       Nov 29, 2026 re-export, 1920x1080) so browsers holding the previous file
+       fetch the new one; Cloudinary ignores the version value when choosing the
+       asset, it only changes the cache key. Bump it on the next re-export. Separate from the Services art so
        neither can change the other. */
-    --newsletter-art-light: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/brightpath/background-images/Optimized_Golden_Lighthouse_on_Topographic_Coast_imar8l');
+    --newsletter-art-light: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/v1795965334/brightpath/background-images/Optimized_Golden_Lighthouse_on_Topographic_Coast_imar8l');
   }
 
   .dark {
@@ -1787,8 +1790,10 @@ html.light :is(.portfolio-page-bg, .social-media-page-bg) .group .bg-clip-text {
    styling only — the artwork, its treatment and the cards' layout are not
    changed. Measured on rendered pixels in CLAUDE.md, maintenance item 23.
    - Grey card text (descriptions, industry labels, metrics, tags): the
-     approved `.services-body` light colour. `text-muted-foreground` measured
-     4.05–4.37:1 here.
+     approved Services hero lede light colour, rgba(26,34,56,0.82) — the same
+     value as the page subtitles. `text-muted-foreground` measured 4.05–4.37:1
+     here, and `.services-body` (0.74) dipped to 3.95:1 on linework pixels at
+     390px.
    - Gradient titles and small labels: the deep gold gradient, via the
      `.text-gold-deep-gradient` rule above.
    - "View Project" / "View Case Study": the approved light primary CTA —
@@ -1796,7 +1801,7 @@ html.light :is(.portfolio-page-bg, .social-media-page-bg) .group .bg-clip-text {
      with brightness(0.88), as `html.light .studio-cta--primary` does. The
      bright gradient fill measured ~1.8:1 at its yellow end. */
 html.light :is(.portfolio-page-bg, .social-media-page-bg) .group .text-muted-foreground {
-  color: rgba(26, 34, 56, 0.74);
+  color: rgba(26, 34, 56, 0.82);
 }
 
 html.light :is(.portfolio-page-bg, .social-media-page-bg) .group button.bg-gradient-to-r {

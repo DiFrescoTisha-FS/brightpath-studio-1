@@ -160,9 +160,12 @@ export default function PortfolioDemoPage() {
         </div>
 
         <div className="text-center mt-16">
+          {/* Light mode takes the approved Services hero lede colour, like the
+              subtitle above: `text-muted-foreground` measured 3.98-4.34:1 on
+              the light artwork. Hover keeps the theme gold. */}
           <Link
             to="/social-media"
-            className="text-muted-foreground hover:text-primary transition-colors"
+            className={`${theme === 'light' ? 'text-[rgba(26,34,56,0.82)]' : 'text-muted-foreground'} hover:text-primary transition-colors`}
           >
             Also see my Social Media & Content Strategy work →
           </Link>
