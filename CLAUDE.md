@@ -169,11 +169,19 @@ the white hero text and don't hide BrightPath artwork.
     `/portfolio/living-better-life-social-media`.
 20. **Web project case study views** (`WebProjectCaseStudyPage.tsx`, `DaleTiffanyCaseStudy.tsx`,
     opened from `/portfolio`).
-21. **Light-mode subtitle contrast on the Portfolio artwork.** The subtitle
-    (`text-muted-foreground`) measures 4.29–4.40:1 on the light artwork, just under 4.5:1, on
-    both `/portfolio` and `/social-media` (measured Nov 29, 2026). It was 4.76:1 on the old
-    white `/social-media` ground. A fix changes the text colour, so it needs approval. Reusing
-    `.services-body`, as on the About artwork, is the obvious candidate.
+21. **Light-mode subtitle contrast on the Portfolio artwork: resolved on PR #31** (Nov 29,
+    2026, owner-approved). The `/portfolio` and `/social-media` subtitles take `.services-body`
+    in light mode only (`theme === 'light' ? 'services-body' : 'text-muted-foreground'`, the
+    About page pattern). Measured on rendered pixels at 390/768/1440px: 6.26–6.46:1, was
+    4.29–4.40:1. A few single pixels on the artwork's linework dip lower (lowest 4.24:1 at
+    390px; 99.9% of the backdrop passes). Dark mode is unchanged (about 18:1).
+22. **Light-mode gold word in the `/portfolio` and `/social-media` headings** ("Portfolio",
+    "Content"). The legacy bright gradient measures about 1.7:1 on the light artwork. The
+    approved deep gradient `#846300 → #604400` measures 4.75–5.04:1 (5th percentile) and passes
+    the 3:1 large-text bar on 100% of the backdrop. It's proposed for these two headings in
+    light mode only, **pending owner approval**. Both pages use the duplicate
+    `components/portfolio/BrightPathGradientTitle.tsx`, which has no `emphasis` prop, so the
+    change needs a small additive prop there. That isn't the full reconciliation in item 8.
 
 ## Project Overview
 Portfolio website for Tisha Di Fresco / BrightPath Web Studio LLC. Built with React + TypeScript + Vite + Tailwind CSS + Framer Motion.

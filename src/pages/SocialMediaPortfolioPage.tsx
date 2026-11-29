@@ -88,7 +88,9 @@ export default function SocialMediaPortfolioPage() {
           >
             Social Media Content
           </BrightPathGradientTitle>
-          <p className="text-muted-foreground max-w-xl mx-auto">
+          {/* Light mode takes `.services-body` (as on the About artwork):
+              `text-muted-foreground` measured 4.29-4.40:1 on the light artwork. */}
+          <p className={`${theme === 'light' ? 'services-body' : 'text-muted-foreground'} max-w-xl mx-auto`}>
             Explore our social media case studies showcasing content creation and brand storytelling across platforms.
           </p>
         </div>
