@@ -85,12 +85,17 @@ export default function SocialMediaPortfolioPage() {
             as="h1"
             className="mb-4 font-poppins"
             gradientWords={['Content']}
+            emphasis={theme === 'light' ? 'deep-gradient' : 'gradient'}
           >
             Social Media Content
           </BrightPathGradientTitle>
-          {/* Light mode takes `.services-body` (as on the About artwork):
-              `text-muted-foreground` measured 4.29-4.40:1 on the light artwork. */}
-          <p className={`${theme === 'light' ? 'services-body' : 'text-muted-foreground'} max-w-xl mx-auto`}>
+          {/* Light mode takes the approved Services hero lede colour
+              (`html.light .services-hero__lede`, rgba(26,34,56,0.82)) as a colour
+              only — that class also sets max-width. `text-muted-foreground`
+              measured 4.29-4.40:1 on the light artwork, and `.services-body`
+              (0.74) dipped to ~4.1:1 on single linework pixels at 390px; this
+              holds >= 4.81:1 everywhere. Dark mode is unchanged. */}
+          <p className={`${theme === 'light' ? 'text-[rgba(26,34,56,0.82)]' : 'text-muted-foreground'} max-w-xl mx-auto`}>
             Explore our social media case studies showcasing content creation and brand storytelling across platforms.
           </p>
         </div>

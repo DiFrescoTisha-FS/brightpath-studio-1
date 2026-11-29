@@ -170,18 +170,60 @@ the white hero text and don't hide BrightPath artwork.
 20. **Web project case study views** (`WebProjectCaseStudyPage.tsx`, `DaleTiffanyCaseStudy.tsx`,
     opened from `/portfolio`).
 21. **Light-mode subtitle contrast on the Portfolio artwork: resolved on PR #31** (Nov 29,
-    2026, owner-approved). The `/portfolio` and `/social-media` subtitles take `.services-body`
-    in light mode only (`theme === 'light' ? 'services-body' : 'text-muted-foreground'`, the
-    About page pattern). Measured on rendered pixels at 390/768/1440px: 6.26–6.46:1, was
-    4.29–4.40:1. A few single pixels on the artwork's linework dip lower (lowest 4.24:1 at
-    390px; 99.9% of the backdrop passes). Dark mode is unchanged (about 18:1).
-22. **Light-mode gold word in the `/portfolio` and `/social-media` headings** ("Portfolio",
-    "Content"). The legacy bright gradient measures about 1.7:1 on the light artwork. The
-    approved deep gradient `#846300 → #604400` measures 4.75–5.04:1 (5th percentile) and passes
-    the 3:1 large-text bar on 100% of the backdrop. It's proposed for these two headings in
-    light mode only, **pending owner approval**. Both pages use the duplicate
-    `components/portfolio/BrightPathGradientTitle.tsx`, which has no `emphasis` prop, so the
-    change needs a small additive prop there. That isn't the full reconciliation in item 8.
+    2026, owner-approved). The `/portfolio` and `/social-media` subtitles take the approved
+    Services hero lede colour in light mode only (`text-[rgba(26,34,56,0.82)]`, the value of
+    `html.light .services-hero__lede`; the class itself isn't used because it also sets
+    `max-width`). Measured on rendered pixels at 390/768/1440px: 8.10–8.32:1 typical, lowest
+    single pixel 4.81:1. It was 4.29–4.40:1 with `text-muted-foreground`; `.services-body`
+    (0.74) still dipped to about 4.1:1 on linework pixels at 390px. Dark mode is unchanged.
+22. **Light-mode gold word in the `/portfolio` and `/social-media` headings: resolved on PR
+    #31** (Nov 29, 2026, owner-approved). "Portfolio" and "Content" use the deep gradient
+    `#846300 → #604400` in light mode only, through a new optional `emphasis` prop on
+    `components/portfolio/BrightPathGradientTitle.tsx` (`'gradient'` default, so every other
+    call site is unchanged, or `'deep-gradient'` → `.text-gold-deep-gradient`). It now
+    measures 4.74–5.04:1 (5th percentile), and passes the 3:1 large-text bar on the
+    backdrop; it was about 1.7:1. Dark mode is pixel-identical. This is **not** the full
+    reconciliation of the two title components (item 8).
+23. **Light-mode card text on the `/portfolio` and `/social-media` artwork. Found Nov 29,
+    2026; not fixed, awaiting owner approval.** In light mode the cards have **no surface
+    of their own** (fully transparent), so card text sits directly on the artwork. Measured
+    at 390/768/1440px:
+    - **Grey text** (`text-muted-foreground`, slate-500): descriptions, industry labels, the
+      metric rows and the bullet measure 4.05–4.37:1, under 4.5. On `/social-media` this is
+      a **regression from PR #31**: on the old white ground it was 4.76:1. On `/portfolio`
+      it predates PR #31. The tag pills (`bg-muted`) were already 4.32:1 on white. The
+      approved `.services-body` colour in light mode measures 6.2–6.4:1 for all of these
+      (lowest single pixel about 3.95:1, on artwork linework at 390px).
+    - **Card titles and small labels in the legacy bright gradient** (for example
+      "AweStruck Intelligence", "Dale Tiffany", "Living Better Life", the small "Social
+      Media" label): about 1.6–1.8:1. Pre-existing (1.92:1 on white). The deep gradient is
+      the candidate (gradient review, item 8).
+    - **CTA buttons** "View Project" / "View Case Study": cream label on a `#846300 →`
+      bright-yellow gradient fill, about 1.8:1 at the yellow end. Pre-existing. The
+      approved light CTA is a solid `#846300` fill with a cream label (5.18:1).
+    - Passing: the gold category labels (`#846300`, 4.7–5.1:1), the cream-on-gold badges
+      (5.18:1), the navy "Social Media" title words. "Hover to preview" is invisible until
+      hover, and then sits on a white pill; it isn't a failure.
+24. **Cloudinary background URLs are unversioned** (found Nov 29, 2026). Cloudinary sends
+    `max-age=2592000` (30 days), so after an asset is replaced under the same public ID, a
+    browser that already has the old file can keep showing it for up to 30 days. The
+    Cloudinary CDN itself served the replacement immediately. A fix is to add the asset's
+    version segment (`/v<timestamp>/`) to the URL whenever an image is replaced. That's a
+    code change, so it needs approval.
+25. **Light background grounds are cooler or greyer than the cream page** (measured Nov 29,
+    2026, from the image files). The paper colour of the brightest 60% of each image,
+    against cream `#FAF6EF` (R−B 11):
+    - homepage Services art `…h0pgqv`: `#F0ECE9` (R−B 7);
+    - Portfolio/compass art `…qhyuw3`: `#F6F5F4` (R−B 2, almost neutral);
+    - its mobile `…nonghd`: `#F5F3F1`;
+    - Services mobile `…x49gkb`: `#F6F4F0`;
+    - About timeline `…rydpdh`: `#F5EFE6` (R−B 15).
+
+    The homepage also applies the approved grade `brightness(0.955) saturate(1.18)` to that
+    art, which darkens an already darker-than-cream ground, and its cream veils fade the
+    section edges into `#FAF6EF`, so the grey reads by comparison. The owner's re-edited
+    newsletter image (Nov 29) measures `#FFF6E7` (R−B 24), a true champagne. Any change to
+    the grade or veils is a design decision.
 
 ## Project Overview
 Portfolio website for Tisha Di Fresco / BrightPath Web Studio LLC. Built with React + TypeScript + Vite + Tailwind CSS + Framer Motion.
@@ -813,7 +855,10 @@ Browser → `POST /api/contact-inquiry` (Netlify Function) → Apps Script v2 (`
     lighthouse emblem, centred above the heading.
   - **1440px and up, light**: its **own** image, `--newsletter-art-light` → Cloudinary
     `brightpath/background-images/Optimized_Golden_Lighthouse_on_Topographic_Coast_imar8l`
-    (1942×810; the bare public ID 404s, the folder is required). Full width
+    (re-exported by the owner on Nov 29, 2026: now 1920×1080, warm champagne ground
+    `#FFF6E7`, was 1942×810; same public ID, so it went live without a deploy; the
+    lighthouse still stays whole at 1440 and 1920px; the bare public ID 404s, the folder is
+    required). Full width
     (`100% auto`), anchored `left 42%` so the lighthouse stays whole, standard light grade
     `saturate(1.18)` (`1.6` turned the glow lemon-yellow). Never point it at the Services art.
   - **1440px and up, dark**: the Services dark artwork, top-anchored. The veil feathers the top

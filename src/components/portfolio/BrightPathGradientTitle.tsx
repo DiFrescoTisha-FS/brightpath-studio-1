@@ -25,6 +25,16 @@ interface BrightPathGradientTitleProps {
    */
   gradientStyle?: 'gold' | 'primary';
   /**
+   * How the emphasised words are rendered.
+   * - "gradient": the existing `gradientStyle` gradient (default, so every
+   *   current call site is unchanged)
+   * - "deep-gradient": the approved deep gold gradient #846300 → #604400
+   *   (`.text-gold-deep-gradient` in globals.css), for LIGHT surfaces. See
+   *   "Surface-based gold" in CLAUDE.md. Used by the /portfolio and
+   *   /social-media headings in light mode only.
+   */
+  emphasis?: 'gradient' | 'deep-gradient';
+  /**
    * HTML tag to render
    * Default: "h2"
    */
@@ -64,6 +74,7 @@ export default function BrightPathGradientTitle({
   className = 'text-4xl font-bold font-poppins',
   textColor = 'text-foreground',
   gradientStyle = 'gold',
+  emphasis = 'gradient',
   as: Tag = 'h2',
   id,
 }: BrightPathGradientTitleProps) {
@@ -73,7 +84,8 @@ export default function BrightPathGradientTitle({
     primary: 'bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent dark:from-yellow-500 dark:to-orange-400',
   };
 
-  const gradientClass = gradientClasses[gradientStyle];
+  const gradientClass =
+    emphasis === 'deep-gradient' ? 'text-gold-deep-gradient' : gradientClasses[gradientStyle];
 
   // If no gradient words specified, apply gradient to entire text
   if (gradientWords.length === 0) {
