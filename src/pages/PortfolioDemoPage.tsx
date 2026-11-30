@@ -15,18 +15,7 @@ import { useAppStore } from '@/store/appStore';
 import { useParams, useSearchParams } from "react-router-dom";
 import { trackEvent } from '@/utils/analytics';
 import { PageMeta } from '@/components/PageMeta';
-
-// Background images by theme and device
-const BG_IMAGES = {
-  light: {
-    desktop: 'https://res.cloudinary.com/djqw1de3s/image/upload/brightpath/background-images/773F3E3F-CEF6-4DA0-BB15-AC025AEAA336_qhyuw3',
-    mobile: 'https://res.cloudinary.com/djqw1de3s/image/upload/brightpath/background-images/E163A136-43C0-4F7A-A3BC-D9F60A029A6E_nonghd',
-  },
-  dark: {
-    desktop: 'https://res.cloudinary.com/djqw1de3s/image/upload/brightpath/background-images/A8DC3DBB-E83E-4F6D-8BE0-EB82145DF29A_cyrlwi',
-    mobile: 'https://res.cloudinary.com/djqw1de3s/image/upload/brightpath/background-images/786F78DB-EC9D-478E-9F21-52905E7BEB81_rsel8f',
-  },
-};
+import { PORTFOLIO_BACKGROUNDS as BG_IMAGES } from '@/config/pageBackgrounds';
 
 type ViewState = 'grid' | 'dale-tiffany' | 'angel-city' | 'awestruck' | 'bamvsthewrld';
 
@@ -130,10 +119,17 @@ export default function PortfolioDemoPage() {
             as="h1"
             className="mb-4 font-poppins"
             gradientWords={['Portfolio']}
+            emphasis={theme === 'light' ? 'deep-gradient' : 'gradient'}
           >
             Portfolio
           </BrightPathGradientTitle>
-          <p className="text-muted-foreground max-w-xl mx-auto">
+          {/* Light mode takes the approved Services hero lede colour
+              (`html.light .services-hero__lede`, rgba(26,34,56,0.82)) as a colour
+              only — that class also sets max-width. `text-muted-foreground`
+              measured 4.29-4.40:1 on the light artwork, and `.services-body`
+              (0.74) dipped to ~4.1:1 on single linework pixels at 390px; this
+              holds >= 4.81:1 everywhere. Dark mode is unchanged. */}
+          <p className={`${theme === 'light' ? 'text-[rgba(26,34,56,0.82)]' : 'text-muted-foreground'} max-w-xl mx-auto`}>
             Real-world systems built with modern stacks — focused on performance, scalability, and measurable growth.
           </p>
         </div>
@@ -164,9 +160,14 @@ export default function PortfolioDemoPage() {
         </div>
 
         <div className="text-center mt-16">
+          {/* Light mode takes the approved Services hero lede colour, like the
+              subtitle above (`text-muted-foreground` measured 3.98-4.34:1 on
+              the light artwork), and hovers to the approved deep gold #604400
+              (the theme gold #846300 dipped to 4.42:1 on linework at 390px).
+              Dark mode keeps its original colours. */}
           <Link
             to="/social-media"
-            className="text-muted-foreground hover:text-primary transition-colors"
+            className={`${theme === 'light' ? 'text-[rgba(26,34,56,0.82)] hover:text-[#604400]' : 'text-muted-foreground hover:text-primary'} transition-colors`}
           >
             Also see my Social Media & Content Strategy work →
           </Link>

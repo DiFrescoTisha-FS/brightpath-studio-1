@@ -98,6 +98,30 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   (Nov 25). If the CLI looks hung, check for offloaded files first (see auto-memory
   `icloud-desktop-offloading.md`).
 - Fuller running log: the Claude auto-memory file `brightpath-state-2026-10.md`.
+- **Paused Nov 29, 2026 — resume here.** PR #31 (`feature/social-media-background`) is
+  **open and unmerged**, and production is still on `6b09c7be…`. The owner has visually approved:
+  - the new desktop light art (register item 27);
+  - the removal of the six light-mode artwork filters.
+
+  The next work is the **champagne palette** (register item 28). **Phase 1's desktop palette is
+  visually approved (Nov 29, 2026):** the champagne palette, hero V3, the Services hero and the
+  illustrated desktop backgrounds. Preserve them. The three follow-up refinements (register
+  item 29) are **approved and implemented**, awaiting the owner's visual approval: solid
+  `#F9FAFB` listing cards, a continuous Contact background into the newsletter band (light,
+  fine-pointer ≥768px; plain champagne on touch and phones), and a 6px button/input radius.
+  **Phases 2–4 implemented Nov 30, 2026** (register item 28, "Phases 2–4, as built"): the
+  owner's champagne mobile and About artwork, champagne About sections and Reviews page, and no
+  white About fade-in flashes. They await the owner's final visual approval. Also on PR #31
+  (Nov 30): the Reviews error message uses red-700 `#B91C1C` in light (6.04:1) and red-400
+  `#F87171` in dark (5.81:1). The four remaining Reviews/footer contrast failures are fixed
+  ("Clients" deep gradient in light; footer "Inspired by" and separators); Reviews now has 0
+  failures in both themes. Documented, not changed: the light-blue featured review cards
+  (item 32) and Robin Walsh's testimonial as a third review (item 33). **PR #31's scope is
+  closed (Nov 30, 2026).** Planned order, each on its own branch: (1) merge PR #31 and verify
+  production; (2) the **testimonial PR** (items 32–33); (3) WordPress updates and Robin's
+  review, published after that code deploys; (4) the **Dale Tiffany content refresh**
+  (item 31, 10 reel + thumbnail pairings); (5) the **Case Study Visual Refresh** (item 30).
+  Don't merge PR #31 without the owner's go-ahead.
 
 ### Outstanding maintenance (each is its own future session; nothing here is approved yet)
 
@@ -131,7 +155,8 @@ Site:
    (soft 404).
 8. **Site-wide gradient accessibility review.** About 60 legacy-gradient headings remain
    outside the Contact page, and many fail on light surfaces. The plan is under
-   "Surface-based gold".
+   "Surface-based gold". Deferred again by the owner on Nov 29, 2026. For example, the light
+   gold word in the Portfolio and Social Media headings measures about 1.7:1.
 9. **Production ships React's development build** (`NODE_ENV=development` in the Netlify
    environment).
 10. **Image weight.** `public/images` is about 116 MB, mostly unreferenced, and `/case-study`
@@ -155,7 +180,777 @@ Future enhancement:
 
 17. **Newsletter archive** on the website, for past editions of The BrightPath Update.
 
+Case study views (deferred by the owner, Nov 29, 2026, when `/social-media` got the Portfolio
+artwork). They still use the older backgrounds: plain grounds, alternating `bg-muted/30` or
+grey `#273442` bands. There's no approved case-study background to reuse, so each needs its
+own design and visual approval. Keep the dark overlays on the client hero photos: they protect
+the white hero text and don't hide BrightPath artwork.
+
+18. **Dale Tiffany social media case study** (`SocialMediaCaseStudyPage.tsx`). It opens
+    from a `/social-media` card and also has its own prerendered URL,
+    `/portfolio/dale-tiffany-social-media`, via `CaseStudyPage.tsx`.
+19. **Living Better Life social media case study**: the same component, also at
+    `/portfolio/living-better-life-social-media`.
+20. **Web project case study views** (`WebProjectCaseStudyPage.tsx`, `DaleTiffanyCaseStudy.tsx`,
+    opened from `/portfolio`).
+21. **Light-mode subtitle contrast on the Portfolio artwork: resolved on PR #31** (Nov 29,
+    2026, owner-approved). The `/portfolio` and `/social-media` subtitles take the approved
+    Services hero lede colour in light mode only (`text-[rgba(26,34,56,0.82)]`, the value of
+    `html.light .services-hero__lede`; the class itself isn't used because it also sets
+    `max-width`). Measured on rendered pixels at 390/768/1440px: 8.10–8.32:1 typical, lowest
+    single pixel 4.81:1. It was 4.29–4.40:1 with `text-muted-foreground`; `.services-body`
+    (0.74) still dipped to about 4.1:1 on linework pixels at 390px. Dark mode is unchanged.
+22. **Light-mode gold word in the `/portfolio` and `/social-media` headings: resolved on PR
+    #31** (Nov 29, 2026, owner-approved). "Portfolio" and "Content" use the deep gradient
+    `#846300 → #604400` in light mode only, through a new optional `emphasis` prop on
+    `components/portfolio/BrightPathGradientTitle.tsx` (`'gradient'` default, so every other
+    call site is unchanged, or `'deep-gradient'` → `.text-gold-deep-gradient`). It now
+    measures 4.74–5.04:1 (5th percentile), and passes the 3:1 large-text bar on the
+    backdrop; it was about 1.7:1. Dark mode is pixel-identical. This is **not** the full
+    reconciliation of the two title components (item 8).
+23. **CLOSED (Nov 29, 2026). Light-mode card text on the `/portfolio` and `/social-media`
+    artwork: every finding resolved and verified on PR #31** (owner-approved). In light mode the cards have **no surface of their own**, so their text sits
+    directly on the artwork. The fix is CSS only, in `globals.css` ("Listing-page cards,
+    light mode"). It's scoped to `html.light :is(.portfolio-page-bg, .social-media-page-bg)
+    .group`, and the card components appear on no other page. Dark mode is pixel-identical,
+    and card sizes are unchanged. Final measurements: 246 light-mode text elements across
+    both pages at 390/768/1440px, **none below its threshold at any measured pixel.**
+    - **Grey text** (descriptions, industry labels, metrics, tags) uses the Services hero
+      lede light colour `rgba(26,34,56,0.82)`, the same as the subtitles. It was 4.05–4.37:1
+      and is now 7.86:1 or more (5th percentile), lowest pixel 4.63:1. `.services-body`
+      (0.74) was tried first and dipped to 3.95:1 on linework at 390px.
+    - **Gradient card titles and small labels** use the deep gold gradient (an added selector
+      on `.text-gold-deep-gradient`). They were 1.6–1.8:1 and are now 4.97:1 or more, lowest
+      pixel 4.67:1. "Bamvsthewrld" at 390px reads 4.69:1 when each pixel is compared with
+      the gradient colour actually at its position. The 4.31:1 reported earlier compared
+      pixels at the dark `#604400` end with the lighter `#846300` stop, so no colour change
+      was needed.
+    - **"View Project" / "View Case Study"** use the approved light primary CTA: solid
+      `#846300`, cream label, 5.18:1 at rest, 4.77:1 on hover (`brightness(0.88)`, no opacity
+      drop).
+    - **"Also see my Social Media & Content Strategy work →"** (below the Portfolio grid)
+      takes the lede colour in light mode: 7.57:1 or more, was 3.98–4.34:1. In light mode
+      it hovers to the approved deep gold `#604400` (`hover:text-[#604400]`, scoped to this
+      link only): 7.16:1 or more at every pixel, at 390/768/1440px. The theme-gold hover
+      dipped to 4.42:1. Dark mode keeps white at rest and theme gold on hover.
+    - **Measuring note:** use position-aware gradient sampling (`POSITIONAL=1` in the
+      session's `textcontrast.cjs`). "Every pixel against the lightest stop" understates
+      gradients.
+24. **Cloudinary background URLs are unversioned** (found Nov 29, 2026). Cloudinary sends
+    `max-age=2592000` (30 days), so after an asset is replaced under the same public ID, a
+    browser that already has the old file can keep showing it for up to 30 days. The
+    Cloudinary CDN itself served the replacement immediately. A fix is to add the asset's
+    version segment (`/v<timestamp>/`) to the URL whenever an image is replaced. That's a
+    code change, so it needs approval.
+    - **Cloudinary ignores the version value** when choosing the asset (a stale or made-up
+      `v…` still serves the current file). It only changes the cache key. So the Contact
+      page's pinned `v1779684787…` URLs pick up re-exports too, and a bumped version is a
+      safe cache-buster.
+    - **Applied to the newsletter image on PR #31** (owner-approved Nov 29, 2026; the only
+      code reference is `src/styles/globals.css:187`, `--newsletter-art-light`). Bump the
+      version on the next re-export:
+      `…/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/v1795965334/brightpath/background-images/Optimized_Golden_Lighthouse_on_Topographic_Coast_imar8l`
+      (version = the upload time, Nov 29, 2026 15:15:34 UTC; verified 200, 1920×1080).
+    - **Better workflow for future re-exports:** upload them under a **new public ID** and
+      switch the URL in a PR. Replacing in place publishes to production immediately, with no
+      preview, and can't be rolled back by a deploy.
+25. **Light background grounds are cooler or greyer than the cream page** (measured Nov 29,
+    2026, from the image files). The paper colour of the brightest 60% of each image,
+    against cream `#FAF6EF` (R−B 11):
+    - homepage Services art `…h0pgqv`: `#F0ECE9` (R−B 7);
+    - Portfolio/compass art `…qhyuw3`: `#F6F5F4` (R−B 2, almost neutral);
+    - its mobile `…nonghd`: `#F5F3F1`;
+    - Services mobile `…x49gkb`: `#F6F4F0`;
+    - About timeline `…rydpdh`: `#F5EFE6` (R−B 15).
+
+    The homepage also applies the approved grade `brightness(0.955) saturate(1.18)` to that
+    art, which darkens an already darker-than-cream ground, and its cream veils fade the
+    section edges into `#FAF6EF`, so the grey reads by comparison. The owner's re-edited
+    newsletter image (Nov 29) measures `#FFF6E7` (R−B 24), a true champagne. Any change to
+    the grade or veils is a design decision.
+26. **Cloudinary `c_limit` doesn't apply: images are upscaled** (found Nov 29, 2026).
+    `buildCloudinaryUrl` (`src/utils/cloudinary.ts`) and the CSS variables join
+    transformations with `/`, which Cloudinary treats as chained steps. `w_1200` therefore
+    resizes on its own, and the following `c_limit` has no dimensions and does nothing.
+    - Measured: the 941×1672 portrait backgrounds are served at 1200×2132 (1.28× upscaled).
+      The 1374×1145 About timeline art is requested at `w_1920` (1.4×).
+    - The comma form `w_1200,c_limit` serves 941×1672 untouched.
+    - Fixing it changes the delivered size of every image built this way, so it needs its
+      own approval and visual check. Exporting the light art at or above the requested width
+      avoids the upscale either way.
+27. **Light-mode desktop artwork refresh: in progress on PR #31** (Nov 29, 2026; the new
+    artwork awaits owner approval). The owner recoloured the two primary light **desktop**
+    images in Photoshop to the champagne-cream of the newsletter art, and uploaded them under
+    **new** public IDs in `brightpath/background-images/`:
+
+    | Replaces | New public ID | Size | Paper colour |
+    |---|---|---|---|
+    | `773F3E3F-…_qhyuw3` (compass) | `brightpath-compass-light-desktop-warm_rhzuza` (v1795973643) | 2880×1200, WebP 43 KB | `#FFF6E4`, was `#F6F5F4` |
+    | `09733844-…_h0pgqv` (lighthouse) | `Lighthouse_recolred_resized_kqoevq` (v1795973043) | 2880×1200, WebP 84 KB | `#FFF6E6`, was `#F0ECE9` |
+
+    - Both keep the old 2.40:1 ratio, so every crop and position carries over.
+    - All six references were swapped:
+      - `pageBackgrounds.ts` (Portfolio and Social Media);
+      - `cloudinaryAssets.ts` (homepage "How I Help" and Reviews);
+      - `globals.css` `--home-art-services-light` (Services Build, Included and Tech Stack,
+        plus the newsletter band emblem **below 1440px at every width, phones included**);
+      - `globals.css` `--home-art-compass-light` (Services Process and closing CTA);
+      - `ContactPage.tsx`. Contact keeps its versioned form, minus the old `.png`
+        extension, which would transcode the WebP into a multi-MB PNG.
+    - **Unchanged:** the mobile images (`x49gkb`, `nonghd`), the newsletter's ≥1440px art,
+      the About timeline art (`rydpdh`, still the greyer `#F5EFE6`), all dark art and all CSS
+      treatments.
+    - **Measured:**
+      - dark mode pixel-identical (23 section screenshots);
+      - 372 light text elements across the affected sections: no new failures, median
+        change +0.06;
+      - pre-existing failures that remain: Services "Ongoing maintenance" (`#846300` on art,
+        4.09 → 4.44:1) and the homepage "Failed to load reviews." error text (about 3.0:1,
+        only seen when the API fails);
+      - one new single-pixel dip: a Services lede at 768px, lowest pixel 3.42:1, typical
+        6.04:1.
+    - **Treatments that now work against the warm art (reported; not changed):**
+      - The light grade `brightness(0.955) saturate(1.18)` (homepage, Services, band) turns
+        the champagne into a darker tan: rendered `#F4E5D0` against `#FFF9E9` ungraded on
+        Portfolio. It was introduced to lift grey art off the cream.
+      - The cream veils `#FAF6EF` (R−B 11, cooler than the art's 22–33) wash the art toward
+        a paler cream behind headings (`#F6F0E2`) and at section edges (`#F9F3EA`).
+      - Any change to either is a design decision.
+
+28. **Champagne light palette (`#FFF6E7`): audited Nov 29, 2026. Phase 1 implemented on PR #31
+    (`ee8b0a6`, `211da4c`, `db9d685`). Desktop palette VISUALLY APPROVED by the owner on
+    Nov 29, 2026:** the champagne palette, homepage hero V3, the Services hero and the
+    illustrated desktop backgrounds. Preserve them. Phases 2–5 not started. Follow-ups are in
+    item 29. The owner set `#FFF6E7` as the standard light background, aiming for a
+    cohesive palette with seamless joins between illustrated and plain sections. Preserve card
+    surfaces, navigation, typography, the accessible golds, the artwork, layouts and responsive
+    behaviour. Dark mode stays untouched.
+    - **Why:** the new desktop art is champagne (`#FFF6E4`/`#FFF6E6`), but every light background
+      and fade is still cream `#FAF6EF` or cooler, so plain sections, the hero and the edge fades
+      read grey or cool.
+    - **Measured** (light, left-margin trace per page, PR #31 preview):
+      - **1440px:**
+        - Homepage and Services joins are seamless (ΔE ≤ 0.7) because every veil fades to
+          cream. Plain-section middles are cooler: `home-work` `#F5EFE3`, `home-story`
+          `#F6EEDE`.
+        - **Portfolio/Contact → newsletter band: visible seam, ΔE 10.0 / 8.0.**
+        - **Reviews:** white page (`--background` `#FFFFFF`), ΔE 5.3 into the band.
+        - **About:** grey timeline art (`#F0ECE6`) plus `bg-gray-100` (`#F3F4F6`) sections; seams
+          ΔE 5–7, and hard art edges (approved Oct 5). The white body shows during the
+          `opacity: 0, y: 50` reveals.
+      - **390px:** the mobile art (`x49gkb`, `nonghd`) is still the old grey (homepage
+        `#E8E6E2`).
+    - **Contrast on champagne vs cream:** champagne is fractionally lighter, so text gets slightly
+      better:
+
+      | Text | On cream | On champagne |
+      |---|---|---|
+      | Navy | 14.66 | 14.73 |
+      | `#846300` | 5.18 | 5.20 |
+      | `#604400` | 8.39 | 8.43 |
+      | 0.74 grey | 6.48 | 6.50 |
+      | 0.82 lede | 8.44 | 8.48 |
+    - **Do not find-and-replace `#FAF6EF`.** It has two roles:
+      - **Background colour, change:** `html.light .studio-hero` plus the critical CSS at
+        `index.html:45`; `.home-work`; `.home-story`; `.site-footer`; `.services-page`;
+        `.services-section--tonal` / `--warm`; `.services-atmos--warm::after`; `LegalPage.tsx`.
+      - **Fades, veils and scrims, same alphas, recolour:** `.studio-hero__scrim` (desktop and
+        stacked); `.home-services__veil`; `.home-reviews__veil`; `.newsletter-band__veil`;
+        `.services-hero__scrim`; the `.services-atmos` scrim and feather variables (plus
+        Process); `.services-cta__scrim`.
+      - **Label text on gold, KEEP:** `--primary-foreground`; `html.light .studio-cta--primary`;
+        `.nav-cta`; `html.light button.bg-primary` / `a.bg-primary`; the listing-card buttons;
+        `FlipCard.css:71`. Cream on `#846300` is 5.18:1.
+      - **Also keep:**
+        - the dark-mode creams `#f5f0e8` / `rgba(245,240,232)`;
+        - the gold glow pools;
+        - the Contact cards, Services cards and white header.
+
+        `--card` is undefined, so `bg-card` is transparent.
+    - **Proposed tokens** (light `:root`; only `html.light` rules use them):
+      ```css
+      /* RGB triplets so fades can reuse them with alpha: rgb(var(--ground-champagne) / 0.74) */
+      --ground-champagne:      255 246 231; /* #FFF6E7 section grounds, fades, veils */
+      --ground-champagne-lift: 251 240 221; /* #FBF0DD plain-section lift (was #F5EFE3/#F6F0E5/#F7F1E6) */
+      --ground-champagne-deep: 248 236 213; /* #F8ECD5 footer close, bottom settles (was #F3ECDD, 243/236/221, 241/233/218) */
+      ```
+      - A Tailwind `champagne` colour for TSX: `LegalPage`, the About light sections.
+      - Keep a literal `#FFF6E7` in `index.html:45`.
+      - Add `html.light body { background-color: rgb(var(--ground-champagne)); }` instead of
+        changing `--background`, which also drives `bg-background/80` chips and the deferred
+        case-study pages.
+    - **Hero recommendation (V3), light only; composition, type and layout unchanged:**
+      1. hero background → champagne;
+      2. recolour the scrim stops, with the bottom settle `241,233,218` → `246,233,210`;
+      3. **remove the whole-photo cream veil** (desktop 0.10 → 0.06; stacked 0.14 → 0.10);
+      4. **drop `brightness(1.06)`**, keep `saturate(1.03)`;
+      5. change the "How I Help" veil's top feather to champagne.
+
+      Measured by injecting CSS in a test browser:
+      - photo shadows L* 13.4 → 5.5 (1440) and 31.0 → 20.4 (390); detail sd 28.2 → 29.6;
+      - seam ΔE stays ≤ 1.4, except 4.7 at 390px until the mobile art is re-exported;
+      - hero text contrast unchanged (+0.02).
+
+      Without step 5 the seam is ΔE 8.6–10.5.
+
+      Optional, each to be measured: the desktop mask reaching full opacity earlier; more photo
+      on phones; a warmer Photoshop re-grade of `brightpath-hero-image.webp` (no CSS filter).
+    - **Phased plan** (each phase: page trace, contrast scans, dark mode pixel-identical):
+      1. tokens plus every background and fade in **one** change, including hero V3 and the
+         champagne band and footer. Changing backgrounds without fades creates seams.
+      2. `html.light body` champagne: Reviews, and the About reveal flashes.
+      3. About gray-100 → `champagne-lift`. This changes an approved treatment, so it needs
+         approval.
+      4. Owner re-exports under new public IDs: the mobile `x49gkb` / `nonghd` and the About
+         `rydpdh`.
+      5. Then measure whether the 0.72–0.74 heading pools can be lighter.
+    - **Pending owner decisions:**
+      1. token names and values;
+      2. hero V3;
+      3. About gray-100 → champagne;
+      4. a champagne body (Reviews);
+      5. ship desktop first, or wait for the mobile/About art;
+      6. merge PR #31 before or after this work.
+    - **Phase 1, as built** (owner-approved direction; commit `ee8b0a6`):
+      - **Tokens** in the light `:root`: `--ground-champagne` 255 246 231,
+        `--ground-champagne-lift` 251 240 221, `--ground-champagne-deep` 248 236 213. Plus a
+        Tailwind `champagne` / `champagne-lift` / `champagne-deep` colour
+        (`rgb(var(--…) / <alpha-value>)`).
+      - **85 lines in `globals.css` recoloured, same alphas:**
+        - `#FAF6EF` / `rgba(250,246,239,a)` → `--ground-champagne`;
+        - `#f5efe3`, `#f6f0e5`, `#f7f1e6` → `-lift`;
+        - `#f3ecdd`, `rgba(243,236,221)`, `rgba(241,233,218)` → `-deep`.
+
+        That covers the hero, My Work, Beacon, the footer, the newsletter band, the Services page
+        ground, the tonal, warm, atmosphere, hero and closing-CTA scrims, and the
+        `.home-services` / `.home-reviews` veils.
+      - **Also changed:** `index.html:45` → literal `#fff6e7`; `LegalPage.tsx` → `bg-champagne`.
+      - **Kept:** the 9 gold-label `#FAF6EF` uses (`--primary-foreground`, studio-cta,
+        nav-cta, `button`/`a.bg-primary`, listing-card buttons); `FlipCard.css`; every dark rule.
+      - **Hero V3:**
+        - the whole-photo veil is removed (desktop and stacked);
+        - `filter` → `saturate(1.03)`;
+        - the bottom settle uses `-deep` / 0.55. This replaces the `246,233,210` proposed in V3,
+          and the measured result matches.
+      - **Measured** (local, `VITE_NEWSLETTER_ENABLED=true`):
+        - **Hero:** ground `#FFF6E7`; photo shadows L* p5 13.4 → 5.5 (1440), 11.7 → 4.1
+          (1024), 31.7 → 21.0 (768), 31.0 → 20.4 (390); detail sd up at every width.
+        - **Joins:** homepage, Services and legal pages all ≤ 1.0.
+        - **Band → footer at 1440+:** 0.0–0.3 (was 2.4–2.8). The band's bottom feather now ends
+          on `-lift`, the footer gradient's colour at that boundary, as dark mode ends on
+          `#0b1220`.
+        - **Services closing CTA → band:** 0.4–0.9 at all widths (was 2.2–2.8). Its bottom fade
+          ends on champagne, the footer and band's opening colour.
+        - **Contact → band:** 8.0 → 3.6 (1440) and 5.3 → 1.1 (768).
+        - **Social → band:** 3.8 → 1.5 (768).
+        - **Portfolio → band:** 10 → 5.5 at 1440px. The remaining step is the compass art's own
+          lower edge (`#FFF2DB`) against `#FFF6E7`: equal lightness, a slight warmth
+          difference, measured row by row. It can't be fixed with an overlay on that art.
+          Options: accept it, or a Photoshop re-export whose lower edge settles to `#FFF6E7`.
+        - **390px got worse, as predicted:** Portfolio/Social/Contact → band went 3–4 → 7–8.
+          The mobile art (`x49gkb`, `nonghd`) is still the old grey; this resolves with the
+          phase 4 re-export.
+        - **Contrast:** 1,037 light text elements matched before/after. Median Δ +0.00, no
+          element worse than −0.03, **no new failures**.
+        - **Pre-existing failures, unchanged:**
+          - footer "Inspired by" and "|" separators (4.1–4.2);
+          - homepage Beacon paragraph (4.14);
+          - "Hover over the cards…" (4.29);
+          - "Failed to load reviews." (local-only API error state).
+        - **Dark mode:** 146 shots across 9 routes × 3 widths. Captured in the same session,
+          old vs new differ by ≤ 2 px at Δ9 (noise). Image decoding varies slightly between
+          sessions.
+        - **Page heights:** unchanged.
+      - **Global side effect (expected):** the footer and newsletter band are champagne on
+        **every** page, including About and Reviews, whose own grounds are phase 2/3.
+    - **Phases 2–4, as built (Nov 30, 2026; awaiting the owner's final visual approval).** The
+      owner re-exported the remaining light art; all three assets are in
+      `brightpath/background-images/` (capitalisation exact):
+
+      | Asset | Public ID | Version | Size | Paper colour |
+      |---|---|---|---|---|
+      | Mobile lighthouse (replaces `x49gkb`) | `brightpath-lighthouse-light-mobile-warm_ipomvx` | `v1796011657` | 1200×2132 WebP 50 KB | `#FEF8EA` |
+      | Mobile compass (replaces `nonghd`) | `BrightPath-Compass-Light-Mobile_rf6uvt` | `v1796012082` | 1200×2132 WebP 32 KB | `#FFF8EA` |
+      | About art (replaces `rydpdh` **on About only**) | `brightpath-about-light-warm_pqctvi` | `v1796012653` | 1920×1600 WebP 89 KB | `#FDF4E0` |
+
+      - **Delivery** (the site's `f_auto/q_auto:good/w_N/c_limit/dpr_auto`): WebP 57 / 35 / 102
+        KB at native size. Since the sources now match the requested widths, the item 26
+        upscale no longer applies to these three.
+      - **Mobile art:** all six references were swapped, with versioned URLs:
+        - `--home-art-services-light-mobile` (Services Build and Included);
+        - `--home-art-compass-light-mobile` (Services Process and CTA);
+        - `cloudinaryAssets.ts` (homepage "How I Help" and Reviews, below md);
+        - `pageBackgrounds.ts`: `PORTFOLIO_BACKGROUNDS.light.mobile` and
+          `CONTACT_BACKGROUNDS.light.mobile`.
+
+        Breakpoints, sizing and cropping are unchanged; the Contact touch fallback (plain
+        champagne band) is unchanged.
+      - **About:**
+        - A new `--about-bg-light` variable is used by AboutPage's three artwork sections.
+          `--timeline-bg-light` keeps the old `rydpdh` for `MultiPageFlowSection` on the deferred
+          `/case-study`.
+        - Selected Work and Skills: `bg-gray-100` → `bg-champagne-lift`.
+        - The About root wrapper is `bg-champagne` in light mode, so sections fading in show
+          champagne, not white.
+        - Layout, `md:bg-fixed` parallax (fixed ≥768, scroll on phones), the reveal animations
+          and the hard section edges are preserved.
+      - **Reviews:** a full-width light wrapper `bg-champagne`. Its grey copy (subtitle,
+        loading and empty states) takes the approved lede colour `rgba(26,34,56,0.82)`, because
+        `text-muted-foreground` fell to 4.44:1 on champagne.
+      - **Not a global `body` change:** a light `html.light body` champagne rule was tried
+        first and **reverted**. It changed the deferred `/case-study` page, which shows the body
+        ground (max Δ24). The case-study pages are verified unchanged (5 routes at 390/1440);
+        the only differences are video-poster and carousel timing.
+      - **Measured:**
+        - **Joins** (21 page/width combinations): visible joins 8 → 2.
+          - Phones: Portfolio → band 7.6 → 1.7, Social 7.0 → 0.3, Contact 8.2 → 2.6.
+          - Reviews → band 8.8–9.1 → 0.0–0.6.
+          - About at 1440: My Journey → Selected Work 4.2 → 1.3, Selected Work → Why 6.9 →
+            1.0, CTA → band 6.1 → 5.1.
+          - The remaining visible joins are Portfolio → band at 1440/768 (5.5–5.7, the
+            compass desktop art's lower edge) and About's approved hard art edges, where the
+            sample lands on drawn artwork.
+        - **About fade-ins:** with sections held at opacity 0, the backdrop is `#FFF6E7` at
+          390/768/1440 (it was white); every reveal completes.
+        - **Contrast:**
+          - phones, 154 elements before/after: Δ median 0.00, no new failures;
+          - About, 297 elements: no new failures; the largest drop is navy 14.60 → 14.24;
+          - Reviews, back to its pre-change 15 failures after the lede-colour fix. The
+            remaining failures were already there: the gradient word "Clients" 1.79 (item 8);
+            footer greys 4.1–4.2; the local-only "Failed to load reviews." red, 3.76 → 3.51,
+            an error state (**fixed in light mode, see below**).
+        - **Reviews error message, light mode (owner-approved Nov 30, 2026):** "Failed to
+          load reviews." uses red-700 `#B91C1C` in light mode only (`ReviewsPage.tsx`,
+          `theme === 'light' ? 'text-[#b91c1c]' : 'text-destructive'`). Measured on the
+          rendered champagne ground at 390/768/1440: **6.04:1** (was 3.51:1). The shared
+          `--destructive` token, dark mode and the error handling are unchanged. Reviews light
+          failures 15 → 12 (the remaining ones are pre-existing: "Clients", footer greys).
+        - **Reviews error message, dark mode (owner-approved Nov 30, 2026):** it was
+          `text-destructive` `#7F1D1D` at **1.60:1**, and now uses red-400 `#F87171` in dark
+          mode only (`theme === 'light' ? 'text-[#b91c1c]' : 'text-[#f87171]'`). Measured on
+          the rendered ground `#18203A` at 390/768/1440: **5.81:1**. The light red-700, the
+          shared `--destructive` token and the error handling are unchanged. Reviews dark
+          failures 9 → 6 (the footer separators, below).
+        - **Remaining Reviews contrast failures: inventoried Nov 30, 2026; all four RESOLVED the
+          same day (owner-approved, PR #31).** As built:
+          - "Clients": `emphasis={theme === 'light' ? 'deep-gradient' : 'gradient'}` in
+            `ReviewsPage.tsx`, light **5.32:1** (p5, lowest 5.20); dark keeps the bright gradient
+            (5.52–5.86, unchanged). No other heading changed (item 8 stays deferred).
+          - Footer "Inspired by": `text-[rgba(26,34,56,0.82)] dark:text-gray-200`, light
+            **8.14:1**; dark unchanged (15.1:1); "Edward Almeida" keeps its solid gold
+            (4.90 light, 11.8 dark).
+          - Footer "|" ×2: `aria-hidden="true"`, `text-gray-600 dark:text-gray-400`: light
+            **6.57–6.59:1**, dark **7.43–7.50:1**. Links, spacing and layout unchanged.
+          - **Measured:** Reviews 0 failures in both themes at 390/768/1440 (was 12 light, 6
+            dark). Footer on 11 routes × 2 themes × 3 widths: computed colours correct
+            everywhere; pixel diffs only in the footer text rows (≈300–500 px light, 60 px
+            dark, max Δ49–51). The band → footer transitions are untouched. The large diffs on
+            `/case-study`, `/about` at 768 and the Dale Tiffany case study reproduce in a
+            same-code control (video posters, carousel, fixed backgrounds).
+
+          The original inventory (12 light failures, 4 elements × 3 widths; three in the global
+          footer, so they failed on every page):
+
+          | Element | Where | Fg → bg (rendered) | Ratio | Shared? | Recommendation | Scope / risk |
+          |---|---|---|---|---|---|---|
+          | "Clients" (h1 gradient word) | `ReviewsPage.tsx` → `components/BrightPathGradientTitle` | yellow-500 → yellow-600 on `#FFF6E7` | 1.79 (needs 3) | Reviews only | Light only: `emphasis="deep-gradient"` (≥ 5.20:1); dark keeps the bright gradient | One call site, light only; it's the first instance of item 8 outside Contact and the listing pages |
+          | "Inspired by" | `Footer.tsx` (`text-neutral-500` `#737373`) | on `#FBF0DC` | 4.16 | Every page | Light only: lede `rgba(26,34,56,0.82)` (8.10) or `.services-body` 0.74 (6.27). "Edward Almeida" (solid gold) already passes | Global footer; re-measure the band → footer area on all pages |
+          | "\|" separators ×2 | `Footer.tsx` (`text-gray-500` `#6B7280`) | on `#FAEEDA` | 4.21 (light), 3.90–3.93 (dark, on `#0A101D`) | Every page | Decorative: add `aria-hidden="true"`. For legibility too: gray-600 `#4B5563` (6.59) light and gray-400 `#9CA3AF` (7.49) dark | Global footer, **both themes** (the dark change needs approval) |
+
+          The 7 single-pixel dips ("Start Your Project", "Contact Us", the active "Reviews" nav
+          label) are antialiased button and nav corners; their 5th percentiles are 5.18–5.58.
+        - **Dark mode:** 145/146 shots identical (homepage decode noise); About dark identical;
+          one Reviews dark shot differs only in the band emblem's decode noise.
+        - **Page heights:** all 27 light/dark page heights identical.
+        - **Lint / types / tests / build:** lint 0 errors; tsc 0; 121/121; build plus prerender
+          verification passes (the About snapshot is dark, so it correctly references the dark
+          variable).
+    - **Also open from PR #31:**
+      - newsletter button corner radius (2px `.studio-cta`) vs the Portfolio card buttons (6px
+        `rounded-md`), owner to choose;
+      - Services lede single-pixel dips (lowest 3.52:1, typical 6.3:1);
+      - the homepage reviewer names in the legacy gradient (1.84:1), part of item 8.
+
+29. **Owner review of Phase 1: three refinements. All three APPROVED (contact: Option B) and
+    IMPLEMENTED on PR #31, Nov 29, 2026; awaiting the owner's visual approval.** Results are under
+    "As built" at the end of this item. Preserve the approved tokens and hero. Don't touch
+    Cloudinary art or the About/Reviews backgrounds. Keep dark mode, except for the shared
+    button radius if it's approved.
+    1. **Listing-card surfaces.** The `/portfolio` and `/social-media` cards look champagne and
+       translucent, while the homepage and Contact cards are solid off-white. **This is not
+       intentional:** the cards use `bg-card`, and `--card` is never defined, so they render
+       transparent and the page artwork shows through. Light-mode card surfaces today:
+
+       | Cards | Surface |
+       |---|---|
+       | Homepage "How I Help" (`HomePage.tsx:85`) | `bg-gray-50` `#F9FAFB` |
+       | Contact (approved Nov 25) | `bg-gray-50` |
+       | Homepage My Work | `bg-white` |
+       | Services | white at 0.72 |
+       | Listing cards | **transparent** |
+
+       `bg-card` is also used by the deferred case-study pages, so **don't define `--card`
+       globally** (it would change them, in both themes).
+       - **Recommended:** a scoped light rule beside the existing listing-card rules,
+         `html.light :is(.portfolio-page-bg, .social-media-page-bg) .group { background-color: #f9fafb; }`.
+         That's the approved homepage/Contact off-white; borders, images, spacing and hover are
+         unchanged. Mock-up reviewed in the browser only.
+       - **Text on `#F9FAFB`:** `#846300` 5.34:1; the deep gradient ≥ 5.34:1; the 0.82 grey and
+         navy pass comfortably; the button labels are unchanged at 5.18:1.
+       - **Dark mode not changed.** The dark listing cards are also transparent, against
+         `#1A2238` on the homepage; that's a separate decision.
+    2. **Contact page → newsletter band repeats the lighthouse.** The Contact page shows the
+       lighthouse art (`kqoevq`, fixed from md). The band then restarts with the lighthouse
+       emblem below 1440px, or the newsletter's own lighthouse art at 1440+. Both options were
+       mocked in the browser at 1440/768/390.
+       - **Recommended (B), continuous canvas:** a route modifier `newsletter-band--contact`
+         added in `Footer.tsx` via `useLocation`. Its art layer shows the **Contact page's own
+         background**, using the same image, `cover`, centre and `background-attachment: fixed`.
+         Because both layers are pinned to the viewport, page and band read as **one image**
+         with no second lighthouse. The band veil keeps only its heading pool (no edge
+         feathers).
+         - Only on `(min-width: 768px) and (hover: hover) and (pointer: fine)`. Touch devices
+           (iOS ignores fixed attachment) and phones get a **plain champagne band**.
+         - Move the Contact image URLs into `src/config/pageBackgrounds.ts` and pass the band
+           its image through a CSS custom property, so there's one source.
+         - `NewsletterSignup` (the semantic section, form and accessibility) is untouched; the
+           art and veil stay `aria-hidden`; other routes are unchanged; light mode only.
+       - **Fallback (A):** a plain champagne band on `/contact` at all widths. Hide the art
+         layer, and below 1440 drop the emblem's reserved `padding-top: 13.5rem` to `3rem`.
+         Simplest and lowest-risk.
+       - **Dark mode** has the same repetition (the dark lighthouse page plus the dark emblem).
+         Not changed; a separate decision.
+    3. **Button radius.** Three radii are in use today:
+
+       | Radius | Used by |
+       |---|---|
+       | **2px** | `.studio-cta--primary` (homepage, Services and About hero CTAs, newsletter "Keep Me Updated"); `.nav-cta` "Contact Us"; the About hero bordered secondary; the newsletter inputs |
+       | **6px** (`rounded-md`) | Portfolio/Social card CTAs; homepage "Tell Me About Your Business"; About "Let's Talk" and "Explore My Portfolio"; Reviews "Start Your Project" |
+       | **8px** (`rounded-lg`) | Contact "Send Message" and the Contact inputs and textarea |
+
+       - **Recommended:** 6px everywhere via `calc(var(--radius) - 2px)`, so it tracks
+         Tailwind's `rounded-md`. Apply it to:
+         - `.studio-cta--primary`, `.nav-cta` and `.about-hero__cta .studio-cta--ghost`;
+         - `.newsletter__input` (to match its 6px button);
+         - Contact's `rounded-lg` button, inputs and textarea → `rounded-md`.
+       - **Unchanged:** colours, sizes and padding (the radius doesn't change the box), focus
+         rings (outlines follow `border-radius` in current browsers) and functionality. It
+         applies in both themes (owner-allowed).
+       - **This supersedes the 2px "considered button" detail** of the approved Aug 2026
+         homepage system and the `.nav-cta` comment. Text-link CTAs (the hero "View Our Work"),
+         `.services-pill` (2px) and `.services-card` (3px) aren't buttons and stay as they are
+         unless the owner says otherwise.
+    - **As built (Nov 29, 2026):**
+      1. **Cards.** `html.light :is(.portfolio-page-bg, .social-media-page-bg) .group
+         { background-color: #f9fafb; }` sits in the "Listing-page cards" block of
+         `globals.css`. `--card` is still undefined, so the case studies are unaffected.
+         - Hover is unchanged: the shadow and `translateY(-8px)`; buttons darken with
+           `brightness(0.88)`.
+         - Contrast: 177 Portfolio and 90 Social Media measurements at 390/768/1440, **0
+           failures**. Only the image badges have single-pixel corner dips over photos, as
+           before.
+      2. **Contact continuity.**
+         - `CONTACT_BACKGROUNDS` now lives in `src/config/pageBackgrounds.ts`;
+           `ContactPage.tsx` imports it, and its local `BG_IMAGES` is gone.
+         - `Footer.tsx` adds `.newsletter-band--contact` when
+           `pathname.replace(/\/+$/, '') === '/contact'`, which handles Netlify's
+           trailing-slash `/contact/`. It also passes `--newsletter-canvas:
+           url(<CONTACT_BACKGROUNDS.light.desktop>)`.
+         - CSS, light only:
+           - **default:** the art is hidden, `padding-top: 3rem` (the emblem's reserved space
+             is dropped, so Contact is 168px shorter at 390/768), heading-pool veil;
+           - **`(min-width: 768px) and (hover: hover) and (pointer: fine)`:** the art shows
+             `var(--newsletter-canvas)` with `cover`, centre and `background-attachment: fixed`,
+             no mask. The veil is the heading pool plus the usual bottom feather to `-lift`;
+             only the top feather is dropped.
+         - `NewsletterSignup` and the other routes are untouched; their bands still show their
+           artwork.
+         - **Measured, light:**
+           - fine pointer at 1440/1024/768: the band shows the same image (`…kqoevq`, fixed).
+             Contact → band ΔE 0.0–0.6 (was 3.6 at 1440, plus a restarted lighthouse);
+             band → footer 0.0–0.7;
+           - the join across 3 scroll positions averages 0.3–2.4 (max 3.7 at 1440: artwork
+             linework);
+           - **touch tablet (820) and phone (390): plain champagne band** (art `display:none`).
+             At 390 the join is ΔE 6.7 (was 8.2), still the old grey mobile Contact art
+             (`x49gkb`); it resolves with the phase 4 re-export;
+           - band text on the Contact canvas at 768/1024/1440/1920: 40 measurements, 0 failures.
+         - **Dark-mode lighthouse duplication, NOT changed, for a separate future review:** the
+           dark Contact page shows the dark lighthouse art (`vrt9t4`, fixed from md), and the
+           dark band then repeats the lighthouse: the emblem below 1440px, the Services dark art
+           from 1440px. The same Option B pattern would apply if approved.
+      3. **6px radius**, `calc(var(--radius) - 2px)`, both themes:
+         - `.studio-cta--primary`: homepage, Services and About hero CTAs, and the newsletter
+           submit;
+         - `.about-hero__cta .studio-cta--ghost` and `.nav-cta`;
+         - `.newsletter__input`;
+         - Contact's inputs, textarea and "Send Message": `rounded-lg` → `rounded-md`.
+
+         The shared focus rule was split, so `.nav-link:focus-visible` keeps its 1px ring
+         corners and `.nav-cta` keeps 6px when focused. Excluded: text links, pills, badges and
+         cards; `.services-pill` stays at 2px.
+      4. **Dark listing cards and bottom-aligned buttons** (follow-up, owner-approved Nov 29,
+         2026). Before this, the dark Portfolio **and** Social Media cards were transparent
+         (`bg-card` with `--card` undefined).
+         - `html.dark :is(.portfolio-page-bg, .social-media-page-bg) .group
+           { background-color: #1a2238; }`: midnight navy, the homepage "How I Help" dark card.
+           Next to the `#f9fafb` light rule; `--card` still undefined; case studies untouched.
+         - **Bottom-aligned CTAs, CSS only, both themes, same scope:** `.group` becomes a flex
+           column; `.group > .p-5` gets `flex: 1 1 auto` and a flex column;
+           `.group > .p-5 > :last-child` (the button in all five cards) gets `margin-top: auto`.
+         - **Measured** at 1440/1024/768/390, both themes:
+           - button-top spread per row 0px (was up to 42px on Portfolio, 10px on Social);
+           - 21px under every button;
+           - phones are single-column and unchanged.
+         - **Regression:**
+           - all 54 page heights identical;
+           - Services, Contact, Privacy, Terms, About and Reviews pixel-identical in both themes;
+           - the homepage differs only by its known 15 px image-decode noise;
+           - light listing pages change only where cards share a row (390px identical).
+         - **Contrast:** light 0 failures (267 measurements); dark 0 failures except the scanner's
+           Dale Tiffany "AFTER" reading, a hover cross-fade artefact.
+         - **That badge, measured in stable states:** pointer parked = "AFTER" 10.00:1 (dark),
+           5.33:1 (light); pointer on the image = "BEFORE" 9.86:1 (dark).
+         - **Light "BEFORE" badge: fixed (owner-approved, Nov 29, 2026).** It was 3.67:1
+           (`#FAFAFA` on `bg-destructive` `#EF4444`, 12px, hover-only).
+           - `html.light .portfolio-page-bg .group .bg-destructive { background-color: #dc2626; }`
+             (Tailwind red-600). Scoped there, because the shared `--destructive` token also
+             drives the button variants and the Dale Tiffany case-study page; those and dark
+             mode (`#7F1D1D`) are unchanged.
+           - **Stable hover state:** 4.66:1 rendered at 1440/768/390 (4.63:1 computed).
+           - Badge 62.8×24px, 12px/500, white label, hover cross-fade unchanged.
+           - "AFTER" 5.33 (light) / 10.00 (dark); dark "BEFORE" 9.86.
+           - Resting Portfolio and Social pages identical in both themes (one 390px card-image
+             diff reproduced by a same-code control).
+         - **States:** gold border, dark glow and the hover lift (`translateY(-8px)`) preserved;
+           buttons keep their theme fill and hover and the 6px radius; Tab reaches each card
+           button with a visible focus ring.
+      - **Verification:**
+        - **Dark mode:** captured with the old radii re-injected in the test browser, **142/146
+          dark shots are pixel-identical** to before. The 4 homepage shots differ by the same
+          image-decode noise that a same-code control reproduces. As built, the dark changes
+          sit only at button and input corners (for example 64 px at the nav CTA).
+        - **Page heights:** unchanged except Contact light at 390/768 (−168px, intended).
+        - **Forms, both themes, submitted empty:** the newsletter shows
+          "Please enter your email address." (`aria-invalid`, focus moves to the field); the
+          Contact form is blocked (3 invalid fields); **no request reached either API**
+          (intercepted).
+        - **Focus rings:** unchanged colours, following the 6px corners.
+        - **Tests and build:** lint 0 errors (the 1 existing warning); tsc 0; 121/121 tests;
+          build plus prerender verification passes.
+
+30. **Case Study Visual Refresh (future enhancement; documented Nov 30, 2026, nothing
+    approved or implemented).** Found during the owner's final visual review of PR #31: the
+    individual social media case-study pages still use the previous background treatment.
+    - **Goal:** extend the newly approved BrightPath system to **every** individual
+      case-study page: the champagne palette and tokens (`--ground-champagne*`, Tailwind
+      `champagne`), the approved illustrated artwork, the solid card surfaces (`#F9FAFB`
+      light / `#1A2238` dark), the surface-based gold typography (deep gradient and solid
+      `#846300` on light surfaces) and the 6px button radius.
+    - **Scope:** supersedes the separate case-study items 18–20 (Dale Tiffany and Living
+      Better Life social media case studies, the web project case study views) and covers
+      `/case-study` (`MultiPageFlowSection`, still on `--timeline-bg-light` / `rydpdh`). It
+      touches the case-study components' share of the gradient review (item 8) and the
+      duplicate `portfolio/BrightPathGradientTitle.tsx`.
+    - **Constraints already known:**
+      - `bg-card` is used by these pages and `--card` is undefined; don't define it
+        globally (it would also change both themes at once). Scope per page;
+      - a global `html.light body` champagne rule changes `/case-study` (max Δ24), which is
+        why Phases 2–4 used per-page wrappers;
+      - keep the dark overlays on the client hero photos (they protect the white hero text);
+      - measure every page in both themes at 390/768/1440 (position-aware gradients) and
+        prove dark mode unchanged wherever it isn't meant to change.
+    - **Process:** its own feature branch and PR, started only **after PR #31 is merged and
+      production is verified**, and **after item 31** (the Dale Tiffany content refresh takes
+      priority). Page-by-page design and visual approval; don't expand PR #31's scope.
+
+31. **Dale Tiffany social media content refresh (upcoming; documented Nov 30, 2026, not
+    implemented). Takes priority over item 30.** Replace the Dale Tiffany reels with **10 new
+    reel + thumbnail pairings**. The owner has already collected all 10 Cloudinary asset
+    pairings (IDs to be supplied when the work starts; don't guess them).
+    - **Where:** the Dale Tiffany social media case study (`SocialMediaCaseStudyPage.tsx`,
+      opened from its `/social-media` card and prerendered at
+      `/portfolio/dale-tiffany-social-media` via `CaseStudyPage.tsx`) and its
+      `VideoCarousel.tsx`; check the `/social-media` card too.
+    - **When:** its own feature branch and PR, after PR #31 is merged and production is
+      verified and after the testimonial PR (item 33), and before the item 30 visual
+      refresh. Content only; the case-study redesign
+      stays item 30.
+    - **Checks to plan:** each asset's delivery and dimensions; poster/thumbnail pairing per
+      reel; versioned URLs (item 24); the snapshot timing of `VideoCarousel` mount
+      animations (see Known issues); page weight; video carousel keyboard access.
+
+32. **Reviews page featured-card surfaces (styling consistency; documented Nov 30, 2026, not
+    changed). Planned for the testimonial PR (item 33), not PR #31.** In light mode the
+    featured testimonials on `/reviews` are light blue, not the approved off-white card
+    surface. Cause: `FeaturedTestimonials.tsx` hard-codes
+    `bg-gradient-to-br from-[#f8fbff] to-[#edf4ff]` (dark: `#111a31 → #1A2238`). The regular
+    `ReviewCard` already uses the approved `bg-gray-50` (light) / `#1A2238` (dark), as do the
+    homepage "How I Help" and the listing cards. Likely fix: `bg-gray-50` in light only, then
+    re-measure contrast (label `text-primary`, body `text-gray-800`) and get visual approval.
+
+33. **Testimonial improvements and Robin Walsh as the third client review (audited Nov 30,
+    2026; planned decisions recorded, NOT implemented).** A separate branch and PR after
+    PR #31; it also carries item 32. The owner will add Robin's review in WordPress **after**
+    the code is deployed.
+    - **How testimonials work today:** both the homepage and `/reviews` are **dynamic**, from
+      WordPress (`reviews` post type with ACF) via `netlify/functions/reviews.js` →
+      `/api/reviews` → `services/reviews.service.ts` (`fetchReviews`). Nothing is hard-coded.
+      Live today: 2 reviews (Bridget Phifer, Living Better Life, id 139; Marlene Fenton,
+      Angel City Massage, id 122). ACF fields: `reviewer_name`, `reviewer_role`,
+      `reviewer_company`, `project_context`, `rating`, `featured`, `review_excerpt`,
+      `review_text`, `client_headshot` (WordPress media URLs on `cms.brightpathwebstudio.org`),
+      `review_date` (day-first, e.g. `16/01/2026`). The REST schema doesn't expose ACF field
+      types; check `review_text`'s type in ACF.
+      - **Homepage** (`ReviewWidget.tsx`): every review as a `ReviewCard` with
+        `review_excerpt` (or the first 180 characters of `review_text`) and "Read more" →
+        `/reviews`, `grid-cols-1 md:grid-cols-3`. Byline is `role • company`.
+      - **`/reviews`:** `splitFeaturedReviews` features up to 2 reviews chosen by the
+        hard-coded `FEATURED_AUTHORS = ['bridget', 'marlene']`; the ACF `featured` flag is
+        read (`Review.featured`) but ignored. Featured cards: `lg:grid-cols-2`, full quote.
+        The rest: `ReviewCard` grid `md:grid-cols-2 lg:grid-cols-3`. Today's code would put
+        Robin alone in that grid (424×1306 px at 1440).
+      - **WordPress publishing is live immediately** (no deploy): keep Robin as a draft
+        until the code ships.
+    - **Robin's testimonial (preserve exactly):** `src/data/caseStudies/awestruckIntelligence.ts`,
+      `testimonial`. Heading (`quoteTitle`) "Why Hire Tisha in the Age of DIY Website Builders
+      and AI?"; **11 paragraphs** (an earlier note said 13; that was wrong); `author` "Robin
+      Walsh"; `role` "Founder, AweStruck Intelligence"; straight quotes, spaced em dashes.
+      Photo: local `public/images/case-studies/awestruck/robin-profile.png` (400×400,
+      196 KB), **no Cloudinary copy** (BrightPath's account 404s; Robin's `ddquft3sh` belongs
+      to the AweStruck site). Upload it to WordPress media like the other headshots. **The
+      case-study testimonial itself stays as it is.**
+    - **Planned decisions (owner, Nov 30, 2026):**
+      1. **Paragraphs and entities.** `stripHtml` in `reviews.service.ts:47` replaces all
+         whitespace with one space, and stripping `<p>` tags would merge them too. Plan:
+         convert `</p>`, `<br>` and blank lines to breaks, strip tags, decode entities, split
+         into a `paragraphs: string[]`, and render each as **plain text through React**
+         (never `dangerouslySetInnerHTML`). Keep the homepage excerpt behaviour unchanged. Add
+         a unit test.
+      2. **Featured by the WordPress field**, not names. Migration: **Bridget's `featured` is
+         `true`, Marlene's is `false`**, so tick Marlene's checkbox before (or as) the code
+         ships, and fall back to the current name list when no review is flagged, so nothing
+         drops out. Labels already come from `project_context`.
+      3. **Investigate optional ACF fields** for a testimonial heading (Robin's `quoteTitle`
+         has none) and a display order (WordPress returns newest first, so Robin would lead).
+      4. **No invented star rating.** The case study has none and the homepage `ReviewCard`
+         shows stars; investigate supporting reviews without a rating (hide the stars).
+      5. **Layout:** featured reviews in two columns from 1024px; an odd final card spans the
+         full width; constrain the quote to a comfortable reading width. Measured with a mock
+         (test browser only): a full-width Robin is 1336×738 at 1440, 960×906 at 1024;
+         below 1024 everything is one column (704×1046 at 768).
+      6. **Homepage:** investigate a limit of three testimonials plus a link to all reviews
+         (a fourth would wrap; cards are 208px wide at 768 even today).
+      7. **Item 32** (featured card surface) ships in the same PR.
+    - **WordPress fields for Robin:** `reviewer_name` Robin Walsh; `reviewer_role` "Founder,
+      AweStruck Intelligence"; `reviewer_company` blank (the byline would otherwise repeat
+      "• AweStruck Intelligence"); `project_context` AweStruck Intelligence (label "Featured
+      Endorsement • AweStruck Intelligence"); `review_text` the 11 paragraphs as plain text
+      with blank lines between; `review_excerpt` in Robin's exact words (owner's choice);
+      `rating` only if Robin actually gave one; `client_headshot` the uploaded photo;
+      `review_date` day-first; `featured` ticked.
+    - **Planned order (owner, Nov 30, 2026):**
+      1. Finish PR #31 and verify production.
+      2. This testimonial PR (items 32–33).
+      3. WordPress updates (Marlene's `featured`, any new fields) and publish Robin's
+         review, after the code is deployed.
+      4. Dale Tiffany content refresh (item 31).
+      5. Case Study Visual Refresh (item 30).
+
+34. **Services "Our Process" phase flip cards: interaction cues and accessibility (investigated
+    Nov 30, 2026; approach APPROVED by the owner for a separate future PR; NOT implemented).**
+    Only the six WordPress-driven phase cards (`src/components/ui/FlipCard/FlipCard.tsx`,
+    `FlipCard.css`, rendered by `FlipCardContainer` in `ServicesPage.tsx`), not the other
+    Services cards.
+    - **Findings (deploy preview, measured):**
+      - the flip is **hover-only CSS** (`.flip-card-container:hover .flip-card`); no click
+        handler, nothing focusable on the front, no visible hint that the cards flip;
+      - **keyboard:** Tab skips the fronts and lands on the six hidden back-face "Let's Talk"
+        links, **two tab stops each** (`<Link><button>` nested controls); focus sits on
+        invisible controls and the card never flips;
+      - **touch** (emulated iPhone, Chromium): the first tap flips (sticky hover); tapping
+        again or elsewhere doesn't flip back, so the back's "Tap to flip back →" line is
+        false. Real iOS Safari still needs checking;
+      - **reduced motion:** the 0.65s flip isn't disabled;
+      - the unused `group-hover:rotate-y-180` class has no `group` parent.
+    - **Plan (owner-approved approach):**
+      1. **Visible cues:** a rotate icon plus "Explore this phase" pinned 10px above the
+         bottom of each front (front `padding-bottom` about 30px), the same position on all
+         six cards. On the back, the existing "Tap to flip back →" line becomes icon plus
+         "Flip back". Optional intro line under the section lede: "Select each phase to
+         discover what goes into building your website." (`.services-body`).
+      2. **Accessible buttons:** both cues are real `<button type="button">`s. The **whole
+         card isn't a button**, because the back holds the "Let's Talk" link. Tapping elsewhere
+         on a face may also flip it (a pointer convenience on a non-focusable element).
+         Phase-specific accessible names: visible text plus visually hidden phase, e.g.
+         "Explore this phase: Research & Planning"; the front button gets `aria-expanded` /
+         `aria-controls` for the back.
+      3. **Reliable touch:** a `flipped` state toggles an `is-flipped` class; hover-flipping is
+         limited to `(hover: hover) and (pointer: fine)`, so touch uses the explicit buttons.
+      4. **Keyboard and focus:** Enter/Space flips (native button). Focus moves to "Flip
+         back" after flipping, and back to "Explore this phase" after returning. Visible focus
+         rings: theme gold on the front, midnight/cream on the back.
+      5. **Hidden face:** `aria-hidden` plus `tabIndex={-1}` on its controls (not `inert`,
+         which would block mouse clicks on a hover-revealed back).
+      6. **No nested controls:** the back CTA becomes a single `<Link className="flip-card-cta
+         …">` with identical styling.
+      7. **Reduced motion:** `@media (prefers-reduced-motion: reduce) { .flip-card {
+         transition: none; } }` (instant swap).
+      8. **Cue colours per face** (mocked in a test browser, Nov 30): front light `#846300`
+         5.44–5.49:1 (lowest pixel 4.98), front dark `#F2C94C` ≥ 10.7:1 (lowest 9.17). The back
+         face **is** gold, so its cue takes the face label colour: cream on `#846300` 5.18:1
+         (light), midnight on `#F2C94C` 11.07:1 (dark). Gold-on-gold would be invisible.
+    - **Must verify when built:**
+      - the **tight Phase 6 spacing at 1024px: a 4px gap** between its text and the cue (other
+        widths: 39–48px at 390, 28–36 at 768, 16–28 at 1440). Card width is 174px at 1024,
+        and descriptions are already `line-clamp-2` truncated there;
+      - **hover and button interactions don't conflict:** mouse hover still flips; a click on
+        "Explore" while hovering, mouse-out after a click, and keyboard focus during hover all
+        leave a consistent state;
+      - touch on real iOS Safari and Android; keyboard order (one stop per visible control);
+        screen-reader names; focus rings; reduced motion; both themes at 390/768/1024/1440;
+        dark mode otherwise unchanged; phase content stays WordPress-driven.
+    - **Preserve:** phase titles, content, icons, artwork, card dimensions (220px tall) and the
+      flip animation. Estimated scope: `FlipCard.tsx`, `FlipCard.css`, one line in
+      `ServicesPage.tsx`, about 60–90 lines.
+
+35. **Services hero below 1024px: lighthouse hidden under the navigation (pre-existing; found
+    Nov 30, 2026; documented only, NOT fixed).** A separate future PR, not PR #31.
+    - **Pre-existing:** since `fb8b2be` (Aug 15, 2026). Production (`6b09c7be…`) and the PR #31
+      preview measure identically at 10 viewports. PR #31 only recoloured the light
+      `.services-hero__scrim`.
+    - **Cause:** below 1024px the CSS (`globals.css`, the `max-width: 1023px` block after
+      ".services-body") says "the photo becomes a band under the copy, the same recomposition
+      the homepage hero uses". But `ServicesPage.tsx` renders `.services-hero__media` (line
+      140) **before** `.services-hero__inner` (line 164), and the block layout keeps DOM order.
+      So the photo band sits at the **top** of the page, under the fixed 82px navigation bar.
+    - **Measured** (dark; the light image uses the same rule; source 1717×916, `object-position:
+      72% 40%`): at 390×844 the roof tip is at y 35, the lantern top at 44 and the light at 59;
+      at 768×1024 they're at 34, 49 and 73. **All behind the 82px header**, inside the band's
+      top fade (transparent → opaque by 46%). Only the tower shows.
+    - **Unnecessary spacing:** the copy below the band keeps `padding-top: 7.5rem`, which
+      assumes it starts under the navigation bar, so there's a large gap between the artwork
+      and the eyebrow/headline.
+    - **Desktop is fine, preserve it:** at ≥1024px the photo is the right-hand panel
+      (`object-position: 72% 42%`) and the whole lighthouse clears the header (roof tip y 97 at
+      1280×720, 122 at 1440×900, 146 at 1920×1080, 194 at 2560×1440).
+    - **Proposed correction (below 1024px only):** copy first, artwork band below, as on the
+      homepage hero. For example, make `.services-hero` a flex column and give
+      `.services-hero__media` `order: 2` (or swap the DOM order and keep the desktop absolute
+      panel), then re-balance the copy padding (top padding for the header; less bottom
+      padding) and re-check the band's `object-position`, mask and scrim so the lantern, roof
+      and finial sit inside the opaque part of the band.
+    - **Preserve:** desktop layouts at 1024px and above; both themes; the two images and
+      their proportions (no new art, no crop changes beyond positioning); approved colours,
+      scrims and type.
+    - **Verify:** the **entire lighthouse** (finial to base) visible, clear of the header
+      and not lost in the fade, at representative phone and tablet widths (375, 390, 430,
+      768, 820, 1023) in both themes; heading/lede contrast; no layout shift at 1024; page
+      heights; dark and light desktop pixel-identical. **Visual approval by the owner before
+      merging.**
+
 ## Project Overview
+
 Portfolio website for Tisha Di Fresco / BrightPath Web Studio LLC. Built with React + TypeScript + Vite + Tailwind CSS + Framer Motion.
 
 ## Tech Stack
@@ -232,6 +1027,9 @@ Portfolio website for Tisha Di Fresco / BrightPath Web Studio LLC. Built with Re
   functions. It lives outside `netlify/functions` so Netlify doesn't deploy it as a function
 - `src/utils/analytics.ts` + `netlify/functions/analytics-region.js` - GA4 loader and its
   U.S.-only region check
+- `src/config/pageBackgrounds.ts` - `PORTFOLIO_BACKGROUNDS`, the four Cloudinary artwork
+  URLs (light/dark × mobile/desktop) shared by `/portfolio` and `/social-media`. Both pages
+  apply them unveiled: `bg-cover bg-center bg-no-repeat md:bg-fixed`, with no overlays
 - `src/config/contact.ts` - `BUSINESS`, the single source for public contact details and the
   business social URLs (`BUSINESS.social`, rendered via `SOCIAL_LINKS` in the footer and on the
   Contact page). `index.html` JSON-LD, including `sameAs`, must be kept in sync by hand. The
@@ -782,7 +1580,10 @@ Browser → `POST /api/contact-inquiry` (Netlify Function) → Apps Script v2 (`
     lighthouse emblem, centred above the heading.
   - **1440px and up, light**: its **own** image, `--newsletter-art-light` → Cloudinary
     `brightpath/background-images/Optimized_Golden_Lighthouse_on_Topographic_Coast_imar8l`
-    (1942×810; the bare public ID 404s, the folder is required). Full width
+    (re-exported by the owner on Nov 29, 2026: now 1920×1080, warm champagne ground
+    `#FFF6E7`, was 1942×810; same public ID, so it went live without a deploy; the
+    lighthouse still stays whole at 1440 and 1920px; the bare public ID 404s, the folder is
+    required). Full width
     (`100% auto`), anchored `left 42%` so the lighthouse stays whole, standard light grade
     `saturate(1.18)` (`1.6` turned the glow lemon-yellow). Never point it at the Services art.
   - **1440px and up, dark**: the Services dark artwork, top-anchored. The veil feathers the top

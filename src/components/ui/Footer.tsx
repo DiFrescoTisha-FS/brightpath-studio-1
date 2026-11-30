@@ -1,13 +1,14 @@
 // src/components/Footer.tsx
 
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import type { Theme } from '@/store/appStore';
 import BrightPathGradientTitle from '../BrightPathGradientTitle';
 import { cloudinaryAssets } from '@/data/cloudinaryAssets';
 import NewsletterSignup, { NEWSLETTER_ENABLED } from '../NewsletterSignup';
 import { Facebook, Linkedin } from 'lucide-react';
 import { BUSINESS, SOCIAL_LINKS } from '@/config/contact';
+import { CONTACT_BACKGROUNDS } from '@/config/pageBackgrounds';
 
 const SOCIAL_ICONS = { Facebook, LinkedIn: Linkedin } as const;
 
@@ -27,6 +28,18 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
   // under the 4.5:1 small-text minimum.
   const smallTextClasses = theme === 'dark' ? 'text-gray-400' : 'text-gray-600';
 
+  // On /contact the band continues the Contact page's own background instead of
+  // restarting the lighthouse (owner-approved, maintenance item 29). The class
+  // only switches the decorative layers, light mode only (`.newsletter-band--
+  // contact` in globals.css); the signup section itself is unchanged. The
+  // image comes from the shared config, so page and band can't drift apart.
+  // Netlify serves prerendered routes with a trailing slash (/contact/).
+  const { pathname } = useLocation();
+  const isContact = pathname.replace(/\/+$/, '') === '/contact';
+  const bandStyle = isContact
+    ? ({ '--newsletter-canvas': `url('${CONTACT_BACKGROUNDS.light.desktop}')` } as React.CSSProperties)
+    : undefined;
+
   return (
     <footer className={`site-footer ${NEWSLETTER_ENABLED ? 'pb-12' : 'py-12'} ${footerClasses}`}>
       {/* Full-width artwork band behind the signup (`newsletter-band` in
@@ -35,7 +48,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
           which has its own. The band supplies the top padding the footer
           would otherwise have. */}
       {NEWSLETTER_ENABLED && (
-        <div className="newsletter-band">
+        <div className={`newsletter-band${isContact ? ' newsletter-band--contact' : ''}`} style={bandStyle}>
           <div aria-hidden="true" className="newsletter-band__art" />
           <div aria-hidden="true" className="newsletter-band__veil" />
           <div className="newsletter-band__inner container mx-auto px-4 text-center">
@@ -69,7 +82,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
         <BrightPathGradientTitle
           as="p"
           className="font-lato mt-2"
-          textColor='text-neutral-500 dark:text-gray-200'
+          textColor='text-[rgba(26,34,56,0.82)] dark:text-gray-200'
           gradientWords={["Edward", "Almeida"]}
           emphasis="solid"
         >
@@ -81,11 +94,11 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
           <Link to="/terms-of-service" className={`font-lato ${theme === 'dark' ? 'text-shadow-md' : ''} ${linkClasses}`}>
             Terms of Service
           </Link>
-          <span className="text-gray-500">|</span>
+          <span aria-hidden="true" className="text-gray-600 dark:text-gray-400">|</span>
           <Link to="/privacy-policy" className={`font-lato ${theme === 'dark' ? 'text-shadow-md' : ''} ${linkClasses}`}>
             Privacy Policy
           </Link>
-          <span className="text-gray-500">|</span>
+          <span aria-hidden="true" className="text-gray-600 dark:text-gray-400">|</span>
           <Link to="/contact" className={`font-lato ${theme === 'dark' ? 'text-shadow-md' : ''} ${linkClasses}`}>
             Contact Us
           </Link>

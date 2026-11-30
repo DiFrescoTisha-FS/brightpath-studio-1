@@ -6,6 +6,7 @@ import { PageMeta } from '@/components/PageMeta';
 import { BUSINESS, SOCIAL_LINKS } from '@/config/contact';
 import { analyticsSafeUrl, loadAnalytics, trackEvent } from '@/utils/analytics';
 import { IS_PRERENDER } from '@/utils/isPrerender';
+import { CONTACT_BACKGROUNDS } from '@/config/pageBackgrounds';
 
 const SOCIAL_ICONS = { Facebook, LinkedIn: Linkedin } as const;
 
@@ -42,18 +43,6 @@ const newSubmissionId = (): string => {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
 };
 
-
-// Background images by theme and device
-const BG_IMAGES = {
-  light: {
-    desktop: 'https://res.cloudinary.com/djqw1de3s/image/upload/v1779684787/brightpath/background-images/09733844-51EB-4FED-9D45-96D27F6B5721_h0pgqv.png',
-    mobile: 'https://res.cloudinary.com/djqw1de3s/image/upload/v1779713339/brightpath/background-images/DD66B962-520A-4DB7-B601-AF7B05C10EA4_x49gkb.png',
-  },
-  dark: {
-    desktop: 'https://res.cloudinary.com/djqw1de3s/image/upload/v1779684835/brightpath/background-images/39D0F6A1-1E44-47D3-AF62-76DA60A068D2_vrt9t4.png',
-    mobile: 'https://res.cloudinary.com/djqw1de3s/image/upload/v1779711137/brightpath/background-images/775767A6-F757-46B8-BEDB-07E2CAFAE02A_tzca8a.png',
-  },
-};
 
 const ContactPage: React.FC = () => {
   const { theme } = useAppStore(); // Get the current theme
@@ -154,7 +143,7 @@ const ContactPage: React.FC = () => {
     textBoxBG: theme === 'dark' ? 'bg-gray-700' : 'bg-[#f9fafb]'
   };
 
-  const bgImages = theme === 'dark' ? BG_IMAGES.dark : BG_IMAGES.light;
+  const bgImages = theme === 'dark' ? CONTACT_BACKGROUNDS.dark : CONTACT_BACKGROUNDS.light;
 
   return (
     <>
@@ -384,7 +373,7 @@ const ContactPage: React.FC = () => {
                   required
                   maxLength={200}
                   autoComplete="name"
-                  className={`w-full px-4 py-3 ${themeClasses.inputBg} border ${themeClasses.inputBorder} rounded-lg ${themeClasses.inputText} font-lato ${themeClasses.inputPlaceholder} focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors`}
+                  className={`w-full px-4 py-3 ${themeClasses.inputBg} border ${themeClasses.inputBorder} rounded-md ${themeClasses.inputText} font-lato ${themeClasses.inputPlaceholder} focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors`}
                   placeholder="Enter your full name"
                 />
               </div>
@@ -409,7 +398,7 @@ const ContactPage: React.FC = () => {
                   required
                   maxLength={254}
                   autoComplete="email"
-                  className={`w-full px-4 py-3 ${themeClasses.inputBg} border ${themeClasses.inputBorder} rounded-lg ${themeClasses.inputText} font-lato ${themeClasses.inputPlaceholder} focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors`}
+                  className={`w-full px-4 py-3 ${themeClasses.inputBg} border ${themeClasses.inputBorder} rounded-md ${themeClasses.inputText} font-lato ${themeClasses.inputPlaceholder} focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors`}
                   placeholder="Enter your email address"
                 />
               </div>
@@ -433,7 +422,7 @@ const ContactPage: React.FC = () => {
                   required
                   maxLength={5000}
                   rows={6}
-                  className={`w-full px-4 py-3 ${themeClasses.inputBg} border ${themeClasses.inputBorder} rounded-lg ${themeClasses.inputText} font-lato ${themeClasses.inputPlaceholder} focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors resize-vertical`}
+                  className={`w-full px-4 py-3 ${themeClasses.inputBg} border ${themeClasses.inputBorder} rounded-md ${themeClasses.inputText} font-lato ${themeClasses.inputPlaceholder} focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors resize-vertical`}
                   placeholder="Tell us about your project and how we can help illuminate your path to success..."
                 />
               </div>
@@ -469,7 +458,7 @@ const ContactPage: React.FC = () => {
                 // app takes over would reload the page with the visitor's
                 // details in the URL instead of sending them.
                 disabled={loading || IS_PRERENDER}
-                className={`w-full bg-primary hover:bg-yellow-400 text-shadow-md text-slate-800 font-lato font-bold py-3 px-6 rounded-lg transition-all duration-300 transform shadow-lg hover:shadow-xl
+                className={`w-full bg-primary hover:bg-yellow-400 text-shadow-md text-slate-800 font-lato font-bold py-3 px-6 rounded-md transition-all duration-300 transform shadow-lg hover:shadow-xl
                 ${loading ? 'opacity-50 cursor-not-allowed' : 'hover:bg-yellow-400 hover:scale-105'}`}
               >
                 {loading ? 'Sending...' : 'Send Message'}

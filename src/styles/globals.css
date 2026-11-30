@@ -78,6 +78,17 @@
     --input: 214.3 31.8% 91.4%;
     --ring: 222.2 84% 4.9%;
     --radius: 0.5rem;
+
+    /* Champagne light-mode grounds (owner standard, Nov 29, 2026; see CLAUDE.md,
+       maintenance item 28). Section backgrounds, edge feathers, heading pools and
+       scrims all draw from these three values, so the light palette can't drift.
+       RGB channel triplets so fades reuse them with alpha:
+       rgb(var(--ground-champagne) / 0.74). Only `html.light` rules use them; dark
+       mode never reads them. Not for text: the cream label on gold fills stays
+       --primary-foreground (#FAF6EF, 5.18:1 on #846300). */
+    --ground-champagne: 255 246 231;      /* #FFF6E7 grounds, feathers, pools, scrims */
+    --ground-champagne-lift: 251 240 221; /* #FBF0DD gentle mid-section lift (My Work, Beacon, Tech Stack, Maintenance, footer) */
+    --ground-champagne-deep: 248 236 213; /* #F8ECD5 footer close and bottom settles */
   }
 
   /* ====================================
@@ -162,29 +173,37 @@
        can't import from TS. Transforms mirror buildCloudinaryUrl defaults:
        f_auto/q_auto:good/w_1920/c_limit/dpr_auto. */
     --timeline-bg-light: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/brightpath/background-images/2FA7BEB5-2F9F-4CA6-A6AC-312BD3DEF319_rydpdh.png');
+    /* About page's own light artwork (owner's champagne re-export, 1920x1600,
+       Nov 29, 2026). Separate from --timeline-bg-light on purpose: that one is
+       also used by MultiPageFlowSection on the deferred /case-study page, which
+       keeps the previous image until its own redesign. */
+    --about-bg-light: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/v1796012653/brightpath/background-images/brightpath-about-light-warm_pqctvi');
     --timeline-bg-dark: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/brightpath/background-images/30C31BFE-DFC0-4B78-8092-B0977853A8B0_cspwa9.png');
 
     /* The same homepage background artwork, exposed to CSS so the Services
        sections can reuse the real motifs — lighthouse, topographic linework,
        route dots, compass rose — instead of a separate invented decoration.
        Same reason as the timeline vars above: CSS can't import from TS. */
-    --home-art-services-light: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/brightpath/background-images/09733844-51EB-4FED-9D45-96D27F6B5721_h0pgqv');
+    --home-art-services-light: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/brightpath/background-images/Lighthouse_recolred_resized_kqoevq');
     --home-art-services-dark: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/brightpath/background-images/39D0F6A1-1E44-47D3-AF62-76DA60A068D2_vrt9t4');
-    --home-art-compass-light: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/brightpath/background-images/773F3E3F-CEF6-4DA0-BB15-AC025AEAA336_qhyuw3');
+    --home-art-compass-light: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/brightpath/background-images/brightpath-compass-light-desktop-warm_rhzuza');
     --home-art-compass-dark: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/brightpath/background-images/A8DC3DBB-E83E-4F6D-8BE0-EB82145DF29A_cyrlwi');
 
     /* Portrait-oriented variants of the same two artworks, at w_1200. The
        homepage swaps to these below `md` so the wide desktop composition
        doesn't crop badly on a phone; Services does the same. */
-    --home-art-services-light-mobile: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1200/c_limit/dpr_auto/brightpath/background-images/DD66B962-520A-4DB7-B601-AF7B05C10EA4_x49gkb');
+    --home-art-services-light-mobile: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1200/c_limit/dpr_auto/v1796011657/brightpath/background-images/brightpath-lighthouse-light-mobile-warm_ipomvx');
     --home-art-services-dark-mobile: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1200/c_limit/dpr_auto/brightpath/background-images/775767A6-F757-46B8-BEDB-07E2CAFAE02A_tzca8a.png');
-    --home-art-compass-light-mobile: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1200/c_limit/dpr_auto/brightpath/background-images/E163A136-43C0-4F7A-A3BC-D9F60A029A6E_nonghd');
+    --home-art-compass-light-mobile: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1200/c_limit/dpr_auto/v1796012082/brightpath/background-images/BrightPath-Compass-Light-Mobile_rf6uvt');
     --home-art-compass-dark-mobile: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1200/c_limit/dpr_auto/brightpath/background-images/786F78DB-EC9D-478E-9F21-52905E7BEB81_rsel8f');
 
     /* The newsletter band's own light artwork (lighthouse left, contours and
-       glow right), used from 1440px only. Separate from the Services art so
+       glow right), used from 1440px only. Versioned (`v1795965334` = the owner's
+       Nov 29, 2026 re-export, 1920x1080) so browsers holding the previous file
+       fetch the new one; Cloudinary ignores the version value when choosing the
+       asset, it only changes the cache key. Bump it on the next re-export. Separate from the Services art so
        neither can change the other. */
-    --newsletter-art-light: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/brightpath/background-images/Optimized_Golden_Lighthouse_on_Topographic_Coast_imar8l');
+    --newsletter-art-light: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/v1795965334/brightpath/background-images/Optimized_Golden_Lighthouse_on_Topographic_Coast_imar8l');
   }
 
   .dark {
@@ -435,7 +454,9 @@
 .studio-cta--primary {
   padding: calc(1.05rem - 1px) calc(2.1rem - 1px);
   border: 1px solid #f2c94c;
-  border-radius: 2px;
+  /* 6px, Tailwind's rounded-md: the one corner radius for every primary and
+     outlined button and form field (owner decision, maintenance item 29). */
+  border-radius: calc(var(--radius) - 2px);
   background: transparent;
 }
 
@@ -590,17 +611,17 @@
    ==================================== */
 
 html.light .studio-hero {
-  background: #faf6ef;
+  background: rgb(var(--ground-champagne));
 }
 
-/* The photograph is a dark interior, so on cream the blend has to work the
-   opposite way: partial mask alpha lets the cream through and lifts the
-   image rather than deepening it. The dissolve is given a longer runway
-   (full opacity at 60% instead of 52%) because a dark edge reads more
-   sharply against a light ground, and a small exposure lift keeps the photo
-   from sitting on the page as a heavy block. */
+/* The photograph is a dark interior, so on the light ground the blend has to
+   work the opposite way: partial mask alpha lets the champagne through and
+   lifts the image rather than deepening it. The dissolve is given a longer
+   runway (full opacity at 55% instead of 52%) because a dark edge reads more
+   sharply against a light ground. No exposure lift (the former brightness(1.06)
+   milked the shadows; removed Nov 2026 with the champagne palette). */
 html.light .studio-hero__img {
-  filter: brightness(1.06) saturate(1.03);
+  filter: saturate(1.03);
   -webkit-mask-image:
     linear-gradient(to right,
       rgba(0, 0, 0, 0) 0%,
@@ -631,21 +652,17 @@ html.light .studio-hero__img {
 
 html.light .studio-hero__scrim {
   background:
-    /* left-to-right dissolve into the cream field */
+    /* left-to-right dissolve into the champagne field */
     linear-gradient(100deg,
-      #faf6ef 0%,
-      #faf6ef 19%,
-      rgba(250, 246, 239, 0.72) 34%,
-      rgba(250, 246, 239, 0.24) 53%,
-      rgba(250, 246, 239, 0) 70%),
-    /* warm veil so the dark photo sits in the same light as the page */
-    linear-gradient(to right,
-      rgba(250, 246, 239, 0.1) 0%,
-      rgba(250, 246, 239, 0.06) 100%),
+      rgb(var(--ground-champagne)) 0%,
+      rgb(var(--ground-champagne)) 19%,
+      rgb(var(--ground-champagne) / 0.72) 34%,
+      rgb(var(--ground-champagne) / 0.24) 53%,
+      rgb(var(--ground-champagne) / 0) 70%),
     /* settle the bottom edge into the section below */
     linear-gradient(to top,
-      rgba(241, 233, 218, 0.55) 0%,
-      rgba(241, 233, 218, 0) 27%);
+      rgb(var(--ground-champagne-deep) / 0.55) 0%,
+      rgb(var(--ground-champagne-deep) / 0) 27%);
 }
 
 html.light .studio-hero__eyebrow {
@@ -791,7 +808,7 @@ html.light .about-hero__cta .studio-cta--ghost,
 html.light .about-hero__cta .studio-cta--ghost:hover {
   padding: calc(1.05rem - 1px) calc(1.6rem - 1px);
   border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 2px;
+  border-radius: calc(var(--radius) - 2px);
   background: rgba(10, 15, 24, 0.62);
   color: #ffffff;
 }
@@ -845,16 +862,13 @@ html.light .about-hero__cta .studio-cta:focus-visible {
   html.light .studio-hero__scrim {
     background:
       linear-gradient(to bottom,
-        #faf6ef 0%,
-        rgba(250, 246, 239, 0.5) 26%,
-        rgba(250, 246, 239, 0) 55%),
+        rgb(var(--ground-champagne)) 0%,
+        rgb(var(--ground-champagne) / 0.5) 26%,
+        rgb(var(--ground-champagne) / 0) 55%),
       linear-gradient(to top,
-        #faf6ef 0%,
-        rgba(250, 246, 239, 0.45) 22%,
-        rgba(250, 246, 239, 0) 50%),
-      linear-gradient(to right,
-        rgba(250, 246, 239, 0.14) 0%,
-        rgba(250, 246, 239, 0.1) 100%);
+        rgb(var(--ground-champagne)) 0%,
+        rgb(var(--ground-champagne) / 0.45) 22%,
+        rgb(var(--ground-champagne) / 0) 50%);
   }
 }
 
@@ -911,6 +925,11 @@ html.light .about-hero__cta .studio-cta:focus-visible {
 .nav-cta:focus-visible {
   outline: 2px solid #f2c94c;
   outline-offset: 3px;
+}
+
+/* The text links get a near-square ring; the CTA keeps its own 6px corners,
+   which the focus outline follows. */
+.nav-link:focus-visible {
   border-radius: 1px;
 }
 
@@ -926,7 +945,7 @@ html.light .about-hero__cta .studio-cta:focus-visible {
   font-size: 0.78rem;
   letter-spacing: 0.05em;
   padding: 0.6rem 1.15rem;
-  border-radius: 2px;
+  border-radius: calc(var(--radius) - 2px);
   border: 1px solid rgba(242, 201, 76, 0.55);
   background: transparent;
   color: #f2c94c;
@@ -1036,20 +1055,11 @@ html.dark .home-services__art {
   filter: brightness(0.9) saturate(0.82) contrast(1.12);
 }
 
-/* Light mode needs the opposite treatment. There is almost no overlay here to
-   remove, so the faintness is the artwork's own low contrast against cream —
-   the only lever that moves it is grading the art itself.
-
-   It has to be `brightness`, not `contrast`. The light artwork is near-white
-   with its contour linework only a few values below the cream ground, so a
-   contrast lift clips all of it to pure white: a trial at contrast(1.14)
-   erased the topographic lines across these sections entirely, dropping the
-   share of the section carrying visible artwork from 95% to 2%. Easing
-   brightness down instead separates the artwork from the cream without
-   touching the top of the range, so the linework survives. */
-html.light .home-services__art {
-  filter: brightness(0.955) saturate(1.18);
-}
+/* Light mode carries no CSS grade (removed Nov 29, 2026): the champagne
+   light artwork is graded in Photoshop, so it shows in its own colours.
+   If a grade is ever reintroduced, use `brightness`, never `contrast` — a
+   contrast lift clips the near-white linework to pure white (a trial at
+   contrast(1.14) erased the topographic lines entirely). */
 
 html.dark .home-services__veil {
   background:
@@ -1110,10 +1120,10 @@ html.dark .home-work {
 
 html.light .home-work {
   background: linear-gradient(to bottom,
-    #faf6ef 0%,
-    #f5efe3 42%,
-    #f5efe3 60%,
-    #faf6ef 100%);
+    rgb(var(--ground-champagne)) 0%,
+    rgb(var(--ground-champagne-lift)) 42%,
+    rgb(var(--ground-champagne-lift)) 60%,
+    rgb(var(--ground-champagne)) 100%);
 }
 
 /* Hairline separation instead of a colour change. Fading both ends keeps it
@@ -1156,10 +1166,6 @@ html.dark .home-reviews__art {
   filter: brightness(0.87) saturate(0.8) contrast(1.11);
 }
 
-html.light .home-reviews__art {
-  filter: brightness(0.955) saturate(1.18);
-}
-
 html.dark .home-reviews__veil {
   background:
     /* Localized protection for the heading. The review cards below carry
@@ -1190,22 +1196,22 @@ html.dark .home-reviews__veil {
       rgba(15, 24, 41, 0.2) 100%);
 }
 
-/* Light feathers the two edges into cream so the section stops reading as a
+/* Light feathers the two edges into champagne so the section stops reading as a
    band, plus the same localized pool behind the heading. */
 html.light .home-reviews__veil {
   background:
     radial-gradient(34% 20% at 50% 20%,
-      rgba(250, 246, 239, 0.72) 0%,
-      rgba(250, 246, 239, 0.4) 54%,
-      rgba(250, 246, 239, 0) 100%),
+      rgb(var(--ground-champagne) / 0.72) 0%,
+      rgb(var(--ground-champagne) / 0.4) 54%,
+      rgb(var(--ground-champagne) / 0) 100%),
     linear-gradient(to bottom,
-      #faf6ef 0%,
-      rgba(250, 246, 239, 0.44) 5%,
-      rgba(250, 246, 239, 0) 16%),
+      rgb(var(--ground-champagne)) 0%,
+      rgb(var(--ground-champagne) / 0.44) 5%,
+      rgb(var(--ground-champagne) / 0) 16%),
     linear-gradient(to top,
-      #faf6ef 0%,
-      rgba(250, 246, 239, 0.46) 6%,
-      rgba(250, 246, 239, 0) 17%);
+      rgb(var(--ground-champagne)) 0%,
+      rgb(var(--ground-champagne) / 0.46) 6%,
+      rgb(var(--ground-champagne) / 0) 17%);
 }
 
 /* --- A Beacon in the Digital Fog -------------------------------------- */
@@ -1234,10 +1240,10 @@ html.light .home-story {
       rgba(242, 201, 76, 0.1) 0%,
       rgba(242, 201, 76, 0) 62%),
     linear-gradient(to bottom,
-      #faf6ef 0%,
-      #f6f0e5 42%,
-      #f6f0e5 58%,
-      #faf6ef 100%);
+      rgb(var(--ground-champagne)) 0%,
+      rgb(var(--ground-champagne-lift)) 42%,
+      rgb(var(--ground-champagne-lift)) 58%,
+      rgb(var(--ground-champagne)) 100%);
 }
 
 /* Matches the My Work hairline so the gradient sections share one rhythm. */
@@ -1271,17 +1277,17 @@ html.light .home-story::before {
 html.light .home-services__veil {
   background:
     radial-gradient(40% 21% at 50% 21%,
-      rgba(250, 246, 239, 0.74) 0%,
-      rgba(250, 246, 239, 0.42) 54%,
-      rgba(250, 246, 239, 0) 100%),
+      rgb(var(--ground-champagne) / 0.74) 0%,
+      rgb(var(--ground-champagne) / 0.42) 54%,
+      rgb(var(--ground-champagne) / 0) 100%),
     linear-gradient(to bottom,
-      #faf6ef 0%,
-      rgba(250, 246, 239, 0.42) 5%,
-      rgba(250, 246, 239, 0) 15%),
+      rgb(var(--ground-champagne)) 0%,
+      rgb(var(--ground-champagne) / 0.42) 5%,
+      rgb(var(--ground-champagne) / 0) 15%),
     linear-gradient(to top,
-      #faf6ef 0%,
-      rgba(250, 246, 239, 0.46) 5%,
-      rgba(250, 246, 239, 0) 16%);
+      rgb(var(--ground-champagne)) 0%,
+      rgb(var(--ground-champagne) / 0.46) 5%,
+      rgb(var(--ground-champagne) / 0) 16%);
 }
 
 /* --- Homepage services artwork: mobile framing ------------------------- */
@@ -1320,9 +1326,9 @@ html.dark .site-footer {
 
 html.light .site-footer {
   background: linear-gradient(to bottom,
-    #faf6ef 0%,
-    #f7f1e6 42%,
-    #f3ecdd 100%);
+    rgb(var(--ground-champagne)) 0%,
+    rgb(var(--ground-champagne-lift)) 42%,
+    rgb(var(--ground-champagne-deep)) 100%);
 }
 
 /* Replaces the old grey border-t with the hairline used between homepage
@@ -1458,7 +1464,6 @@ html.dark .newsletter-band__art {
 
 html.light .newsletter-band__art {
   background-image: var(--home-art-services-light);
-  filter: brightness(0.955) saturate(1.18);
 }
 
 .newsletter-band__veil {
@@ -1479,9 +1484,9 @@ html.dark .newsletter-band__veil {
 
 html.light .newsletter-band__veil {
   background: radial-gradient(ellipse 30rem 8.5rem at 50% 18rem,
-    rgba(250, 246, 239, 0.74) 0%,
-    rgba(250, 246, 239, 0.42) 54%,
-    rgba(250, 246, 239, 0) 100%);
+    rgb(var(--ground-champagne) / 0.74) 0%,
+    rgb(var(--ground-champagne) / 0.42) 54%,
+    rgb(var(--ground-champagne) / 0) 100%);
 }
 
 @media (min-width: 1440px) {
@@ -1504,13 +1509,11 @@ html.light .newsletter-band__veil {
 
   /* The newsletter's own artwork. Its lighthouse sits lower than the
      Services emblem, so the image is anchored at 42% rather than the top to
-     keep the lighthouse whole from 1440 to 1920px. It's already rich, so it
-     takes the standard light grade; a stronger saturate turned the glow
-     lemon-yellow. */
+     keep the lighthouse whole from 1440 to 1920px. No CSS grade: the art is
+     graded in Photoshop. */
   html.light .newsletter-band__art {
     background-image: var(--newsletter-art-light);
     background-position: left 42%;
-    filter: brightness(0.955) saturate(1.18);
   }
 
   /* Heading protection moves up with the shorter band, and the band's top
@@ -1535,22 +1538,86 @@ html.light .newsletter-band__veil {
         rgba(11, 18, 32, 0) 16%);
   }
 
-  /* Light also feathers the band's edges, into cream, with the same kind of
-     short ramps as .home-reviews__veil. */
+  /* Light also feathers the band's edges, into champagne, with the same kind of
+     short ramps as .home-reviews__veil. The bottom ramp ends on the lift tone,
+     the footer gradient's own colour where the band meets it (as dark mode
+     ends on #0b1220); ending on plain champagne left a ΔE 3.0 step. */
   html.light .newsletter-band__veil {
     background:
       radial-gradient(ellipse 30rem 7rem at 50% 6.5rem,
-        rgba(250, 246, 239, 0.74) 0%,
-        rgba(250, 246, 239, 0.42) 54%,
-        rgba(250, 246, 239, 0) 100%),
+        rgb(var(--ground-champagne) / 0.74) 0%,
+        rgb(var(--ground-champagne) / 0.42) 54%,
+        rgb(var(--ground-champagne) / 0) 100%),
       linear-gradient(to bottom,
-        #faf6ef 0%,
-        rgba(250, 246, 239, 0.42) 5%,
-        rgba(250, 246, 239, 0) 15%),
+        rgb(var(--ground-champagne)) 0%,
+        rgb(var(--ground-champagne) / 0.42) 5%,
+        rgb(var(--ground-champagne) / 0) 15%),
       linear-gradient(to top,
-        #faf6ef 0%,
-        rgba(250, 246, 239, 0.46) 5%,
-        rgba(250, 246, 239, 0) 16%);
+        rgb(var(--ground-champagne-lift)) 0%,
+        rgb(var(--ground-champagne-lift) / 0.46) 5%,
+        rgb(var(--ground-champagne-lift) / 0) 16%);
+  }
+}
+
+/* --- /contact: one continuous background into the band (light only) ----
+   Owner-approved Option B (maintenance item 29). The Contact page shows the
+   champagne lighthouse art, fixed from md; the band then restarted with a
+   second lighthouse. On /contact, Footer.tsx adds `.newsletter-band--contact`
+   and passes the page's own desktop image as `--newsletter-canvas` (from
+   src/config/pageBackgrounds.ts).
+   • Default (phones, touch devices): a plain champagne band. The art layer is
+     hidden and the emblem's reserved space is dropped; the footer ground shows.
+   • Fine-pointer screens from 768px: the art layer shows the SAME image with
+     the page's own treatment (cover, centre, fixed), so both layers are pinned
+     to the viewport and read as one image. Touch devices are excluded because
+     iOS ignores fixed attachment, which would restart the image.
+   The veil keeps the heading pool and the usual bottom feather; only the top
+   feather (the continuous edge) is dropped. No new overlay or
+   filter; the signup section, form and accessibility are untouched; other
+   routes and dark mode are unaffected. */
+html.light .newsletter-band--contact {
+  padding-top: 3rem;
+}
+
+html.light .newsletter-band--contact .newsletter-band__art {
+  display: none;
+}
+
+html.light .newsletter-band--contact .newsletter-band__veil {
+  background: radial-gradient(ellipse 30rem 7rem at 50% 6.5rem,
+    rgb(var(--ground-champagne) / 0.74) 0%,
+    rgb(var(--ground-champagne) / 0.42) 54%,
+    rgb(var(--ground-champagne) / 0) 100%);
+}
+
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  html.light .newsletter-band--contact .newsletter-band__art {
+    display: block;
+    inset: 0;
+    width: auto;
+    height: auto;
+    background-image: var(--newsletter-canvas);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  /* Heading pool plus the band's usual bottom feather into the footer tone (the
+     same ramp every other route uses). Only the top feather is dropped: that is
+     the edge where the canvas continues from the page. */
+  html.light .newsletter-band--contact .newsletter-band__veil {
+    background:
+      radial-gradient(ellipse 30rem 7rem at 50% 6.5rem,
+        rgb(var(--ground-champagne) / 0.74) 0%,
+        rgb(var(--ground-champagne) / 0.42) 54%,
+        rgb(var(--ground-champagne) / 0) 100%),
+      linear-gradient(to top,
+        rgb(var(--ground-champagne-lift)) 0%,
+        rgb(var(--ground-champagne-lift) / 0.46) 5%,
+        rgb(var(--ground-champagne-lift) / 0) 16%);
   }
 }
 
@@ -1594,7 +1661,7 @@ html.light .newsletter__optional { color: rgba(26, 34, 56, 0.74); }
   height: 3.25rem;
   padding: 0 1rem;
   border: 1px solid rgba(245, 240, 232, 0.5);
-  border-radius: 2px;
+  border-radius: calc(var(--radius) - 2px);
   /* Opaque so the artwork band can't show through. It's the colour the old
      rgba(255, 255, 255, 0.04) produced over the #0a0f18 footer ground. */
   background: #141921;
@@ -1767,12 +1834,95 @@ html.dark .contact-light-card .text-brand-gold {
   color: #846300;
 }
 
-.text-gold-deep-gradient {
+.text-gold-deep-gradient,
+/* Listing-page cards (/portfolio, /social-media), light mode: their gradient
+   titles and small gradient labels sit straight on the light artwork, where
+   the bright gradient measured ~1.6–1.8:1. See "Listing-page cards" below. */
+html.light :is(.portfolio-page-bg, .social-media-page-bg) .group .bg-clip-text {
   background-image: linear-gradient(to right, #846300, #604400);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+}
+
+/* --- Listing-page cards, light mode (owner-approved Nov 29, 2026) -------
+   The /portfolio and /social-media cards have no surface of their own in
+   light mode, so their text sits directly on the light page artwork. Scoped
+   to those two pages' background wrappers (the cards appear nowhere else) and
+   to light mode only; dark mode and every other page are untouched. Text
+   styling only — the artwork, its treatment and the cards' layout are not
+   changed. Measured on rendered pixels in CLAUDE.md, maintenance item 23.
+   - Grey card text (descriptions, industry labels, metrics, tags): the
+     approved Services hero lede light colour, rgba(26,34,56,0.82) — the same
+     value as the page subtitles. `text-muted-foreground` measured 4.05–4.37:1
+     here, and `.services-body` (0.74) dipped to 3.95:1 on linework pixels at
+     390px.
+   - Gradient titles and small labels: the deep gold gradient, via the
+     `.text-gold-deep-gradient` rule above.
+   - "View Project" / "View Case Study": the approved light primary CTA —
+     solid #846300 with a cream label (5.18:1), hover darkens the same gold
+     with brightness(0.88), as `html.light .studio-cta--primary` does. The
+     bright gradient fill measured ~1.8:1 at its yellow end. */
+/* Solid card surface (owner-approved, maintenance item 29): the approved
+   off-white of the homepage "How I Help" and Contact cards (gray-50). The cards
+   use `bg-card`, and `--card` is deliberately not defined globally, because the
+   deferred case-study pages share it; so the surface is set here, scoped to the
+   two listing pages and light mode. */
+html.light :is(.portfolio-page-bg, .social-media-page-bg) .group {
+  background-color: #f9fafb;
+}
+
+/* Dark mode: midnight navy, the surface of the homepage "How I Help" dark
+   cards (owner-approved, maintenance item 29). Same scoping and reasons as
+   above; the cards keep their gold border, glow, buttons and badges. */
+html.dark :is(.portfolio-page-bg, .social-media-page-bg) .group {
+  background-color: #1a2238;
+}
+
+/* Light mode: the Dale Tiffany card's hover-only "BEFORE" badge. Its
+   `bg-destructive` red (#EF4444) carried the white 12px label at only 3.67:1;
+   Tailwind red-600 (#DC2626) gives 4.63:1 (owner-approved). Scoped to the
+   listing cards, where this is the only `bg-destructive` element; the shared
+   --destructive token (button variants, case-study page) and dark mode
+   (#7F1D1D, 9.86:1) are unchanged. */
+html.light .portfolio-page-bg .group .bg-destructive {
+  background-color: #dc2626;
+}
+
+/* CTA buttons line up along the bottom of each row, both themes (owner-
+   approved). Grid and flex rows already give the cards equal heights; the
+   body (.p-5) now fills the card and its last child, the button, takes the
+   spare space above it. Content, padding and card heights are unchanged. */
+:is(.portfolio-page-bg, .social-media-page-bg) .group {
+  display: flex;
+  flex-direction: column;
+}
+
+:is(.portfolio-page-bg, .social-media-page-bg) .group > .p-5 {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+:is(.portfolio-page-bg, .social-media-page-bg) .group > .p-5 > :last-child {
+  margin-top: auto;
+}
+
+html.light :is(.portfolio-page-bg, .social-media-page-bg) .group .text-muted-foreground {
+  color: rgba(26, 34, 56, 0.82);
+}
+
+html.light :is(.portfolio-page-bg, .social-media-page-bg) .group button.bg-gradient-to-r {
+  background: #846300;
+  color: #faf6ef;
+}
+
+html.light :is(.portfolio-page-bg, .social-media-page-bg) .group button.bg-gradient-to-r:hover {
+  background: #846300;
+  color: #faf6ef;
+  opacity: 1;
+  filter: brightness(0.88);
 }
 
 /* --- Tailwind `--primary` as text, light theme only --------------------
@@ -1838,7 +1988,7 @@ html.light h1.text-primary {
 }
 
 html.dark .services-page { background-color: #0a0f18; }
-html.light .services-page { background-color: #faf6ef; }
+html.light .services-page { background-color: rgb(var(--ground-champagne)); }
 
 /* --- Hero --------------------------------------------------------------
    Same composition as the approved homepage hero: copy left, photograph
@@ -1905,9 +2055,9 @@ html.dark .services-hero__scrim {
 
 html.light .services-hero__scrim {
   background:
-    linear-gradient(100deg, #faf6ef 0%, #faf6ef 19%,
-      rgba(250,246,239,0.72) 35%, rgba(250,246,239,0.24) 54%, rgba(250,246,239,0) 71%),
-    linear-gradient(to top, rgba(243,236,221,0.6) 0%, rgba(243,236,221,0) 26%);
+    linear-gradient(100deg, rgb(var(--ground-champagne)) 0%, rgb(var(--ground-champagne)) 19%,
+      rgb(var(--ground-champagne) / 0.72) 35%, rgb(var(--ground-champagne) / 0.24) 54%, rgb(var(--ground-champagne) / 0) 71%),
+    linear-gradient(to top, rgb(var(--ground-champagne-deep) / 0.6) 0%, rgb(var(--ground-champagne-deep) / 0) 26%);
 }
 
 .services-hero__inner {
@@ -1958,8 +2108,8 @@ html.light .services-body { color: rgba(26, 34, 56, 0.74); }
       linear-gradient(to top, #0a0f18 0%, rgba(10,15,24,0.45) 20%, rgba(10,15,24,0) 48%);
   }
   html.light .services-hero__scrim {
-    background: linear-gradient(to bottom, #faf6ef 0%, rgba(250,246,239,0.45) 26%, rgba(250,246,239,0) 54%),
-      linear-gradient(to top, #faf6ef 0%, rgba(250,246,239,0.45) 20%, rgba(250,246,239,0) 48%);
+    background: linear-gradient(to bottom, rgb(var(--ground-champagne)) 0%, rgb(var(--ground-champagne) / 0.45) 26%, rgb(var(--ground-champagne) / 0) 54%),
+      linear-gradient(to top, rgb(var(--ground-champagne)) 0%, rgb(var(--ground-champagne) / 0.45) 20%, rgb(var(--ground-champagne) / 0) 48%);
   }
 }
 
@@ -1974,7 +2124,7 @@ html.dark .services-section--tonal {
 }
 
 html.light .services-section--tonal {
-  background: linear-gradient(to bottom, #faf6ef 0%, #f5efe3 42%, #f5efe3 60%, #faf6ef 100%);
+  background: linear-gradient(to bottom, rgb(var(--ground-champagne)) 0%, rgb(var(--ground-champagne-lift)) 42%, rgb(var(--ground-champagne-lift)) 60%, rgb(var(--ground-champagne)) 100%);
 }
 
 /* A warm pool, same idea as `.home-story`. Used once, for Maintenance. */
@@ -1987,7 +2137,7 @@ html.dark .services-section--warm {
 html.light .services-section--warm {
   background:
     radial-gradient(62% 86% at 50% 50%, rgba(242, 201, 76, 0.12) 0%, rgba(242, 201, 76, 0) 62%),
-    linear-gradient(to bottom, #faf6ef 0%, #f6f0e5 44%, #faf6ef 100%);
+    linear-gradient(to bottom, rgb(var(--ground-champagne)) 0%, rgb(var(--ground-champagne-lift)) 44%, rgb(var(--ground-champagne)) 100%);
 }
 
 /* Closing CTA ------------------------------------------------------------
@@ -2016,7 +2166,6 @@ html.dark .services-cta__art {
 
 html.light .services-cta__art {
   background-image: var(--home-art-compass-light);
-  filter: brightness(0.955) saturate(1.18);
 }
 
 .services-cta__scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
@@ -2052,21 +2201,22 @@ html.dark .services-cta__scrim {
 html.light .services-cta__scrim {
   background:
     radial-gradient(34% 30% at 50% 42%,
-      rgba(250, 246, 239, 0.7) 0%,
-      rgba(250, 246, 239, 0.38) 56%,
-      rgba(250, 246, 239, 0) 100%),
+      rgb(var(--ground-champagne) / 0.7) 0%,
+      rgb(var(--ground-champagne) / 0.38) 56%,
+      rgb(var(--ground-champagne) / 0) 100%),
     radial-gradient(44% 58% at 50% 44%,
       rgba(242, 201, 76, 0.13) 0%,
       rgba(242, 201, 76, 0.03) 46%,
       rgba(242, 201, 76, 0) 74%),
     linear-gradient(to bottom,
-      #faf6ef 0%,
-      rgba(250, 246, 239, 0.48) 6%,
-      rgba(250, 246, 239, 0) 17%),
+      rgb(var(--ground-champagne)) 0%,
+      rgb(var(--ground-champagne) / 0.48) 6%,
+      rgb(var(--ground-champagne) / 0) 17%),
+    /* ends on champagne, the footer's (and newsletter band's) opening colour */
     linear-gradient(to top,
-      #f7f1e6 0%,
-      rgba(247, 241, 230, 0.56) 7%,
-      rgba(250, 246, 239, 0) 22%);
+      rgb(var(--ground-champagne)) 0%,
+      rgb(var(--ground-champagne) / 0.56) 7%,
+      rgb(var(--ground-champagne) / 0) 22%);
 }
 
 /* Mobile: portrait variant, same as the atmosphere sections. */
@@ -2226,11 +2376,9 @@ html.light .services-atmos {
 }
 
 /* Homepage grading values, reused verbatim so the tonality matches — change
-   `.home-services__art` and this follows. Light mode is graded up rather than
-   left alone: with almost no overlay to remove, the artwork's own contrast
-   against cream is the whole limit, and only a filter moves it. */
+   `.home-services__art` and this follows. Dark mode only: the light artwork
+   is graded in Photoshop and carries no CSS filter (removed Nov 29, 2026). */
 html.dark .services-atmos::before { filter: brightness(0.9) saturate(0.82) contrast(1.12); }
-html.light .services-atmos::before { filter: brightness(0.955) saturate(1.18); }
 
 /* Shared content scrims. Every atmosphere section except Our Process centres
    its heading and lede at the top and puts cards (which carry their own
@@ -2250,13 +2398,13 @@ html.dark .services-atmos {
 
 html.light .services-atmos {
   --services-copy-scrim: radial-gradient(38% 20% at 50% 19%,
-    rgba(250, 246, 239, 0.74) 0%,
-    rgba(250, 246, 239, 0.42) 54%,
-    rgba(250, 246, 239, 0) 100%);
+    rgb(var(--ground-champagne) / 0.74) 0%,
+    rgb(var(--ground-champagne) / 0.42) 54%,
+    rgb(var(--ground-champagne) / 0) 100%);
   --services-feather-top: linear-gradient(to bottom,
-    #faf6ef 0%, rgba(250, 246, 239, 0.44) 5%, rgba(250, 246, 239, 0) 15%);
+    rgb(var(--ground-champagne)) 0%, rgb(var(--ground-champagne) / 0.44) 5%, rgb(var(--ground-champagne) / 0) 15%);
   --services-feather-bottom: linear-gradient(to top,
-    #faf6ef 0%, rgba(250, 246, 239, 0.46) 5%, rgba(250, 246, 239, 0) 16%);
+    rgb(var(--ground-champagne)) 0%, rgb(var(--ground-champagne) / 0.46) 5%, rgb(var(--ground-champagne) / 0) 16%);
 }
 
 /* The veil is edge-feathering plus localized copy protection, not a wash. It
@@ -2408,9 +2556,9 @@ html.light .services-atmos--process::before {
      needs no protection of its own. */
   html.light .services-atmos--process {
     --services-copy-scrim: radial-gradient(23% 19% at 15.5% 28%,
-      rgba(250, 246, 239, 0.98) 0%,
-      rgba(250, 246, 239, 0.74) 52%,
-      rgba(250, 246, 239, 0) 100%);
+      rgb(var(--ground-champagne) / 0.98) 0%,
+      rgb(var(--ground-champagne) / 0.74) 52%,
+      rgb(var(--ground-champagne) / 0) 100%);
   }
 }
 
@@ -2501,7 +2649,7 @@ html.light .services-atmos--warm::after {
   background:
     var(--services-hairline),
     radial-gradient(66% 88% at 50% 50%, rgba(242,201,76,0.13) 0%, rgba(242,201,76,0) 62%),
-    linear-gradient(to bottom, #faf6ef 0%, #f6f0e5 42%, #f6f0e5 58%, #faf6ef 100%);
+    linear-gradient(to bottom, rgb(var(--ground-champagne)) 0%, rgb(var(--ground-champagne-lift)) 42%, rgb(var(--ground-champagne-lift)) 58%, rgb(var(--ground-champagne)) 100%);
 }
 
 /* Mobile: keep the artwork, but swap to the portrait-oriented variants the
