@@ -30,13 +30,19 @@ export type AcfFields = {
 
   // Sometimes ACF image returns URL string depending on settings; yours shows a URL string in Network,
   // but you also sometimes map .url. This covers both shapes safely.
-  client_headshot?: WpImage | string;
+  client_headshot?: WpImage | string | false | null;
 
   // ✅ Fields shown in your Network screenshot
   featured?: boolean | number | string;
   project_context?: string;
   reviewer_role?: string;
   reviewer_company?: string;
+
+  // Optional (CLAUDE.md item 33). Reviews without them behave as before.
+  /** Heading shown above the full testimonial on /reviews (Text field). */
+  review_heading?: string | null;
+  /** Lower numbers first; empty = after the ordered ones, newest first (Number field). */
+  display_order?: number | string | null;
 };
 
 /**
@@ -80,9 +86,17 @@ export type WpReviewPost = {
 */
 export interface Review {
   id: number;
-  rating: number;
+  /** 1–5, or null for a review without a rating (no stars are shown). */
+  rating: number | null;
   author: string;
+  /** The full review as one line (paragraphs joined with spaces). */
   quote: string;
+  /** The full review, one entry per paragraph, plain text (render as text, never as HTML). */
+  paragraphs?: string[];
+  /** Optional testimonial heading (ACF `review_heading`). */
+  heading?: string;
+  /** Optional display order (ACF `display_order`); null when not set. */
+  order?: number | null;
   excerpt?: string;
   photoUrl?: string;
   reviewDate?: string;

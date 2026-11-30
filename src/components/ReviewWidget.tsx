@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import ReviewCard from './ReviewCard';
 import type { Review } from '@/types/index';
 import { fetchReviews, getReviewsEndpoints } from '@/services/reviews.service';
+import { selectHomepageReviews } from '@/services/reviewData';
 
 const ReviewWidget: React.FC = () => {
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -14,7 +15,8 @@ const ReviewWidget: React.FC = () => {
     const loadReviews = async () => {
       try {
         const data = await fetchReviews();
-        setReviews(Array.isArray(data) ? data : []);
+        // The first three in display order; every review is on /reviews ("Read more").
+        setReviews(Array.isArray(data) ? selectHomepageReviews(data) : []);
       } catch (err) {
         console.error('Error fetching reviews for ReviewWidget:', {
           error: err,

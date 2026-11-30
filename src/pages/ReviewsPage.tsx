@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import BrightPathGradientTitle from '@/components/BrightPathGradientTitle';
 import ReviewCard from '@/components/ReviewCard';
 import FeaturedTestimonials from '@/components/FeaturedTestimonials';
-import { splitFeaturedReviews } from '@/components/featuredTestimonials.utils';
+import { splitFeaturedReviews } from '@/services/reviewData';
 import { PageMeta } from '@/components/PageMeta';
 
 const ReviewsPage = () => {

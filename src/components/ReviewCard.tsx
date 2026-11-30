@@ -7,8 +7,6 @@ import type { Review } from '@/types';
 import { useAppStore } from '@/store/appStore';
 import BrightPathGradientTitle from './BrightPathGradientTitle';
 
-const stripHtml = (html: string) => html.replace(/<[^>]*>/g, '').trim();
-
 interface ReviewCardProps {
   review: Review;
   showFullQuote?: boolean;
@@ -23,10 +21,14 @@ const ReviewCard = ({ review, showFullQuote = false, showReadMoreLink = false }:
       ? 'bg-[#1A2238] text-white border border-primary/30 shadow-glow-primary'
       : 'bg-gray-50 text-secondary-foreground border border-primary/30 shadow-md';
 
-  const cleanExcerpt = review.excerpt ? stripHtml(review.excerpt) : '';
-  const cleanQuote = review.quote ? stripHtml(review.quote) : '';
-  const displayText = showFullQuote ? (cleanQuote || cleanExcerpt) : (cleanExcerpt || cleanQuote);
-  const shouldShowReadMore = showReadMoreLink && !showFullQuote && Boolean(cleanQuote);
+  // Text arrives as plain text from reviewData (tags removed, entities decoded); React escapes it.
+  const excerpt = review.excerpt || '';
+  const quote = review.quote || '';
+  const paragraphs = showFullQuote
+    ? (review.paragraphs?.length ? review.paragraphs : [quote || excerpt].filter(Boolean))
+    : [excerpt || quote].filter(Boolean);
+  const shouldShowReadMore = showReadMoreLink && !showFullQuote && Boolean(quote);
+  const rating = typeof review.rating === 'number' && review.rating > 0 ? review.rating : null;
 
   return (
     <motion.div
@@ -43,25 +45,40 @@ const ReviewCard = ({ review, showFullQuote = false, showReadMoreLink = false }:
         />
       ) : null}
 
-      <div className="flex items-center space-x-2 mb-4">
-        {Array.from({ length: 5 }, (_, i) => (
-          <Star
-            key={i}
-            className={`w-5 h-5 ${i < (Number(review.rating) || 0) ? 'text-primary' : 'text-muted-foreground'}`}
-            fill="currentColor"
-          />
-        ))}
-      </div>
+      {/* Stars only for a rated review; an unrated review shows none (no invented rating). */}
+      {rating !== null ? (
+        <div className="flex items-center space-x-2 mb-4" role="img" aria-label={`Rated ${rating} out of 5`}>
+          {Array.from({ length: 5 }, (_, i) => (
+            <Star
+              key={i}
+              aria-hidden="true"
+              className={`w-5 h-5 ${i < rating ? 'text-primary' : 'text-muted-foreground'}`}
+              fill="currentColor"
+            />
+          ))}
+        </div>
+      ) : (
+        // Unrated: no stars. From md the cards sit side by side, so keep the row's height to line
+        // the quotes up with rated neighbours. Nothing is drawn and nothing is announced.
+        <div aria-hidden="true" className="hidden md:block h-5 mb-4" />
+      )}
 
-      {/* ✅ Render excerpt OR quote (never blank unless both truly missing) */}
-      {displayText ? (
+      {/* Excerpt on the homepage, every paragraph with showFullQuote. */}
+      {paragraphs.length > 0 ? (
         <div className="mb-4 flex-grow">
-          <p className="text-lg font-lato italic leading-relaxed text-muted-foreground">
-            “{displayText}”
-          </p>
+          <div className="space-y-4">
+            {paragraphs.map((paragraph, i) => (
+              <p key={i} className="text-lg font-lato italic leading-relaxed text-muted-foreground">
+                {i === 0 ? '“' : null}
+                {paragraph}
+                {i === paragraphs.length - 1 ? '”' : null}
+              </p>
+            ))}
+          </div>
           {shouldShowReadMore ? (
             <Link
               to="/reviews"
+              aria-label={`Read more from ${review.author}'s review`}
               className="inline-block mt-3 text-sm font-semibold text-primary hover:underline"
             >
               Read more
@@ -71,7 +88,13 @@ const ReviewCard = ({ review, showFullQuote = false, showReadMoreLink = false }:
       ) : null}
 
       <div className="mt-auto">
-        <BrightPathGradientTitle as="h4" className="font-poppins font-bold text-lg">
+        {/* h3 under the section's h2. Light mode uses the approved deep gold gradient: the
+            bright gradient measured about 1.84:1 on the gray-50 card. Dark keeps the original. */}
+        <BrightPathGradientTitle
+          as="h3"
+          className="font-poppins font-bold text-lg"
+          emphasis={theme === 'light' ? 'deep-gradient' : 'gradient'}
+        >
           {review.author}
         </BrightPathGradientTitle>
 
