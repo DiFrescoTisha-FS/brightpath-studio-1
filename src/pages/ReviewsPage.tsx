@@ -21,8 +21,15 @@ const ReviewsPage = () => {
       : 'bg-primary border-2 border-primary text-secondary hover:bg-primary/90 text-shadow-md';
 
   const { featuredReviews, remainingReviews } = splitFeaturedReviews(reviews);
+  // Grey copy on the champagne ground: the approved light lede colour (as the
+  // Portfolio and Social Media subtitles). text-muted-foreground measured 4.44:1
+  // on champagne (4.76:1 on the old white). Dark mode keeps its colour.
+  const mutedText = theme === 'light' ? 'text-[rgba(26,34,56,0.82)]' : 'text-muted-foreground';
 
   return (
+    // Full-width page ground: champagne in light mode (CLAUDE.md item 28). The
+    // body behind it stays untouched for the deferred case studies.
+    <div className={theme === 'light' ? 'bg-champagne' : undefined}>
     <div className="container py-16 pt-28">
       <PageMeta
         title="Client Reviews"
@@ -43,14 +50,14 @@ const ReviewsPage = () => {
           What Our Clients Say
         </BrightPathGradientTitle>
 
-        <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+        <p className={`text-lg ${mutedText} max-w-3xl mx-auto`}>
           Hearing from our clients is the ultimate reward. Their success stories are the foundation of our
           mission to illuminate the digital world.
         </p>
       </motion.section>
 
       {loading && (
-        <div className="text-center text-lg text-muted-foreground">Loading reviews...</div>
+        <div className={`text-center text-lg ${mutedText}`}>Loading reviews...</div>
       )}
 
       {error && (
@@ -74,7 +81,7 @@ const ReviewsPage = () => {
       )}
 
       {!loading && !error && (!reviews || reviews.length === 0) && (
-        <div className="text-center text-lg text-muted-foreground">No reviews to display yet.</div>
+        <div className={`text-center text-lg ${mutedText}`}>No reviews to display yet.</div>
       )}
 
       <div className="text-center mt-12 flex flex-col items-center gap-4">
@@ -89,6 +96,7 @@ const ReviewsPage = () => {
           </Button>
         </Link>
       </div>
+    </div>
     </div>
   );
 };

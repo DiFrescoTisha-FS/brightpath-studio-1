@@ -14,7 +14,7 @@
 export const PORTFOLIO_BACKGROUNDS = {
   light: {
     desktop: 'https://res.cloudinary.com/djqw1de3s/image/upload/brightpath/background-images/brightpath-compass-light-desktop-warm_rhzuza',
-    mobile: 'https://res.cloudinary.com/djqw1de3s/image/upload/brightpath/background-images/E163A136-43C0-4F7A-A3BC-D9F60A029A6E_nonghd',
+    mobile: 'https://res.cloudinary.com/djqw1de3s/image/upload/v1796012082/brightpath/background-images/BrightPath-Compass-Light-Mobile_rf6uvt',
   },
   dark: {
     desktop: 'https://res.cloudinary.com/djqw1de3s/image/upload/brightpath/background-images/A8DC3DBB-E83E-4F6D-8BE0-EB82145DF29A_cyrlwi',
@@ -38,7 +38,7 @@ export const PORTFOLIO_BACKGROUNDS = {
 export const CONTACT_BACKGROUNDS = {
   light: {
     desktop: 'https://res.cloudinary.com/djqw1de3s/image/upload/v1795973043/brightpath/background-images/Lighthouse_recolred_resized_kqoevq',
-    mobile: 'https://res.cloudinary.com/djqw1de3s/image/upload/v1779713339/brightpath/background-images/DD66B962-520A-4DB7-B601-AF7B05C10EA4_x49gkb.png',
+    mobile: 'https://res.cloudinary.com/djqw1de3s/image/upload/v1796011657/brightpath/background-images/brightpath-lighthouse-light-mobile-warm_ipomvx',
   },
   dark: {
     desktop: 'https://res.cloudinary.com/djqw1de3s/image/upload/v1779684835/brightpath/background-images/39D0F6A1-1E44-47D3-AF62-76DA60A068D2_vrt9t4.png',

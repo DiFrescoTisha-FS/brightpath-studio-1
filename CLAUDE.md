@@ -109,8 +109,10 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   item 29) are **approved and implemented**, awaiting the owner's visual approval: solid
   `#F9FAFB` listing cards, a continuous Contact background into the newsletter band (light,
   fine-pointer ≥768px; plain champagne on touch and phones), and a 6px button/input radius.
-  Phases 2–5 (About, Reviews and the rest) are not started. Don't merge PR #31 or start the
-  next phase without the owner's go-ahead.
+  **Phases 2–4 implemented Nov 30, 2026** (register item 28, "Phases 2–4, as built"): the
+  owner's champagne mobile and About artwork, champagne About sections and Reviews page, and no
+  white About fade-in flashes. They await the owner's final visual approval. Don't merge PR #31
+  without the owner's go-ahead.
 
 ### Outstanding maintenance (each is its own future session; nothing here is approved yet)
 
@@ -452,6 +454,68 @@ the white hero text and don't hide BrightPath artwork.
         - **Page heights:** unchanged.
       - **Global side effect (expected):** the footer and newsletter band are champagne on
         **every** page, including About and Reviews, whose own grounds are phase 2/3.
+    - **Phases 2–4, as built (Nov 30, 2026; awaiting the owner's final visual approval).** The
+      owner re-exported the remaining light art; all three assets are in
+      `brightpath/background-images/` (capitalisation exact):
+
+      | Asset | Public ID | Version | Size | Paper colour |
+      |---|---|---|---|---|
+      | Mobile lighthouse (replaces `x49gkb`) | `brightpath-lighthouse-light-mobile-warm_ipomvx` | `v1796011657` | 1200×2132 WebP 50 KB | `#FEF8EA` |
+      | Mobile compass (replaces `nonghd`) | `BrightPath-Compass-Light-Mobile_rf6uvt` | `v1796012082` | 1200×2132 WebP 32 KB | `#FFF8EA` |
+      | About art (replaces `rydpdh` **on About only**) | `brightpath-about-light-warm_pqctvi` | `v1796012653` | 1920×1600 WebP 89 KB | `#FDF4E0` |
+
+      - **Delivery** (the site's `f_auto/q_auto:good/w_N/c_limit/dpr_auto`): WebP 57 / 35 / 102
+        KB at native size. Since the sources now match the requested widths, the item 26
+        upscale no longer applies to these three.
+      - **Mobile art:** all six references were swapped, with versioned URLs:
+        - `--home-art-services-light-mobile` (Services Build and Included);
+        - `--home-art-compass-light-mobile` (Services Process and CTA);
+        - `cloudinaryAssets.ts` (homepage "How I Help" and Reviews, below md);
+        - `pageBackgrounds.ts`: `PORTFOLIO_BACKGROUNDS.light.mobile` and
+          `CONTACT_BACKGROUNDS.light.mobile`.
+
+        Breakpoints, sizing and cropping are unchanged; the Contact touch fallback (plain
+        champagne band) is unchanged.
+      - **About:**
+        - A new `--about-bg-light` variable is used by AboutPage's three artwork sections.
+          `--timeline-bg-light` keeps the old `rydpdh` for `MultiPageFlowSection` on the deferred
+          `/case-study`.
+        - Selected Work and Skills: `bg-gray-100` → `bg-champagne-lift`.
+        - The About root wrapper is `bg-champagne` in light mode, so sections fading in show
+          champagne, not white.
+        - Layout, `md:bg-fixed` parallax (fixed ≥768, scroll on phones), the reveal animations
+          and the hard section edges are preserved.
+      - **Reviews:** a full-width light wrapper `bg-champagne`. Its grey copy (subtitle,
+        loading and empty states) takes the approved lede colour `rgba(26,34,56,0.82)`, because
+        `text-muted-foreground` fell to 4.44:1 on champagne.
+      - **Not a global `body` change:** a light `html.light body` champagne rule was tried
+        first and **reverted**. It changed the deferred `/case-study` page, which shows the body
+        ground (max Δ24). The case-study pages are verified unchanged (5 routes at 390/1440);
+        the only differences are video-poster and carousel timing.
+      - **Measured:**
+        - **Joins** (21 page/width combinations): visible joins 8 → 2.
+          - Phones: Portfolio → band 7.6 → 1.7, Social 7.0 → 0.3, Contact 8.2 → 2.6.
+          - Reviews → band 8.8–9.1 → 0.0–0.6.
+          - About at 1440: My Journey → Selected Work 4.2 → 1.3, Selected Work → Why 6.9 →
+            1.0, CTA → band 6.1 → 5.1.
+          - The remaining visible joins are Portfolio → band at 1440/768 (5.5–5.7, the
+            compass desktop art's lower edge) and About's approved hard art edges, where the
+            sample lands on drawn artwork.
+        - **About fade-ins:** with sections held at opacity 0, the backdrop is `#FFF6E7` at
+          390/768/1440 (it was white); every reveal completes.
+        - **Contrast:**
+          - phones, 154 elements before/after: Δ median 0.00, no new failures;
+          - About, 297 elements: no new failures; the largest drop is navy 14.60 → 14.24;
+          - Reviews, back to its pre-change 15 failures after the lede-colour fix. The
+            remaining failures were already there: the gradient word "Clients" 1.79 (item 8);
+            footer greys 4.1–4.2; the local-only "Failed to load reviews." red, 3.76 → 3.51,
+            an error state.
+        - **Dark mode:** 145/146 shots identical (homepage decode noise); About dark identical;
+          one Reviews dark shot differs only in the band emblem's decode noise.
+        - **Page heights:** all 27 light/dark page heights identical.
+        - **Lint / types / tests / build:** lint 0 errors; tsc 0; 121/121; build plus prerender
+          verification passes (the About snapshot is dark, so it correctly references the dark
+          variable).
     - **Also open from PR #31:**
       - newsletter button corner radius (2px `.studio-cta`) vs the Portfolio card buttons (6px
         `rounded-md`), owner to choose;

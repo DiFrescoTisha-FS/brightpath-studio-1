@@ -173,6 +173,11 @@
        can't import from TS. Transforms mirror buildCloudinaryUrl defaults:
        f_auto/q_auto:good/w_1920/c_limit/dpr_auto. */
     --timeline-bg-light: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/brightpath/background-images/2FA7BEB5-2F9F-4CA6-A6AC-312BD3DEF319_rydpdh.png');
+    /* About page's own light artwork (owner's champagne re-export, 1920x1600,
+       Nov 29, 2026). Separate from --timeline-bg-light on purpose: that one is
+       also used by MultiPageFlowSection on the deferred /case-study page, which
+       keeps the previous image until its own redesign. */
+    --about-bg-light: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/v1796012653/brightpath/background-images/brightpath-about-light-warm_pqctvi');
     --timeline-bg-dark: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1920/c_limit/dpr_auto/brightpath/background-images/30C31BFE-DFC0-4B78-8092-B0977853A8B0_cspwa9.png');
 
     /* The same homepage background artwork, exposed to CSS so the Services
@@ -187,9 +192,9 @@
     /* Portrait-oriented variants of the same two artworks, at w_1200. The
        homepage swaps to these below `md` so the wide desktop composition
        doesn't crop badly on a phone; Services does the same. */
-    --home-art-services-light-mobile: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1200/c_limit/dpr_auto/brightpath/background-images/DD66B962-520A-4DB7-B601-AF7B05C10EA4_x49gkb');
+    --home-art-services-light-mobile: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1200/c_limit/dpr_auto/v1796011657/brightpath/background-images/brightpath-lighthouse-light-mobile-warm_ipomvx');
     --home-art-services-dark-mobile: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1200/c_limit/dpr_auto/brightpath/background-images/775767A6-F757-46B8-BEDB-07E2CAFAE02A_tzca8a.png');
-    --home-art-compass-light-mobile: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1200/c_limit/dpr_auto/brightpath/background-images/E163A136-43C0-4F7A-A3BC-D9F60A029A6E_nonghd');
+    --home-art-compass-light-mobile: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1200/c_limit/dpr_auto/v1796012082/brightpath/background-images/BrightPath-Compass-Light-Mobile_rf6uvt');
     --home-art-compass-dark-mobile: url('https://res.cloudinary.com/djqw1de3s/image/upload/f_auto/q_auto:good/w_1200/c_limit/dpr_auto/brightpath/background-images/786F78DB-EC9D-478E-9F21-52905E7BEB81_rsel8f');
 
     /* The newsletter band's own light artwork (lighthouse left, contours and

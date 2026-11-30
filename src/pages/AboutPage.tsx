@@ -198,7 +198,10 @@ const AboutPage = () => {
       : 'bg-white border border-primary/50 shadow-xl';
 
   return (
-    <div className="min-h-screen overflow-x-hidden">
+    // Light mode: the page ground is champagne (CLAUDE.md item 28), so the gaps a
+    // section leaves while it fades in show champagne, not the white body. Scoped
+    // to About; the body itself stays untouched for the deferred case studies.
+    <div className={`min-h-screen overflow-x-hidden ${theme === 'light' ? 'bg-champagne' : ''}`}>
       <PageMeta
         title="About Tisha Di Fresco"
         description="Tisha Di Fresco, founder and frontend engineer at BrightPath Web Studio, builds websites and React + TypeScript applications around how each business works."
@@ -329,7 +332,7 @@ const AboutPage = () => {
         style={{
           // This remains correct based on your initial intention for the timeline background
           backgroundImage: theme === 'light'
-            ? 'var(--timeline-bg-light)'
+            ? 'var(--about-bg-light)'
             : 'var(--timeline-bg-dark)',
         }}
       >
@@ -423,7 +426,7 @@ const AboutPage = () => {
 
       {/* --- SELECTED WORK SECTION --- */}
       <motion.section
-        className={`py-12 md:py-20 px-4 md:px-8 ${theme === 'light' ? 'bg-gray-100' : 'bg-[#1A2238]'}`}
+        className={`py-12 md:py-20 px-4 md:px-8 ${theme === 'light' ? 'bg-champagne-lift' : 'bg-[#1A2238]'}`}
         initial={revealFrom({ opacity: 0, y: 50 })}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -496,7 +499,7 @@ const AboutPage = () => {
         className="relative py-12 md:py-20 px-4 md:px-8 bg-cover bg-center md:bg-fixed"
         style={{
           backgroundImage: theme === 'light'
-            ? 'var(--timeline-bg-light)'
+            ? 'var(--about-bg-light)'
             : 'var(--timeline-bg-dark)',
         }}
         initial={revealFrom({ opacity: 0, y: 50 })}
@@ -553,7 +556,7 @@ const AboutPage = () => {
 
       {/* --- SKILLS SECTION --- */}
       <motion.section
-        className={`py-12 md:py-20 px-4 md:px-8 ${theme === 'light' ? 'bg-gray-100' : 'bg-[#1A2238]'}`}
+        className={`py-12 md:py-20 px-4 md:px-8 ${theme === 'light' ? 'bg-champagne-lift' : 'bg-[#1A2238]'}`}
         initial={revealFrom({ opacity: 0, y: 50 })}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -608,7 +611,7 @@ const AboutPage = () => {
         className="relative py-24 md:py-28 px-4 md:px-8 bg-cover bg-center md:bg-fixed"
         style={{
           backgroundImage: theme === 'light'
-            ? 'var(--timeline-bg-light)'
+            ? 'var(--about-bg-light)'
             : 'var(--timeline-bg-dark)',
         }}
         initial={revealFrom({ opacity: 0, y: 50 })}
