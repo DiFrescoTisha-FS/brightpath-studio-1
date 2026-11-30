@@ -2082,15 +2082,20 @@ html.light .services-hero__lede { color: rgba(26, 34, 56, 0.82); }
    in the content box; the mask still spans the whole box, so both fades are
    unchanged). 6% of the panel height puts the finial at about 12%, matching
    dark; the second term keeps it about 108px down (dark's clearance at
-   900px) on short or content-stretched heroes. */
+   900px) on short or content-stretched heroes.
+
+   Dark: the finial at 12% already clears the header by 26px or more once the
+   hero is 900px tall, so the padding is 0 there (unchanged) and only grows on
+   shorter heroes, holding the finial at 108px: 82px header + 26px. */
 @media (min-width: 1024px) {
-  html.light .services-hero__media { container-type: size; }
-  html.light .services-hero__img--light {
+  .services-hero__media { container-type: size; }
+  .services-hero__img {
     box-sizing: border-box;
-    padding-top: max(6cqh, calc(116px - 7cqh));
     -webkit-mask-origin: border-box;
     mask-origin: border-box;
   }
+  html.light .services-hero__img--light { padding-top: max(6cqh, calc(116px - 7cqh)); }
+  html.dark .services-hero__img--dark { padding-top: max(0px, calc(122.7px - 13.637cqh)); }
 }
 
 /* Body copy. `text-muted-foreground` resolves to a mid-slate that measures
