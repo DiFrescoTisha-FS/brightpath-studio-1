@@ -111,8 +111,10 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   fine-pointer ≥768px; plain champagne on touch and phones), and a 6px button/input radius.
   **Phases 2–4 implemented Nov 30, 2026** (register item 28, "Phases 2–4, as built"): the
   owner's champagne mobile and About artwork, champagne About sections and Reviews page, and no
-  white About fade-in flashes. They await the owner's final visual approval. Don't merge PR #31
-  without the owner's go-ahead.
+  white About fade-in flashes. They await the owner's final visual approval. Also on PR #31
+  (Nov 30): the light Reviews error message uses red-700 `#B91C1C` (6.04:1). The next design
+  project after PR #31 merges and production is verified is the **Case Study Visual Refresh**
+  (register item 30), on its own branch. Don't merge PR #31 without the owner's go-ahead.
 
 ### Outstanding maintenance (each is its own future session; nothing here is approved yet)
 
@@ -509,7 +511,15 @@ the white hero text and don't hide BrightPath artwork.
           - Reviews, back to its pre-change 15 failures after the lede-colour fix. The
             remaining failures were already there: the gradient word "Clients" 1.79 (item 8);
             footer greys 4.1–4.2; the local-only "Failed to load reviews." red, 3.76 → 3.51,
-            an error state.
+            an error state (**fixed in light mode, see below**).
+        - **Reviews error message, light mode (owner-approved Nov 30, 2026):** "Failed to
+          load reviews." uses red-700 `#B91C1C` in light mode only (`ReviewsPage.tsx`,
+          `theme === 'light' ? 'text-[#b91c1c]' : 'text-destructive'`). Measured on the
+          rendered champagne ground at 390/768/1440: **6.04:1** (was 3.51:1). The shared
+          `--destructive` token, dark mode and the error handling are unchanged. Reviews light
+          failures 15 → 12 (the remaining ones are pre-existing: "Clients", footer greys).
+          **Still open, pre-existing, not changed:** in dark mode the message is
+          `text-destructive` `#7F1D1D` and measures **1.60:1**; a separate decision.
         - **Dark mode:** 145/146 shots identical (homepage decode noise); About dark identical;
           one Reviews dark shot differs only in the band emblem's decode noise.
         - **Page heights:** all 27 light/dark page heights identical.
@@ -689,6 +699,31 @@ the white hero text and don't hide BrightPath artwork.
         - **Focus rings:** unchanged colours, following the 6px corners.
         - **Tests and build:** lint 0 errors (the 1 existing warning); tsc 0; 121/121 tests;
           build plus prerender verification passes.
+
+30. **Case Study Visual Refresh (future enhancement; documented Nov 30, 2026, nothing
+    approved or implemented).** Found during the owner's final visual review of PR #31: the
+    individual social media case-study pages still use the previous background treatment.
+    - **Goal:** extend the newly approved BrightPath system to **every** individual
+      case-study page: the champagne palette and tokens (`--ground-champagne*`, Tailwind
+      `champagne`), the approved illustrated artwork, the solid card surfaces (`#F9FAFB`
+      light / `#1A2238` dark), the surface-based gold typography (deep gradient and solid
+      `#846300` on light surfaces) and the 6px button radius.
+    - **Scope:** supersedes the separate case-study items 18–20 (Dale Tiffany and Living
+      Better Life social media case studies, the web project case study views) and covers
+      `/case-study` (`MultiPageFlowSection`, still on `--timeline-bg-light` / `rydpdh`). It
+      touches the case-study components' share of the gradient review (item 8) and the
+      duplicate `portfolio/BrightPathGradientTitle.tsx`.
+    - **Constraints already known:**
+      - `bg-card` is used by these pages and `--card` is undefined; don't define it
+        globally (it would also change both themes at once). Scope per page;
+      - a global `html.light body` champagne rule changes `/case-study` (max Δ24), which is
+        why Phases 2–4 used per-page wrappers;
+      - keep the dark overlays on the client hero photos (they protect the white hero text);
+      - measure every page in both themes at 390/768/1440 (position-aware gradients) and
+        prove dark mode unchanged wherever it isn't meant to change.
+    - **Process:** its own feature branch and PR, started only **after PR #31 is merged and
+      production is verified**. Page-by-page design and visual approval; don't expand
+      PR #31's scope.
 
 ## Project Overview
 Portfolio website for Tisha Di Fresco / BrightPath Web Studio LLC. Built with React + TypeScript + Vite + Tailwind CSS + Framer Motion.
