@@ -52,7 +52,7 @@ const FeaturedTestimonials = ({ reviews, className = 'mb-10' }: FeaturedTestimon
                 <blockquote className="mb-6 space-y-4">
                   {paragraphs.map((paragraph, i) => (
                     // Type classes on each <p>: the site's mobile paragraph rule would otherwise win.
-                    <p key={i} className="text-base md:text-lg italic leading-relaxed text-gray-800 dark:text-gray-200">
+                    <p key={i} className="text-base md:text-lg leading-relaxed text-gray-800 dark:text-gray-200">
                       {i === 0 ? '“' : null}
                       {paragraph}
                       {i === paragraphs.length - 1 ? '”' : null}

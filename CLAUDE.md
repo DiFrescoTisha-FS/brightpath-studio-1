@@ -909,7 +909,9 @@ the white hero text and don't hide BrightPath artwork.
         per line). The optional heading is an `h3` under a visually hidden
         `h2 "Featured reviews"`. Type classes sit on each `<p>`, because the site's mobile
         paragraph rule would otherwise make them 14px. Photo `alt=""` (the name is next to it).
-        Quotes are typographic “ ” (they were " "); otherwise dark mode is unchanged.
+        Quotes are typographic “ ” (they were " "); otherwise dark mode is unchanged. The
+        featured body text is **upright, not italic** (owner, Nov 30, 2026), in both themes.
+        The homepage excerpts stay italic.
       - **Homepage:** `selectHomepageReviews`, the first 3 in display order; equal-height cards.
         An unrated card keeps the star row's height from md up (an `aria-hidden` spacer), so the
         quotes line up. Reviewer names are `h3` (were `h4` under the section `h2`); light mode
@@ -936,10 +938,34 @@ the white hero text and don't hide BrightPath artwork.
       2. Check that `review_text` is a **Textarea** (any "New Lines" setting) or WYSIWYG, not a
          single-line Text field, which would drop Robin's paragraph breaks.
       3. Check that `rating` is **not required**, so Robin's can stay empty.
+    - **Owner decisions (approved Nov 30, 2026):**
+      - add both optional ACF fields;
+      - Bridget `display_order` 1; Marlene `featured` ticked and `display_order` 2, **before
+        merging**;
+      - correct Bridget's duplicated attribution, which reads "Founder & CEO, Living Better Life
+        • Living Better Life". Set `reviewer_role` to "Founder & CEO" and keep
+        `reviewer_company` "Living Better Life", so it reads "Founder & CEO • Living Better
+        Life", the same pattern as Marlene's "Owner • Angel City Massage". Her `review_text`,
+        excerpt and `project_context` are unchanged;
+      - Marlene's sign-off: put "With sincere thanks," and "Marlene Fenton" on their own lines in
+        `review_text`, with no wording changed. The code now shows each line as its own
+        paragraph;
+      - Robin's `rating` stays empty, `display_order` 3;
+      - remove the preview fixture (`reviewPreviewFixture.ts` and its two lines in
+        `reviews.service.ts`, plus the fixture test) in a **separate follow-up PR**, after
+        Robin's published review is verified on production;
+      - keyboard focus styling (the browser's default blue ring on the homepage "Read more"
+        links and other content links and buttons) is deferred to a future accessibility
+        review.
     - **Publishing sequence (each step with approval):**
-      1. **Before merging** (no visible change: the live code ignores these fields): set
-         Bridget's `display_order` to 1; set Marlene's `featured` to ticked and her
-         `display_order` to 2. Check `/api/reviews` (read-only) shows both as `featured: true`.
+      1. **Before merging** (no visible change: the live code ignores the order and flag
+         fields): add the two fields; set Bridget's `display_order` to 1; tick Marlene's
+         `featured` and set her `display_order` to 2. Check `/api/reviews` (read-only) shows
+         both as `featured: true`.
+         - The Bridget attribution and Marlene sign-off edits **are** visible on the live
+           site at once: the byline, and Marlene's line breaks once the new code renders them.
+           Today's code collapses the breaks into spaces, so her text looks the same until the
+           merge.
       2. Merge PR #37 and verify production: 2 homepage cards and 2 featured reviews, as before,
          on the off-white surface.
       3. Upload `public/images/case-studies/awestruck/robin-profile.png` (400×400) to the
