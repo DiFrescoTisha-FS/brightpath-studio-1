@@ -776,11 +776,73 @@ the white hero text and don't hide BrightPath artwork.
     - **Process:** its own feature branch and PR, started only **after PR #31 is merged and
       production is verified**, and **after item 31** (the Dale Tiffany content refresh takes
       priority). Page-by-page design and visual approval; don't expand PR #31's scope.
+    - **Case-study video player accessibility (pre-existing, measured Nov 30, 2026 on the
+      Dale Tiffany page; not changed).** The lightbox in `SocialMediaCaseStudyPage.tsx` (also
+      used for images):
+      - no `role="dialog"` or `aria-modal`, and no accessible name for the player;
+      - opening doesn't move focus into it: focus stays on the card behind the overlay, so Tab
+        and screen readers can still move through the page underneath (no focus trap);
+      - **Escape doesn't close it**;
+      - closing drops focus to `body` instead of returning it to the card that opened it;
+      - the close button reads "Close image preview" even for videos;
+      - the video autoplays with sound (`autoPlay`, unmuted) and has no captions track;
+      - the reel cards' 3:4 crop no longer matters for the Dale Tiffany reels (video stills,
+        item 31), but other galleries still use image thumbnails.
 
-31. **Dale Tiffany social media content refresh (upcoming; documented Nov 30, 2026, not
-    implemented). Takes priority over item 30.** Replace the Dale Tiffany reels with **10 new
-    reel + thumbnail pairings**. The owner has already collected all 10 Cloudinary asset
-    pairings (IDs to be supplied when the work starts; don't guess them).
+      Fix as part of this refresh, or as its own small PR: dialog semantics, focus into the
+      player and back to the card, Escape to close, a media-appropriate close label, and a
+      decision on autoplay with sound. Verify keyboard and screen reader behaviour in both
+      themes.
+
+31. **Dale Tiffany social media content refresh. IMPLEMENTED Nov 30, 2026 on
+    `feature/dale-tiffany-reel-refresh` (its own PR), awaiting the owner's visual approval.**
+    The owner moved it ahead of the testimonial PR (the overwritten thumbnails were already
+    live and playing the wrong videos). As built:
+    - `src/data/caseStudies/daleTiffanySocial.ts` only. Each entry was located by its
+      **thumbnail public ID** and updated in place (gallery order unchanged); each keeps its
+      platform badge.
+    - **Thumbnails are video-generated stills (owner-approved Nov 30, 2026)**, replacing the
+      overwritten image thumbnails, whose 9:16 artwork lost its top text in the 3:4 cards.
+      - `buildCloudinaryVideoStillUrl(videoPublicId, { second, cropY })` in
+        `src/utils/cloudinary.ts` (logic in `src/utils/cloudinaryVideoStill.ts`, free of
+        `import.meta.env` so tests import it). Output: `so_<second>/c_crop,w_1080,h_1440,
+        x_0,y_<cropY>/c_scale,w_600/f_auto/q_auto:good/<versioned video ID>.jpg`. That's a
+        3:4, 600px still, derived and cached by Cloudinary on first request; nothing is uploaded.
+      - Each entry passes **the same versioned public ID as its own video**, so a still can't
+        come from another reel. `tests/cloudinary-video-still.test.js` guards the URL format,
+        the validation and the data (ten entries, gallery order, same-video, approved
+        second/crop, crop inside 1920px, alt text).
+      - **Approved picks** (second / crop top): Christmas Mosaic 29/400, Cordelia 10/320,
+        Peacock TG 25/320, Benezian Hummingbird 20/420, Briar Dragonfly 16.5/360, Fairy 27/420,
+        Florieta 23/160, Saujon 17/240, Pondside Frog 18/480, Rose Bush 22/160. The Christmas
+        Mosaic votive touching the left edge and the Briar Dragonfly "Dale Tiffany" signature
+        are approved as shown.
+      - Changing a still means choosing a new second/crop (preview it with the evidence
+        scripts in `~/BrightPath-evidence/2026-11-30/item31-dale-tiffany-reels/proposed-stills/`);
+        don't upload images.
+      - The old thumbnail images (`yellow-sconce-thumbnail_gh4cej` … `enid-thumbnail_ucmxp7`)
+        stay in Cloudinary, unreferenced, not deleted.
+    - **Videos** are new uploads in `brightpath/portfolio/social-media/dale-tiffany/reels/`
+      (`v1796015952`–`v1796017031`), all 1080×1920 H.264 with AAC audio, 23–37 s, 4.4–10.5 MB.
+    - Owner decision: `enid-thumbnail_ucmxp7` (Pondside Frog) had **never** been referenced in
+      the code. It replaces the local "Styling tips" slot (`reel-9.mp4` /
+      `reel-9-thumb.avif`). Those two files stay in `public/`, unused, not deleted.
+    - IDs are `dt-social-video-<product>`; alt text (the play button's accessible name) is
+      "<Product> reel". No descriptions or claims were added.
+    - **Verified (video stills):**
+      - each delivered still (WebP, 32–77 KB) equals the same second/crop cut locally from its
+        own reel (difference 1.0–3.2), vs 21.9 or more against any other reel;
+      - in the browser, all 10 show their approved still (600×800), open with Enter and with a
+        click, play the right versioned video with audio and native controls within about
+        2.8 s, and close via X and the backdrop;
+      - no console errors; 10/10 stills and no overflow at 390/768/1440 in both themes; card
+        sizes, badges and alt text unchanged;
+      - lint 0 errors, tsc 0, 127/127 tests, build plus prerender verification.
+    - **Pre-existing, not changed:** the player's accessibility issues (now listed under item
+      30) and the `/social-media` Dale Tiffany card's `fetchPriority` warning (item 12).
+
+    Original plan below. The owner collected all 10 Cloudinary asset pairings before the work
+    started.
     - **Where:** the Dale Tiffany social media case study (`SocialMediaCaseStudyPage.tsx`,
       opened from its `/social-media` card and prerendered at
       `/portfolio/dale-tiffany-social-media` via `CaseStudyPage.tsx`) and its
