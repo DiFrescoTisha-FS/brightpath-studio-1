@@ -5,12 +5,12 @@ import { legalLinkClass } from './legalStyles';
 
 /**
  * Layout for the Privacy Policy and Terms of Service. Sits on the approved
- * theme grounds (cream #FAF6EF / near-black #0A0F18, the same values as
- * `.services-page`) with links in the theme's single gold. This replaced the
+ * theme grounds (champagne `--ground-champagne` #FFF6E7 / near-black #0A0F18,
+ * the same values as `.services-page`) with links in the theme's single gold. This replaced the
  * old grey `bg-stone` slab, which put white body text on #9CA5AF in dark mode.
  */
 export const LegalPage = ({ title, lastUpdated, children }: { title: string; lastUpdated: string; children: ReactNode }) => (
-  <div className="bg-[#faf6ef] text-[#1a2238] dark:bg-[#0a0f18] dark:text-[#f5f0e8] py-20 px-4 sm:px-6 lg:px-8">
+  <div className="bg-champagne text-[#1a2238] dark:bg-[#0a0f18] dark:text-[#f5f0e8] py-20 px-4 sm:px-6 lg:px-8">
     <div className="max-w-4xl mx-auto font-lato text-sm md:text-base leading-normal md:leading-relaxed">
       <h1 className="text-4xl font-poppins font-bold text-center mb-4">{title}</h1>
       <p className="text-center text-sm opacity-80 mb-12">

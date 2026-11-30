@@ -28,6 +28,13 @@ module.exports = {
 			  ]
 		  },
 		  colors: {
+			  // Light-mode champagne grounds; the values live in globals.css
+			  // (--ground-champagne*), so TSX and CSS share one source.
+			  champagne: {
+				  DEFAULT: 'rgb(var(--ground-champagne) / <alpha-value>)',
+				  lift: 'rgb(var(--ground-champagne-lift) / <alpha-value>)',
+				  deep: 'rgb(var(--ground-champagne-deep) / <alpha-value>)'
+			  },
 			  primary: {
 				  DEFAULT: 'hsl(var(--primary))',
 				  foreground: 'hsl(var(--primary-foreground))'

@@ -42,7 +42,9 @@
          flashing navy at light-theme visitors. #fff matches the light
          theme's --background, so nothing shifts when globals.css lands. */
       html.light, html.light body { background: #ffffff; }
-      html.light .studio-hero { background: #faf6ef; }
+      /* #fff6e7 = --ground-champagne (globals.css). A literal here because this
+         paints before the stylesheet loads; keep the two in step. */
+      html.light .studio-hero { background: #fff6e7; }
       .studio-hero__media { position: absolute; inset: 0 0 0 auto; width: 62%; }
       .studio-hero__img { display: block; width: 100%; height: 100%; object-fit: cover; }
       /* Kill default <a> styling on the hero CTAs so they don't briefly
