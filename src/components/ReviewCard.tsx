@@ -7,6 +7,12 @@ import type { Review } from '@/types';
 import { useAppStore } from '@/store/appStore';
 import BrightPathGradientTitle from './BrightPathGradientTitle';
 
+// Row-aligned layout, applied from md only where subgrid is supported (Chrome/Edge 117+, Safari 16+,
+// Firefox 71+). Written out in full so Tailwind generates every class.
+const SUBGRID_CARD =
+  'md:supports-[grid-template-rows:subgrid]:grid md:supports-[grid-template-rows:subgrid]:grid-rows-subgrid md:supports-[grid-template-rows:subgrid]:row-span-6 ' +
+  'md:supports-[grid-template-rows:subgrid]:gap-y-0 md:supports-[grid-template-rows:subgrid]:items-start md:supports-[grid-template-rows:subgrid]:justify-items-center';
+
 interface ReviewCardProps {
   review: Review;
   showFullQuote?: boolean;
@@ -14,7 +20,8 @@ interface ReviewCardProps {
   /**
    * Homepage only: from md the card becomes a CSS subgrid spanning six rows of its parent grid
    * (photo, stars, text, "Read more", name, byline), so every row lines up across the cards in a
-   * row. The parent must be a grid with `md:gap-y-0`. Below md the card is the usual flex column.
+   * row. The parent must be a grid with `md:gap-y-0`. Below md, and in browsers without subgrid
+   * (gated with @supports), the card is the usual flex column, exactly as before.
    */
   alignRows?: boolean;
 }
@@ -38,9 +45,10 @@ const ReviewCard = ({ review, showFullQuote = false, showReadMoreLink = false, a
 
   // In row-aligned mode every row is always rendered (an empty placeholder when absent), so each
   // card fills the same six subgrid rows.
-  const placeholder = (key: string) => (alignRows ? <div key={key} aria-hidden="true" className="hidden md:block" /> : null);
+  const placeholder = (key: string) =>
+    alignRows ? <div key={key} aria-hidden="true" className="hidden md:supports-[grid-template-rows:subgrid]:block" /> : null;
   const layoutClasses = alignRows
-    ? 'flex flex-col items-center text-center md:grid md:grid-rows-subgrid md:row-span-6 md:gap-y-0 md:items-start md:justify-items-center'
+    ? `flex flex-col items-center text-center ${SUBGRID_CARD}`
     : 'flex flex-col items-center text-center';
 
   return (
@@ -110,7 +118,7 @@ const ReviewCard = ({ review, showFullQuote = false, showReadMoreLink = false, a
           the names stay top-aligned so a wrapped name or byline can't shift its neighbours. */}
       <BrightPathGradientTitle
         as="h3"
-        className={`font-poppins font-bold text-lg mt-auto ${alignRows ? 'md:mt-0' : ''}`}
+        className={`font-poppins font-bold text-lg mt-auto ${alignRows ? 'md:supports-[grid-template-rows:subgrid]:mt-0' : ''}`}
         emphasis={theme === 'light' ? 'deep-gradient' : 'gradient'}
       >
         {review.author}
