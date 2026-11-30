@@ -777,10 +777,38 @@ the white hero text and don't hide BrightPath artwork.
       production is verified**, and **after item 31** (the Dale Tiffany content refresh takes
       priority). Page-by-page design and visual approval; don't expand PR #31's scope.
 
-31. **Dale Tiffany social media content refresh (upcoming; documented Nov 30, 2026, not
-    implemented). Takes priority over item 30.** Replace the Dale Tiffany reels with **10 new
-    reel + thumbnail pairings**. The owner has already collected all 10 Cloudinary asset
-    pairings (IDs to be supplied when the work starts; don't guess them).
+31. **Dale Tiffany social media content refresh. IMPLEMENTED Nov 30, 2026 on
+    `feature/dale-tiffany-reel-refresh` (its own PR), awaiting the owner's visual approval.**
+    The owner moved it ahead of the testimonial PR (the overwritten thumbnails were already
+    live and playing the wrong videos). As built:
+    - `src/data/caseStudies/daleTiffanySocial.ts` only. Each entry was located by its
+      **thumbnail public ID** and updated in place (gallery order unchanged); each keeps its
+      platform badge.
+    - **Thumbnails** keep their old-product IDs (the owner overwrote the images in place) in
+      `brightpath/portfolio/social-media/dale-tiffany/`, now **versioned** (`v1796023435`–
+      `v1796023452`, the Nov 30 07:23–07:24 UTC overwrites) so cached old images aren't shown.
+    - **Videos** are new uploads in `brightpath/portfolio/social-media/dale-tiffany/reels/`
+      (`v1796015952`–`v1796017031`), all 1080×1920 H.264 with AAC audio, 23–37 s, 4.4–10.5 MB.
+    - Owner decision: `enid-thumbnail_ucmxp7` (Pondside Frog) had **never** been referenced in
+      the code. It replaces the local "Styling tips" slot (`reel-9.mp4` /
+      `reel-9-thumb.avif`). Those two files stay in `public/`, unused, not deleted.
+    - IDs are `dt-social-video-<product>`; alt text (the play button's accessible name) is
+      "<Product> reel". No descriptions or claims were added.
+    - **Verified:**
+      - every thumbnail is a frame of its own video (frame matching, own-video difference
+        2.7–16.4 vs 17.3–53.0 for any other video), confirmed by eye;
+      - in the browser, all 10 load the right versioned thumbnail and video, open with Enter
+        and with a click, autoplay with audio and native controls within 2.5 s, and close via
+        X and the backdrop;
+      - no console errors; 10/10 thumbnails and no overflow at 390/768/1440 in both themes.
+    - **Pre-existing, not changed:**
+      - the lightbox close button reads "Close image preview" even for videos;
+      - there's no Escape-key close;
+      - the 3:4 cards crop the top text of 9:16 thumbnails;
+      - the `/social-media` Dale Tiffany card still logs the `fetchPriority` warning (item 12).
+
+    Original plan below. The owner collected all 10 Cloudinary asset pairings before the work
+    started.
     - **Where:** the Dale Tiffany social media case study (`SocialMediaCaseStudyPage.tsx`,
       opened from its `/social-media` card and prerendered at
       `/portfolio/dale-tiffany-social-media` via `CaseStudyPage.tsx`) and its
