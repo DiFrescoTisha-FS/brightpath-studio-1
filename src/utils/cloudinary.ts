@@ -15,6 +15,8 @@
  * confuse the browser's srcset parser.
  */
 
+import { buildVideoStillUrl, type VideoStillOptions } from './cloudinaryVideoStill';
+
 const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME ?? 'djqw1de3s';
 
 interface CloudinaryOptions {
@@ -66,4 +68,16 @@ export function buildCloudinaryUrl(publicId: string, options: CloudinaryOptions 
 export function buildCloudinaryVideoUrl(publicId: string, options: { quality?: string } = {}): string {
   const { quality = 'auto:good' } = options;
   return `https://res.cloudinary.com/${CLOUD_NAME}/video/upload/q_${quality}/${publicId}.mp4`;
+}
+
+/**
+ * Build a still-frame thumbnail from a Cloudinary video: the frame at `second`, cropped to a
+ * 1080×1440 (3:4) box starting at `cropY`, scaled to 600px wide. Pass the same (versioned)
+ * public ID as the video's `buildCloudinaryVideoUrl`, so the still always comes from that video.
+ *
+ * Example:
+ *   buildCloudinaryVideoStillUrl('v1796016842/…/reels/7-Peacock_TG_new_retail_name_a5ieed', { second: 25, cropY: 320 })
+ */
+export function buildCloudinaryVideoStillUrl(publicId: string, options: VideoStillOptions): string {
+  return buildVideoStillUrl(CLOUD_NAME, publicId, options);
 }
