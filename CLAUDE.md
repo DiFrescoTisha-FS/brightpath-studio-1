@@ -576,6 +576,34 @@ the white hero text and don't hide BrightPath artwork.
          The shared focus rule was split, so `.nav-link:focus-visible` keeps its 1px ring
          corners and `.nav-cta` keeps 6px when focused. Excluded: text links, pills, badges and
          cards; `.services-pill` stays at 2px.
+      4. **Dark listing cards and bottom-aligned buttons** (follow-up, owner-approved Nov 29,
+         2026). Before this, the dark Portfolio **and** Social Media cards were transparent
+         (`bg-card` with `--card` undefined).
+         - `html.dark :is(.portfolio-page-bg, .social-media-page-bg) .group
+           { background-color: #1a2238; }`: midnight navy, the homepage "How I Help" dark card.
+           Next to the `#f9fafb` light rule; `--card` still undefined; case studies untouched.
+         - **Bottom-aligned CTAs, CSS only, both themes, same scope:** `.group` becomes a flex
+           column; `.group > .p-5` gets `flex: 1 1 auto` and a flex column;
+           `.group > .p-5 > :last-child` (the button in all five cards) gets `margin-top: auto`.
+         - **Measured** at 1440/1024/768/390, both themes:
+           - button-top spread per row 0px (was up to 42px on Portfolio, 10px on Social);
+           - 21px under every button;
+           - phones are single-column and unchanged.
+         - **Regression:**
+           - all 54 page heights identical;
+           - Services, Contact, Privacy, Terms, About and Reviews pixel-identical in both themes;
+           - the homepage differs only by its known 15 px image-decode noise;
+           - light listing pages change only where cards share a row (390px identical).
+         - **Contrast:** light 0 failures (267 measurements); dark 0 failures except the scanner's
+           Dale Tiffany "AFTER" reading, a hover cross-fade artefact.
+         - **That badge, measured in stable states:** pointer parked = "AFTER" 10.00:1 (dark),
+           5.33:1 (light); pointer on the image = "BEFORE" 9.86:1 (dark).
+         - **Pre-existing finding, not changed:** the **light "BEFORE" badge measures 3.67:1**
+           (`#FAFAFA` on `bg-destructive` `#EF4444`, 12px, hover-only), under 4.5. Fixing it is
+           a separate decision.
+         - **States:** gold border, dark glow and the hover lift (`translateY(-8px)`) preserved;
+           buttons keep their theme fill and hover and the 6px radius; Tab reaches each card
+           button with a visible focus ring.
       - **Verification:**
         - **Dark mode:** captured with the old radii re-injected in the test browser, **142/146
           dark shots are pixel-identical** to before. The 4 homepage shots differ by the same

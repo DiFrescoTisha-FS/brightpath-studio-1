@@ -1868,6 +1868,32 @@ html.light :is(.portfolio-page-bg, .social-media-page-bg) .group {
   background-color: #f9fafb;
 }
 
+/* Dark mode: midnight navy, the surface of the homepage "How I Help" dark
+   cards (owner-approved, maintenance item 29). Same scoping and reasons as
+   above; the cards keep their gold border, glow, buttons and badges. */
+html.dark :is(.portfolio-page-bg, .social-media-page-bg) .group {
+  background-color: #1a2238;
+}
+
+/* CTA buttons line up along the bottom of each row, both themes (owner-
+   approved). Grid and flex rows already give the cards equal heights; the
+   body (.p-5) now fills the card and its last child, the button, takes the
+   spare space above it. Content, padding and card heights are unchanged. */
+:is(.portfolio-page-bg, .social-media-page-bg) .group {
+  display: flex;
+  flex-direction: column;
+}
+
+:is(.portfolio-page-bg, .social-media-page-bg) .group > .p-5 {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+:is(.portfolio-page-bg, .social-media-page-bg) .group > .p-5 > :last-child {
+  margin-top: auto;
+}
+
 html.light :is(.portfolio-page-bg, .social-media-page-bg) .group .text-muted-foreground {
   color: rgba(26, 34, 56, 0.82);
 }
