@@ -60,9 +60,9 @@ const ReviewsPage = () => {
         <div className={`text-center text-lg ${mutedText}`}>Loading reviews...</div>
       )}
 
-      {/* Light: red-700 on champagne (the shared --destructive red measured 3.51:1). Dark keeps text-destructive. */}
+      {/* Error text: red-700 on champagne (light), red-400 on the dark ground. The shared --destructive red failed in both (3.51:1 / 1.60:1). */}
       {error && (
-        <div className={`text-center text-lg ${theme === 'light' ? 'text-[#b91c1c]' : 'text-destructive'}`}>
+        <div className={`text-center text-lg ${theme === 'light' ? 'text-[#b91c1c]' : 'text-[#f87171]'}`}>
           Failed to load reviews. Please try again later.
         </div>
       )}

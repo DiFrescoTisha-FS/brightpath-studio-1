@@ -112,9 +112,11 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   **Phases 2–4 implemented Nov 30, 2026** (register item 28, "Phases 2–4, as built"): the
   owner's champagne mobile and About artwork, champagne About sections and Reviews page, and no
   white About fade-in flashes. They await the owner's final visual approval. Also on PR #31
-  (Nov 30): the light Reviews error message uses red-700 `#B91C1C` (6.04:1). The next design
-  project after PR #31 merges and production is verified is the **Case Study Visual Refresh**
-  (register item 30), on its own branch. Don't merge PR #31 without the owner's go-ahead.
+  (Nov 30): the Reviews error message uses red-700 `#B91C1C` in light (6.04:1) and red-400
+  `#F87171` in dark (5.81:1). The remaining Reviews/footer contrast failures are inventoried
+  under item 28 and await the owner's review (not fixed). After PR #31 merges and production
+  is verified: first the **Dale Tiffany content refresh** (item 31, 10 reel + thumbnail
+  pairings), then the **Case Study Visual Refresh** (item 30), each on its own branch. Don't merge PR #31 without the owner's go-ahead.
 
 ### Outstanding maintenance (each is its own future session; nothing here is approved yet)
 
@@ -518,8 +520,24 @@ the white hero text and don't hide BrightPath artwork.
           rendered champagne ground at 390/768/1440: **6.04:1** (was 3.51:1). The shared
           `--destructive` token, dark mode and the error handling are unchanged. Reviews light
           failures 15 → 12 (the remaining ones are pre-existing: "Clients", footer greys).
-          **Still open, pre-existing, not changed:** in dark mode the message is
-          `text-destructive` `#7F1D1D` and measures **1.60:1**; a separate decision.
+        - **Reviews error message, dark mode (owner-approved Nov 30, 2026):** it was
+          `text-destructive` `#7F1D1D` at **1.60:1**, and now uses red-400 `#F87171` in dark
+          mode only (`theme === 'light' ? 'text-[#b91c1c]' : 'text-[#f87171]'`). Measured on
+          the rendered ground `#18203A` at 390/768/1440: **5.81:1**. The light red-700, the
+          shared `--destructive` token and the error handling are unchanged. Reviews dark
+          failures 9 → 6 (the footer separators, below).
+        - **Remaining Reviews contrast failures: inventoried Nov 30, 2026, NOT fixed; awaiting
+          owner review.** The 12 light failures are 4 elements × 3 widths. Three of them are
+          in the global footer, so they fail on every page:
+
+          | Element | Where | Fg → bg (rendered) | Ratio | Shared? | Recommendation | Scope / risk |
+          |---|---|---|---|---|---|---|
+          | "Clients" (h1 gradient word) | `ReviewsPage.tsx` → `components/BrightPathGradientTitle` | yellow-500 → yellow-600 on `#FFF6E7` | 1.79 (needs 3) | Reviews only | Light only: `emphasis="deep-gradient"` (≥ 5.20:1); dark keeps the bright gradient | One call site, light only; it's the first instance of item 8 outside Contact and the listing pages |
+          | "Inspired by" | `Footer.tsx` (`text-neutral-500` `#737373`) | on `#FBF0DC` | 4.16 | Every page | Light only: lede `rgba(26,34,56,0.82)` (8.10) or `.services-body` 0.74 (6.27). "Edward Almeida" (solid gold) already passes | Global footer; re-measure the band → footer area on all pages |
+          | "\|" separators ×2 | `Footer.tsx` (`text-gray-500` `#6B7280`) | on `#FAEEDA` | 4.21 (light), 3.90–3.93 (dark, on `#0A101D`) | Every page | Decorative: add `aria-hidden="true"`. For legibility too: gray-600 `#4B5563` (6.59) light and gray-400 `#9CA3AF` (7.49) dark | Global footer, **both themes** (the dark change needs approval) |
+
+          The 7 single-pixel dips ("Start Your Project", "Contact Us", the active "Reviews" nav
+          label) are antialiased button and nav corners; their 5th percentiles are 5.18–5.58.
         - **Dark mode:** 145/146 shots identical (homepage decode noise); About dark identical;
           one Reviews dark shot differs only in the band emblem's decode noise.
         - **Page heights:** all 27 light/dark page heights identical.
@@ -722,8 +740,23 @@ the white hero text and don't hide BrightPath artwork.
       - measure every page in both themes at 390/768/1440 (position-aware gradients) and
         prove dark mode unchanged wherever it isn't meant to change.
     - **Process:** its own feature branch and PR, started only **after PR #31 is merged and
-      production is verified**. Page-by-page design and visual approval; don't expand
-      PR #31's scope.
+      production is verified**, and **after item 31** (the Dale Tiffany content refresh takes
+      priority). Page-by-page design and visual approval; don't expand PR #31's scope.
+
+31. **Dale Tiffany social media content refresh (upcoming; documented Nov 30, 2026, not
+    implemented). Takes priority over item 30.** Replace the Dale Tiffany reels with **10 new
+    reel + thumbnail pairings**. The owner has already collected all 10 Cloudinary asset
+    pairings (IDs to be supplied when the work starts; don't guess them).
+    - **Where:** the Dale Tiffany social media case study (`SocialMediaCaseStudyPage.tsx`,
+      opened from its `/social-media` card and prerendered at
+      `/portfolio/dale-tiffany-social-media` via `CaseStudyPage.tsx`) and its
+      `VideoCarousel.tsx`; check the `/social-media` card too.
+    - **When:** its own feature branch and PR, after PR #31 is merged and production is
+      verified, and before the item 30 visual refresh. Content only; the case-study redesign
+      stays item 30.
+    - **Checks to plan:** each asset's delivery and dimensions; poster/thumbnail pairing per
+      reel; versioned URLs (item 24); the snapshot timing of `VideoCarousel` mount
+      animations (see Known issues); page weight; video carousel keyboard access.
 
 ## Project Overview
 Portfolio website for Tisha Di Fresco / BrightPath Web Studio LLC. Built with React + TypeScript + Vite + Tailwind CSS + Framer Motion.
