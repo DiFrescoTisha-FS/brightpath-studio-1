@@ -144,6 +144,11 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
 - **Environment note.** The repo lives on the iCloud-synced Desktop, set to **Keep Downloaded**
   (Nov 25). If the CLI looks hung, check for offloaded files first (see auto-memory
   `icloud-desktop-offloading.md`).
+- **WordPress CMS (production):** `https://cms.brightpathwebstudio.org/wp-admin/`, hosted in
+  **mytCreative's GoHighLevel account** (not the owner's personal Hostinger account). Its REST
+  API shows the LeadConnector (GoHighLevel) plugin namespace. Netlify's `WORDPRESS_API_URL`
+  reads this site. The Hostinger site `darkslategray-leopard-413935.hostingersite.com` is a
+  separate, older installation, not production (item 33).
 - Fuller running log: the Claude auto-memory file `brightpath-state-2026-10.md`.
 - **Current development task: the testimonial improvements (register items 32–33), in review
   on PR #37** (`feature/testimonial-improvements`). Awaiting the owner's visual approval; don't
@@ -934,7 +939,9 @@ the white hero text and don't hide BrightPath artwork.
       below).
     - **Which WordPress (investigated Nov 30, 2026, read-only):** production reads
       **`https://cms.brightpathwebstudio.org`**; make every change in
-      `cms.brightpathwebstudio.org/wp-admin`.
+      `cms.brightpathwebstudio.org/wp-admin`. It's hosted in **mytCreative's GoHighLevel
+      account** (owner, Nov 30, 2026), which matches the `leadconnector-antivirus-shield/v1`
+      REST namespace.
       - **`darkslategray-leopard-413935.hostingersite.com` is a separate, older installation, not
         production.** Its REST site name is the temporary domain, and its review IDs differ
         (Bridget 58; Marlene **twice**, 53 and 52, against 139/122 on production). Its Marlene
@@ -994,6 +1001,25 @@ the white hero text and don't hide BrightPath artwork.
       - keyboard focus styling (the browser's default blue ring on the homepage "Read more"
         links and other content links and buttons) is deferred to a future accessibility
         review.
+    - **Step 1 DONE by the owner (Nov 30, 2026) on cms.** with ACF Pro left installed and active:
+      - added `review_heading` (Text) and `display_order` (Number);
+      - Bridget: role "Founder & CEO", company "Living Better Life", order 1;
+      - Marlene: `featured` on, order 2, sign-off on separate lines.
+    - **Verified read-only, Nov 30, 2026**, on the cms. REST API and production `/api/reviews`
+      (identical):
+      - Bridget 139: `reviewer_role` "Founder & CEO", `reviewer_company` "Living Better Life",
+        `featured` true, `display_order` "1";
+      - Marlene 122: `featured` true, `display_order` "2", `review_text` ends `…web designer.
+        \r\nWith sincere thanks, \r\nMarlene Fenton`. Her wording is identical to before,
+        whitespace aside;
+      - both expose `review_heading` (empty) and `display_order`. ACF returns the order as a
+        string; `parseOrder` handles it;
+      - on the PR #37 preview with real data (fixture off), 390/768/1024/1440 in both themes:
+        both reviews featured in order; Bridget's byline is "Founder & CEO • Living Better
+        Life"; Marlene has 3 paragraphs (the sign-off lines get normal paragraph spacing);
+        homepage cards are equal height; contrast 0 failures (homepage 40 measurements,
+        Reviews 44 per theme); no overflow and no console errors.
+      - Production (old code) still shows both reviews correctly, with the new byline.
     - **Publishing sequence (each step with approval):**
       1. **Before merging** (no visible change: the live code ignores the order and flag
          fields): add the two fields; set Bridget's `display_order` to 1; tick Marlene's
