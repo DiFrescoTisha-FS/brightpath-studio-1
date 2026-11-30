@@ -914,6 +914,41 @@ the white hero text and don't hide BrightPath artwork.
       flip animation. Estimated scope: `FlipCard.tsx`, `FlipCard.css`, one line in
       `ServicesPage.tsx`, about 60–90 lines.
 
+35. **Services hero below 1024px: lighthouse hidden under the navigation (pre-existing; found
+    Nov 30, 2026; documented only, NOT fixed).** A separate future PR, not PR #31.
+    - **Pre-existing:** since `fb8b2be` (Aug 15, 2026). Production (`6b09c7be…`) and the PR #31
+      preview measure identically at 10 viewports. PR #31 only recoloured the light
+      `.services-hero__scrim`.
+    - **Cause:** below 1024px the CSS (`globals.css`, the `max-width: 1023px` block after
+      ".services-body") says "the photo becomes a band under the copy, the same recomposition
+      the homepage hero uses". But `ServicesPage.tsx` renders `.services-hero__media` (line
+      140) **before** `.services-hero__inner` (line 164), and the block layout keeps DOM order.
+      So the photo band sits at the **top** of the page, under the fixed 82px navigation bar.
+    - **Measured** (dark; the light image uses the same rule; source 1717×916, `object-position:
+      72% 40%`): at 390×844 the roof tip is at y 35, the lantern top at 44 and the light at 59;
+      at 768×1024 they're at 34, 49 and 73. **All behind the 82px header**, inside the band's
+      top fade (transparent → opaque by 46%). Only the tower shows.
+    - **Unnecessary spacing:** the copy below the band keeps `padding-top: 7.5rem`, which
+      assumes it starts under the navigation bar, so there's a large gap between the artwork
+      and the eyebrow/headline.
+    - **Desktop is fine, preserve it:** at ≥1024px the photo is the right-hand panel
+      (`object-position: 72% 42%`) and the whole lighthouse clears the header (roof tip y 97 at
+      1280×720, 122 at 1440×900, 146 at 1920×1080, 194 at 2560×1440).
+    - **Proposed correction (below 1024px only):** copy first, artwork band below, as on the
+      homepage hero. For example, make `.services-hero` a flex column and give
+      `.services-hero__media` `order: 2` (or swap the DOM order and keep the desktop absolute
+      panel), then re-balance the copy padding (top padding for the header; less bottom
+      padding) and re-check the band's `object-position`, mask and scrim so the lantern, roof
+      and finial sit inside the opaque part of the band.
+    - **Preserve:** desktop layouts at 1024px and above; both themes; the two images and
+      their proportions (no new art, no crop changes beyond positioning); approved colours,
+      scrims and type.
+    - **Verify:** the **entire lighthouse** (finial to base) visible, clear of the header
+      and not lost in the fade, at representative phone and tablet widths (375, 390, 430,
+      768, 820, 1023) in both themes; heading/lede contrast; no layout shift at 1024; page
+      heights; dark and light desktop pixel-identical. **Visual approval by the owner before
+      merging.**
+
 ## Project Overview
 
 Portfolio website for Tisha Di Fresco / BrightPath Web Studio LLC. Built with React + TypeScript + Vite + Tailwind CSS + Framer Motion.
