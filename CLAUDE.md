@@ -116,10 +116,12 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   `#F87171` in dark (5.81:1). The four remaining Reviews/footer contrast failures are fixed
   ("Clients" deep gradient in light; footer "Inspired by" and separators); Reviews now has 0
   failures in both themes. Documented, not changed: the light-blue featured review cards
-  (item 32) and Robin Walsh's testimonial as a third review (item 33, findings awaiting
-  review). After PR #31 merges and production
-  is verified: first the **Dale Tiffany content refresh** (item 31, 10 reel + thumbnail
-  pairings), then the **Case Study Visual Refresh** (item 30), each on its own branch. Don't merge PR #31 without the owner's go-ahead.
+  (item 32) and Robin Walsh's testimonial as a third review (item 33). **PR #31's scope is
+  closed (Nov 30, 2026).** Planned order, each on its own branch: (1) merge PR #31 and verify
+  production; (2) the **testimonial PR** (items 32–33); (3) WordPress updates and Robin's
+  review, published after that code deploys; (4) the **Dale Tiffany content refresh**
+  (item 31, 10 reel + thumbnail pairings); (5) the **Case Study Visual Refresh** (item 30).
+  Don't merge PR #31 without the owner's go-ahead.
 
 ### Outstanding maintenance (each is its own future session; nothing here is approved yet)
 
@@ -771,54 +773,92 @@ the white hero text and don't hide BrightPath artwork.
       `/portfolio/dale-tiffany-social-media` via `CaseStudyPage.tsx`) and its
       `VideoCarousel.tsx`; check the `/social-media` card too.
     - **When:** its own feature branch and PR, after PR #31 is merged and production is
-      verified, and before the item 30 visual refresh. Content only; the case-study redesign
+      verified and after the testimonial PR (item 33), and before the item 30 visual
+      refresh. Content only; the case-study redesign
       stays item 30.
     - **Checks to plan:** each asset's delivery and dimensions; poster/thumbnail pairing per
       reel; versioned URLs (item 24); the snapshot timing of `VideoCarousel` mount
       animations (see Known issues); page weight; video carousel keyboard access.
 
-32. **Reviews page featured-card surfaces (deferred styling consistency; documented Nov 30,
-    2026, not changed).** In light mode the two featured testimonials on `/reviews` are light
-    blue, not the approved off-white card surface. Cause: `FeaturedTestimonials.tsx` hard-codes
+32. **Reviews page featured-card surfaces (styling consistency; documented Nov 30, 2026, not
+    changed). Planned for the testimonial PR (item 33), not PR #31.** In light mode the
+    featured testimonials on `/reviews` are light blue, not the approved off-white card
+    surface. Cause: `FeaturedTestimonials.tsx` hard-codes
     `bg-gradient-to-br from-[#f8fbff] to-[#edf4ff]` (dark: `#111a31 → #1A2238`). The regular
     `ReviewCard` already uses the approved `bg-gray-50` (light) / `#1A2238` (dark), as do the
-    homepage "How I Help" and the listing cards. A likely fix is `bg-gray-50` in light only;
-    it needs a contrast re-measure (its label is `text-primary`, the body `text-gray-800`) and
-    visual approval. Its own change, not PR #31.
+    homepage "How I Help" and the listing cards. Likely fix: `bg-gray-50` in light only, then
+    re-measure contrast (label `text-primary`, body `text-gray-800`) and get visual approval.
 
-33. **Robin Walsh testimonial as the third client review (investigated Nov 30, 2026; not
-    implemented, awaiting the owner's review).** The owner will add the review in WordPress.
+33. **Testimonial improvements and Robin Walsh as the third client review (audited Nov 30,
+    2026; planned decisions recorded, NOT implemented).** A separate branch and PR after
+    PR #31; it also carries item 32. The owner will add Robin's review in WordPress **after**
+    the code is deployed.
     - **How testimonials work today:** both the homepage and `/reviews` are **dynamic**, from
       WordPress (`reviews` post type with ACF) via `netlify/functions/reviews.js` →
       `/api/reviews` → `services/reviews.service.ts` (`fetchReviews`). Nothing is hard-coded.
-      Live today: 2 reviews (Bridget, Living Better Life, id 139; Marlene, Angel City
-      Massage, id 122). Fields: `reviewer_name`, `reviewer_role`, `reviewer_company`,
-      `project_context`, `rating`, `featured`, `review_excerpt`, `review_text`,
-      `client_headshot`, `review_date`.
-    - **Homepage** (`ReviewWidget.tsx`): renders **every** review as a `ReviewCard` showing
-      `review_excerpt` (or the first 180 characters of `review_text`) plus "Read more" →
-      `/reviews`, in `grid-cols-1 md:grid-cols-3`. A third review fills the empty third column.
-    - **`/reviews`:** `splitFeaturedReviews` features up to **2** reviews, chosen by the
-      hard-coded author names `['bridget', 'marlene']` (the ACF `featured` flag is ignored),
-      in `lg:grid-cols-2` featured cards with the full quote. Everyone else goes into the
-      `ReviewCard` grid (`md:grid-cols-2 lg:grid-cols-3`, full quote). Robin would be one
-      card alone in that grid, under the featured pair.
-    - **The existing testimonial:** `src/data/caseStudies/awestruckIntelligence.ts`,
-      `testimonial`: `quoteTitle` "Why Hire Tisha in the Age of DIY Website Builders and AI?",
-      13 paragraphs, `author` "Robin Walsh", `role` "Founder, AweStruck Intelligence", image
-      `/images/case-studies/awestruck/robin-profile.png`. Client metadata reads "Robin Walsh —
-      AweStruck Intelligence".
-    - **Things to settle before adding it:**
-      - `stripHtml` in the service collapses all whitespace, so the 13 paragraphs would show
-        as **one block**, and `quoteTitle` has no field;
-      - the case-study copy stays in the TS file, so the wording lives in two places. Paste
-        it into WordPress exactly; a WYSIWYG field could turn quotes into entities, and
-        `stripHtml` doesn't decode them (today's two reviews have none);
-      - `review_excerpt` should be set by hand (an auto 180-character cut ends mid-thought);
-      - on `/reviews`, decide whether Robin is featured (it means changing
-        `FEATURED_AUTHORS` or using the ACF `featured` flag, and a 3-up featured layout) or a
-        single card below the pair;
-      - the homepage 3-column grid at 768px is tight for three cards; measure it.
+      Live today: 2 reviews (Bridget Phifer, Living Better Life, id 139; Marlene Fenton,
+      Angel City Massage, id 122). ACF fields: `reviewer_name`, `reviewer_role`,
+      `reviewer_company`, `project_context`, `rating`, `featured`, `review_excerpt`,
+      `review_text`, `client_headshot` (WordPress media URLs on `cms.brightpathwebstudio.org`),
+      `review_date` (day-first, e.g. `16/01/2026`). The REST schema doesn't expose ACF field
+      types; check `review_text`'s type in ACF.
+      - **Homepage** (`ReviewWidget.tsx`): every review as a `ReviewCard` with
+        `review_excerpt` (or the first 180 characters of `review_text`) and "Read more" →
+        `/reviews`, `grid-cols-1 md:grid-cols-3`. Byline is `role • company`.
+      - **`/reviews`:** `splitFeaturedReviews` features up to 2 reviews chosen by the
+        hard-coded `FEATURED_AUTHORS = ['bridget', 'marlene']`; the ACF `featured` flag is
+        read (`Review.featured`) but ignored. Featured cards: `lg:grid-cols-2`, full quote.
+        The rest: `ReviewCard` grid `md:grid-cols-2 lg:grid-cols-3`. Today's code would put
+        Robin alone in that grid (424×1306 px at 1440).
+      - **WordPress publishing is live immediately** (no deploy): keep Robin as a draft
+        until the code ships.
+    - **Robin's testimonial (preserve exactly):** `src/data/caseStudies/awestruckIntelligence.ts`,
+      `testimonial`. Heading (`quoteTitle`) "Why Hire Tisha in the Age of DIY Website Builders
+      and AI?"; **11 paragraphs** (an earlier note said 13; that was wrong); `author` "Robin
+      Walsh"; `role` "Founder, AweStruck Intelligence"; straight quotes, spaced em dashes.
+      Photo: local `public/images/case-studies/awestruck/robin-profile.png` (400×400,
+      196 KB), **no Cloudinary copy** (BrightPath's account 404s; Robin's `ddquft3sh` belongs
+      to the AweStruck site). Upload it to WordPress media like the other headshots. **The
+      case-study testimonial itself stays as it is.**
+    - **Planned decisions (owner, Nov 30, 2026):**
+      1. **Paragraphs and entities.** `stripHtml` in `reviews.service.ts:47` replaces all
+         whitespace with one space, and stripping `<p>` tags would merge them too. Plan:
+         convert `</p>`, `<br>` and blank lines to breaks, strip tags, decode entities, split
+         into a `paragraphs: string[]`, and render each as **plain text through React**
+         (never `dangerouslySetInnerHTML`). Keep the homepage excerpt behaviour unchanged. Add
+         a unit test.
+      2. **Featured by the WordPress field**, not names. Migration: **Bridget's `featured` is
+         `true`, Marlene's is `false`**, so tick Marlene's checkbox before (or as) the code
+         ships, and fall back to the current name list when no review is flagged, so nothing
+         drops out. Labels already come from `project_context`.
+      3. **Investigate optional ACF fields** for a testimonial heading (Robin's `quoteTitle`
+         has none) and a display order (WordPress returns newest first, so Robin would lead).
+      4. **No invented star rating.** The case study has none and the homepage `ReviewCard`
+         shows stars; investigate supporting reviews without a rating (hide the stars).
+      5. **Layout:** featured reviews in two columns from 1024px; an odd final card spans the
+         full width; constrain the quote to a comfortable reading width. Measured with a mock
+         (test browser only): a full-width Robin is 1336×738 at 1440, 960×906 at 1024;
+         below 1024 everything is one column (704×1046 at 768).
+      6. **Homepage:** investigate a limit of three testimonials plus a link to all reviews
+         (a fourth would wrap; cards are 208px wide at 768 even today).
+      7. **Item 32** (featured card surface) ships in the same PR.
+    - **WordPress fields for Robin:** `reviewer_name` Robin Walsh; `reviewer_role` "Founder,
+      AweStruck Intelligence"; `reviewer_company` blank (the byline would otherwise repeat
+      "• AweStruck Intelligence"); `project_context` AweStruck Intelligence (label "Featured
+      Endorsement • AweStruck Intelligence"); `review_text` the 11 paragraphs as plain text
+      with blank lines between; `review_excerpt` in Robin's exact words (owner's choice);
+      `rating` only if Robin actually gave one; `client_headshot` the uploaded photo;
+      `review_date` day-first; `featured` ticked.
+    - **Planned order (owner, Nov 30, 2026):**
+      1. Finish PR #31 and verify production.
+      2. This testimonial PR (items 32–33).
+      3. WordPress updates (Marlene's `featured`, any new fields) and publish Robin's
+         review, after the code is deployed.
+      4. Dale Tiffany content refresh (item 31).
+      5. Case Study Visual Refresh (item 30).
+
+## Project Overview
+
 Portfolio website for Tisha Di Fresco / BrightPath Web Studio LLC. Built with React + TypeScript + Vite + Tailwind CSS + Framer Motion.
 
 ## Tech Stack
