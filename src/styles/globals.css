@@ -1875,6 +1875,16 @@ html.dark :is(.portfolio-page-bg, .social-media-page-bg) .group {
   background-color: #1a2238;
 }
 
+/* Light mode: the Dale Tiffany card's hover-only "BEFORE" badge. Its
+   `bg-destructive` red (#EF4444) carried the white 12px label at only 3.67:1;
+   Tailwind red-600 (#DC2626) gives 4.63:1 (owner-approved). Scoped to the
+   listing cards, where this is the only `bg-destructive` element; the shared
+   --destructive token (button variants, case-study page) and dark mode
+   (#7F1D1D, 9.86:1) are unchanged. */
+html.light .portfolio-page-bg .group .bg-destructive {
+  background-color: #dc2626;
+}
+
 /* CTA buttons line up along the bottom of each row, both themes (owner-
    approved). Grid and flex rows already give the cards equal heights; the
    body (.p-5) now fills the card and its last child, the button, takes the

@@ -598,9 +598,17 @@ the white hero text and don't hide BrightPath artwork.
            Dale Tiffany "AFTER" reading, a hover cross-fade artefact.
          - **That badge, measured in stable states:** pointer parked = "AFTER" 10.00:1 (dark),
            5.33:1 (light); pointer on the image = "BEFORE" 9.86:1 (dark).
-         - **Pre-existing finding, not changed:** the **light "BEFORE" badge measures 3.67:1**
-           (`#FAFAFA` on `bg-destructive` `#EF4444`, 12px, hover-only), under 4.5. Fixing it is
-           a separate decision.
+         - **Light "BEFORE" badge: fixed (owner-approved, Nov 29, 2026).** It was 3.67:1
+           (`#FAFAFA` on `bg-destructive` `#EF4444`, 12px, hover-only).
+           - `html.light .portfolio-page-bg .group .bg-destructive { background-color: #dc2626; }`
+             (Tailwind red-600). Scoped there, because the shared `--destructive` token also
+             drives the button variants and the Dale Tiffany case-study page; those and dark
+             mode (`#7F1D1D`) are unchanged.
+           - **Stable hover state:** 4.66:1 rendered at 1440/768/390 (4.63:1 computed).
+           - Badge 62.8×24px, 12px/500, white label, hover cross-fade unchanged.
+           - "AFTER" 5.33 (light) / 10.00 (dark); dark "BEFORE" 9.86.
+           - Resting Portfolio and Social pages identical in both themes (one 390px card-image
+             diff reproduced by a same-code control).
          - **States:** gold border, dark glow and the hover lift (`translateY(-8px)`) preserved;
            buttons keep their theme fill and hover and the 6px radius; Tab reaches each card
            button with a visible focus ring.
