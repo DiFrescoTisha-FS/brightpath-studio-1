@@ -37,6 +37,9 @@ interface FlipCardProps {
  *   no pointer events (FlipCard.css), so a hidden "Let's Talk" can't be tapped.
  * - "Let's Talk" navigates without flipping the card (its click doesn't reach the face).
  */
+/** Slightly after the 325ms visibility swap in FlipCard.css. */
+const FACE_SWAP_MS = 340;
+
 const FlipCard: React.FC<FlipCardProps> = ({
   mainHeading,
   subheading,
@@ -64,7 +67,13 @@ const FlipCard: React.FC<FlipCardProps> = ({
   useEffect(() => {
     if (!moveFocus.current) return;
     moveFocus.current = false;
-    (flipped ? backButtonRef : frontButtonRef).current?.focus({ preventScroll: true });
+    // The incoming face becomes visible halfway through the turn (FlipCard.css), and a hidden
+    // element can't take focus, so wait for it; with reduced motion the swap is instant.
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const timer = window.setTimeout(() => {
+      (flipped ? backButtonRef : frontButtonRef).current?.focus({ preventScroll: true });
+    }, reduce ? 0 : FACE_SWAP_MS);
+    return () => window.clearTimeout(timer);
   }, [flipped]);
 
   const onButton = (event: React.MouseEvent) => {

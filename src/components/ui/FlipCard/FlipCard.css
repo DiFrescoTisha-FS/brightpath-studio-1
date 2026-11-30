@@ -48,6 +48,22 @@
   pointer-events: none;
 }
 
+/* Don't rely on backface-visibility alone: WebKit (Safari, every iOS browser)
+   drew the back face, mirrored, over the front (measured Nov 30, 2026, on
+   production too). The turned-away face is hidden with `visibility`, switched
+   at the halfway point (325ms of the 650ms turn), when the card is edge-on,
+   so the turn itself looks the same. 340ms in FlipCard.tsx waits for it before
+   moving focus. */
+.flip-card-face--front,
+.flip-card-face--back {
+  transition: visibility 0s linear 325ms;
+}
+
+.flip-card-container:not(.is-flipped) .flip-card-face--back,
+.flip-card-container.is-flipped .flip-card-face--front {
+  visibility: hidden;
+}
+
 /* Both faces are tappable surfaces. */
 .flip-card-face--front,
 .flip-card-face--back {
@@ -60,7 +76,9 @@
 
 /* Instant swap instead of the 3D turn. */
 @media (prefers-reduced-motion: reduce) {
-  .flip-card { transition: none !important; }
+  .flip-card,
+  .flip-card-face--front,
+  .flip-card-face--back { transition: none !important; }
 }
 /* ------------------------------------------------------------------
    Card faces — Services redesign.
