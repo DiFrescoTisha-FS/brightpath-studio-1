@@ -857,6 +857,63 @@ the white hero text and don't hide BrightPath artwork.
       4. Dale Tiffany content refresh (item 31).
       5. Case Study Visual Refresh (item 30).
 
+34. **Services "Our Process" phase flip cards: interaction cues and accessibility (investigated
+    Nov 30, 2026; approach APPROVED by the owner for a separate future PR; NOT implemented).**
+    Only the six WordPress-driven phase cards (`src/components/ui/FlipCard/FlipCard.tsx`,
+    `FlipCard.css`, rendered by `FlipCardContainer` in `ServicesPage.tsx`), not the other
+    Services cards.
+    - **Findings (deploy preview, measured):**
+      - the flip is **hover-only CSS** (`.flip-card-container:hover .flip-card`); no click
+        handler, nothing focusable on the front, no visible hint that the cards flip;
+      - **keyboard:** Tab skips the fronts and lands on the six hidden back-face "Let's Talk"
+        links, **two tab stops each** (`<Link><button>` nested controls); focus sits on
+        invisible controls and the card never flips;
+      - **touch** (emulated iPhone, Chromium): the first tap flips (sticky hover); tapping
+        again or elsewhere doesn't flip back, so the back's "Tap to flip back →" line is
+        false. Real iOS Safari still needs checking;
+      - **reduced motion:** the 0.65s flip isn't disabled;
+      - the unused `group-hover:rotate-y-180` class has no `group` parent.
+    - **Plan (owner-approved approach):**
+      1. **Visible cues:** a rotate icon plus "Explore this phase" pinned 10px above the
+         bottom of each front (front `padding-bottom` about 30px), the same position on all
+         six cards. On the back, the existing "Tap to flip back →" line becomes icon plus
+         "Flip back". Optional intro line under the section lede: "Select each phase to
+         discover what goes into building your website." (`.services-body`).
+      2. **Accessible buttons:** both cues are real `<button type="button">`s. The **whole
+         card isn't a button**, because the back holds the "Let's Talk" link. Tapping elsewhere
+         on a face may also flip it (a pointer convenience on a non-focusable element).
+         Phase-specific accessible names: visible text plus visually hidden phase, e.g.
+         "Explore this phase: Research & Planning"; the front button gets `aria-expanded` /
+         `aria-controls` for the back.
+      3. **Reliable touch:** a `flipped` state toggles an `is-flipped` class; hover-flipping is
+         limited to `(hover: hover) and (pointer: fine)`, so touch uses the explicit buttons.
+      4. **Keyboard and focus:** Enter/Space flips (native button). Focus moves to "Flip
+         back" after flipping, and back to "Explore this phase" after returning. Visible focus
+         rings: theme gold on the front, midnight/cream on the back.
+      5. **Hidden face:** `aria-hidden` plus `tabIndex={-1}` on its controls (not `inert`,
+         which would block mouse clicks on a hover-revealed back).
+      6. **No nested controls:** the back CTA becomes a single `<Link className="flip-card-cta
+         …">` with identical styling.
+      7. **Reduced motion:** `@media (prefers-reduced-motion: reduce) { .flip-card {
+         transition: none; } }` (instant swap).
+      8. **Cue colours per face** (mocked in a test browser, Nov 30): front light `#846300`
+         5.44–5.49:1 (lowest pixel 4.98), front dark `#F2C94C` ≥ 10.7:1 (lowest 9.17). The back
+         face **is** gold, so its cue takes the face label colour: cream on `#846300` 5.18:1
+         (light), midnight on `#F2C94C` 11.07:1 (dark). Gold-on-gold would be invisible.
+    - **Must verify when built:**
+      - the **tight Phase 6 spacing at 1024px: a 4px gap** between its text and the cue (other
+        widths: 39–48px at 390, 28–36 at 768, 16–28 at 1440). Card width is 174px at 1024,
+        and descriptions are already `line-clamp-2` truncated there;
+      - **hover and button interactions don't conflict:** mouse hover still flips; a click on
+        "Explore" while hovering, mouse-out after a click, and keyboard focus during hover all
+        leave a consistent state;
+      - touch on real iOS Safari and Android; keyboard order (one stop per visible control);
+        screen-reader names; focus rings; reduced motion; both themes at 390/768/1024/1440;
+        dark mode otherwise unchanged; phase content stays WordPress-driven.
+    - **Preserve:** phase titles, content, icons, artwork, card dimensions (220px tall) and the
+      flip animation. Estimated scope: `FlipCard.tsx`, `FlipCard.css`, one line in
+      `ServicesPage.tsx`, about 60–90 lines.
+
 ## Project Overview
 
 Portfolio website for Tisha Di Fresco / BrightPath Web Studio LLC. Built with React + TypeScript + Vite + Tailwind CSS + Framer Motion.
