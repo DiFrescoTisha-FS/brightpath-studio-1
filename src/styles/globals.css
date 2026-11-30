@@ -1527,7 +1527,9 @@ html.light .newsletter-band__veil {
   }
 
   /* Light also feathers the band's edges, into champagne, with the same kind of
-     short ramps as .home-reviews__veil. */
+     short ramps as .home-reviews__veil. The bottom ramp ends on the lift tone,
+     the footer gradient's own colour where the band meets it (as dark mode
+     ends on #0b1220); ending on plain champagne left a ΔE 3.0 step. */
   html.light .newsletter-band__veil {
     background:
       radial-gradient(ellipse 30rem 7rem at 50% 6.5rem,
@@ -1539,9 +1541,9 @@ html.light .newsletter-band__veil {
         rgb(var(--ground-champagne) / 0.42) 5%,
         rgb(var(--ground-champagne) / 0) 15%),
       linear-gradient(to top,
-        rgb(var(--ground-champagne)) 0%,
-        rgb(var(--ground-champagne) / 0.46) 5%,
-        rgb(var(--ground-champagne) / 0) 16%);
+        rgb(var(--ground-champagne-lift)) 0%,
+        rgb(var(--ground-champagne-lift) / 0.46) 5%,
+        rgb(var(--ground-champagne-lift) / 0) 16%);
   }
 }
 

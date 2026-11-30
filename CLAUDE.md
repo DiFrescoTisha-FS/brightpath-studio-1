@@ -416,8 +416,10 @@ the white hero text and don't hide BrightPath artwork.
       - **Measured** (local, `VITE_NEWSLETTER_ENABLED=true`):
         - **Hero:** ground `#FFF6E7`; photo shadows L* p5 13.4 → 5.5 (1440), 11.7 → 4.1
           (1024), 31.7 → 21.0 (768), 31.0 → 20.4 (390); detail sd up at every width.
-        - **Joins:** homepage, Services and legal pages all ≤ 1.0, except band → footer at
-          1440px (3.0; was 2.7–2.8).
+        - **Joins:** homepage, Services and legal pages all ≤ 1.0.
+        - **Band → footer at 1440+:** 0.0–0.3 (was 2.4–2.8). The band's bottom feather now ends
+          on `-lift`, the footer gradient's colour at that boundary, as dark mode ends on
+          `#0b1220`.
         - **Contact → band:** 8.0 → 3.6 (1440) and 5.3 → 1.1 (768).
         - **Social → band:** 3.8 → 1.5 (768).
         - **Portfolio → band:** 10 → 5.5 at 1440px. The remaining step is the compass art's own
