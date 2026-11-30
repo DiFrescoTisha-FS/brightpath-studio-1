@@ -105,10 +105,12 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
 
   The next work is the **champagne palette** (register item 28). **Phase 1's desktop palette is
   visually approved (Nov 29, 2026):** the champagne palette, hero V3, the Services hero and the
-  illustrated desktop backgrounds. Preserve them. Three follow-up refinements are investigated
-  and **awaiting approval** (register item 29): listing-card surfaces, the Contact/newsletter
-  background, and a 6px button radius. Phases 2–5 (About, Reviews and the rest) are not started.
-  Don't merge PR #31 or implement item 29 without the owner's go-ahead.
+  illustrated desktop backgrounds. Preserve them. The three follow-up refinements (register
+  item 29) are **approved and implemented**, awaiting the owner's visual approval: solid
+  `#F9FAFB` listing cards, a continuous Contact background into the newsletter band (light,
+  fine-pointer ≥768px; plain champagne on touch and phones), and a 6px button/input radius.
+  Phases 2–5 (About, Reviews and the rest) are not started. Don't merge PR #31 or start the
+  next phase without the owner's go-ahead.
 
 ### Outstanding maintenance (each is its own future session; nothing here is approved yet)
 
@@ -456,8 +458,9 @@ the white hero text and don't hide BrightPath artwork.
       - Services lede single-pixel dips (lowest 3.52:1, typical 6.3:1);
       - the homepage reviewer names in the legacy gradient (1.84:1), part of item 8.
 
-29. **Owner review of Phase 1: three refinements, investigated Nov 29, 2026; recommendations
-    awaiting approval, nothing implemented.** Preserve the approved tokens and hero. Don't touch
+29. **Owner review of Phase 1: three refinements. All three APPROVED (contact: Option B) and
+    IMPLEMENTED on PR #31, Nov 29, 2026; awaiting the owner's visual approval.** Results are under
+    "As built" at the end of this item. Preserve the approved tokens and hero. Don't touch
     Cloudinary art or the About/Reviews backgrounds. Keep dark mode, except for the shared
     button radius if it's approved.
     1. **Listing-card surfaces.** The `/portfolio` and `/social-media` cards look champagne and
@@ -524,6 +527,68 @@ the white hero text and don't hide BrightPath artwork.
          homepage system and the `.nav-cta` comment. Text-link CTAs (the hero "View Our Work"),
          `.services-pill` (2px) and `.services-card` (3px) aren't buttons and stay as they are
          unless the owner says otherwise.
+    - **As built (Nov 29, 2026):**
+      1. **Cards.** `html.light :is(.portfolio-page-bg, .social-media-page-bg) .group
+         { background-color: #f9fafb; }` sits in the "Listing-page cards" block of
+         `globals.css`. `--card` is still undefined, so the case studies are unaffected.
+         - Hover is unchanged: the shadow and `translateY(-8px)`; buttons darken with
+           `brightness(0.88)`.
+         - Contrast: 177 Portfolio and 90 Social Media measurements at 390/768/1440, **0
+           failures**. Only the image badges have single-pixel corner dips over photos, as
+           before.
+      2. **Contact continuity.**
+         - `CONTACT_BACKGROUNDS` now lives in `src/config/pageBackgrounds.ts`;
+           `ContactPage.tsx` imports it, and its local `BG_IMAGES` is gone.
+         - `Footer.tsx` adds `.newsletter-band--contact` when
+           `pathname.replace(/\/+$/, '') === '/contact'`, which handles Netlify's
+           trailing-slash `/contact/`. It also passes `--newsletter-canvas:
+           url(<CONTACT_BACKGROUNDS.light.desktop>)`.
+         - CSS, light only:
+           - **default:** the art is hidden, `padding-top: 3rem` (the emblem's reserved space
+             is dropped, so Contact is 168px shorter at 390/768), heading-pool veil;
+           - **`(min-width: 768px) and (hover: hover) and (pointer: fine)`:** the art shows
+             `var(--newsletter-canvas)` with `cover`, centre and `background-attachment: fixed`,
+             no mask. The veil is the heading pool plus the usual bottom feather to `-lift`;
+             only the top feather is dropped.
+         - `NewsletterSignup` and the other routes are untouched; their bands still show their
+           artwork.
+         - **Measured, light:**
+           - fine pointer at 1440/1024/768: the band shows the same image (`…kqoevq`, fixed).
+             Contact → band ΔE 0.0–0.6 (was 3.6 at 1440, plus a restarted lighthouse);
+             band → footer 0.0–0.7;
+           - the join across 3 scroll positions averages 0.3–2.4 (max 3.7 at 1440: artwork
+             linework);
+           - **touch tablet (820) and phone (390): plain champagne band** (art `display:none`).
+             At 390 the join is ΔE 6.7 (was 8.2), still the old grey mobile Contact art
+             (`x49gkb`); it resolves with the phase 4 re-export;
+           - band text on the Contact canvas at 768/1024/1440/1920: 40 measurements, 0 failures.
+         - **Dark-mode lighthouse duplication, NOT changed, for a separate future review:** the
+           dark Contact page shows the dark lighthouse art (`vrt9t4`, fixed from md), and the
+           dark band then repeats the lighthouse: the emblem below 1440px, the Services dark art
+           from 1440px. The same Option B pattern would apply if approved.
+      3. **6px radius**, `calc(var(--radius) - 2px)`, both themes:
+         - `.studio-cta--primary`: homepage, Services and About hero CTAs, and the newsletter
+           submit;
+         - `.about-hero__cta .studio-cta--ghost` and `.nav-cta`;
+         - `.newsletter__input`;
+         - Contact's inputs, textarea and "Send Message": `rounded-lg` → `rounded-md`.
+
+         The shared focus rule was split, so `.nav-link:focus-visible` keeps its 1px ring
+         corners and `.nav-cta` keeps 6px when focused. Excluded: text links, pills, badges and
+         cards; `.services-pill` stays at 2px.
+      - **Verification:**
+        - **Dark mode:** captured with the old radii re-injected in the test browser, **142/146
+          dark shots are pixel-identical** to before. The 4 homepage shots differ by the same
+          image-decode noise that a same-code control reproduces. As built, the dark changes
+          sit only at button and input corners (for example 64 px at the nav CTA).
+        - **Page heights:** unchanged except Contact light at 390/768 (−168px, intended).
+        - **Forms, both themes, submitted empty:** the newsletter shows
+          "Please enter your email address." (`aria-invalid`, focus moves to the field); the
+          Contact form is blocked (3 invalid fields); **no request reached either API**
+          (intercepted).
+        - **Focus rings:** unchanged colours, following the 6px corners.
+        - **Tests and build:** lint 0 errors (the 1 existing warning); tsc 0; 121/121 tests;
+          build plus prerender verification passes.
 
 ## Project Overview
 Portfolio website for Tisha Di Fresco / BrightPath Web Studio LLC. Built with React + TypeScript + Vite + Tailwind CSS + Framer Motion.

@@ -449,7 +449,9 @@
 .studio-cta--primary {
   padding: calc(1.05rem - 1px) calc(2.1rem - 1px);
   border: 1px solid #f2c94c;
-  border-radius: 2px;
+  /* 6px, Tailwind's rounded-md: the one corner radius for every primary and
+     outlined button and form field (owner decision, maintenance item 29). */
+  border-radius: calc(var(--radius) - 2px);
   background: transparent;
 }
 
@@ -801,7 +803,7 @@ html.light .about-hero__cta .studio-cta--ghost,
 html.light .about-hero__cta .studio-cta--ghost:hover {
   padding: calc(1.05rem - 1px) calc(1.6rem - 1px);
   border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 2px;
+  border-radius: calc(var(--radius) - 2px);
   background: rgba(10, 15, 24, 0.62);
   color: #ffffff;
 }
@@ -918,6 +920,11 @@ html.light .about-hero__cta .studio-cta:focus-visible {
 .nav-cta:focus-visible {
   outline: 2px solid #f2c94c;
   outline-offset: 3px;
+}
+
+/* The text links get a near-square ring; the CTA keeps its own 6px corners,
+   which the focus outline follows. */
+.nav-link:focus-visible {
   border-radius: 1px;
 }
 
@@ -933,7 +940,7 @@ html.light .about-hero__cta .studio-cta:focus-visible {
   font-size: 0.78rem;
   letter-spacing: 0.05em;
   padding: 0.6rem 1.15rem;
-  border-radius: 2px;
+  border-radius: calc(var(--radius) - 2px);
   border: 1px solid rgba(242, 201, 76, 0.55);
   background: transparent;
   color: #f2c94c;
@@ -1547,6 +1554,68 @@ html.light .newsletter-band__veil {
   }
 }
 
+/* --- /contact: one continuous background into the band (light only) ----
+   Owner-approved Option B (maintenance item 29). The Contact page shows the
+   champagne lighthouse art, fixed from md; the band then restarted with a
+   second lighthouse. On /contact, Footer.tsx adds `.newsletter-band--contact`
+   and passes the page's own desktop image as `--newsletter-canvas` (from
+   src/config/pageBackgrounds.ts).
+   • Default (phones, touch devices): a plain champagne band. The art layer is
+     hidden and the emblem's reserved space is dropped; the footer ground shows.
+   • Fine-pointer screens from 768px: the art layer shows the SAME image with
+     the page's own treatment (cover, centre, fixed), so both layers are pinned
+     to the viewport and read as one image. Touch devices are excluded because
+     iOS ignores fixed attachment, which would restart the image.
+   The veil keeps the heading pool and the usual bottom feather; only the top
+   feather (the continuous edge) is dropped. No new overlay or
+   filter; the signup section, form and accessibility are untouched; other
+   routes and dark mode are unaffected. */
+html.light .newsletter-band--contact {
+  padding-top: 3rem;
+}
+
+html.light .newsletter-band--contact .newsletter-band__art {
+  display: none;
+}
+
+html.light .newsletter-band--contact .newsletter-band__veil {
+  background: radial-gradient(ellipse 30rem 7rem at 50% 6.5rem,
+    rgb(var(--ground-champagne) / 0.74) 0%,
+    rgb(var(--ground-champagne) / 0.42) 54%,
+    rgb(var(--ground-champagne) / 0) 100%);
+}
+
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  html.light .newsletter-band--contact .newsletter-band__art {
+    display: block;
+    inset: 0;
+    width: auto;
+    height: auto;
+    background-image: var(--newsletter-canvas);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  /* Heading pool plus the band's usual bottom feather into the footer tone (the
+     same ramp every other route uses). Only the top feather is dropped: that is
+     the edge where the canvas continues from the page. */
+  html.light .newsletter-band--contact .newsletter-band__veil {
+    background:
+      radial-gradient(ellipse 30rem 7rem at 50% 6.5rem,
+        rgb(var(--ground-champagne) / 0.74) 0%,
+        rgb(var(--ground-champagne) / 0.42) 54%,
+        rgb(var(--ground-champagne) / 0) 100%),
+      linear-gradient(to top,
+        rgb(var(--ground-champagne-lift)) 0%,
+        rgb(var(--ground-champagne-lift) / 0.46) 5%,
+        rgb(var(--ground-champagne-lift) / 0) 16%);
+  }
+}
+
 .newsletter__form {
   display: grid;
   grid-template-columns: 1fr;
@@ -1587,7 +1656,7 @@ html.light .newsletter__optional { color: rgba(26, 34, 56, 0.74); }
   height: 3.25rem;
   padding: 0 1rem;
   border: 1px solid rgba(245, 240, 232, 0.5);
-  border-radius: 2px;
+  border-radius: calc(var(--radius) - 2px);
   /* Opaque so the artwork band can't show through. It's the colour the old
      rgba(255, 255, 255, 0.04) produced over the #0a0f18 footer ground. */
   background: #141921;
@@ -1790,6 +1859,15 @@ html.light :is(.portfolio-page-bg, .social-media-page-bg) .group .bg-clip-text {
      solid #846300 with a cream label (5.18:1), hover darkens the same gold
      with brightness(0.88), as `html.light .studio-cta--primary` does. The
      bright gradient fill measured ~1.8:1 at its yellow end. */
+/* Solid card surface (owner-approved, maintenance item 29): the approved
+   off-white of the homepage "How I Help" and Contact cards (gray-50). The cards
+   use `bg-card`, and `--card` is deliberately not defined globally, because the
+   deferred case-study pages share it; so the surface is set here, scoped to the
+   two listing pages and light mode. */
+html.light :is(.portfolio-page-bg, .social-media-page-bg) .group {
+  background-color: #f9fafb;
+}
+
 html.light :is(.portfolio-page-bg, .social-media-page-bg) .group .text-muted-foreground {
   color: rgba(26, 34, 56, 0.82);
 }
