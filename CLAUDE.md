@@ -1,6 +1,6 @@
 # BrightPath Web Studio - Project Context
 
-## Resume Here (updated November 30, 2026 — PR #35 released; The BrightPath Update is live)
+## Resume Here (updated November 30, 2026 — PR #37 released; The BrightPath Update is live)
 
 **Current focus:** subscriber acquisition and preparing the **inaugural edition** of The
 BrightPath Update (MailerLite). No application changes are planned for this phase. Each item in
@@ -33,29 +33,34 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   - Real subscribers are being invited. **Never create, delete or edit subscribers** during
     verification. Probe the endpoint only with a malformed request: a 400 means it's on, a 503
     means it's off.
-- **Production now** (verified Nov 30, 2026, after PR #35):
-  - `main` = `a35b0bf` (merge of PR #35), plus this release-record docs PR, merged with
+- **Production now** (verified Nov 30, 2026, after PR #37):
+  - `main` = `08730bc` (merge of PR #37), plus this release-record docs PR, merged with
     `[skip netlify]` so it builds nothing.
-  - The live deploy is **`6b0d91711c21df357bd5b7ed`**, built from `a35b0bf` (PR #35) and
-    published 2026-11-30 15:09:20 UTC. It is the **current known-good production deploy**
-    (newsletter subscriptions enabled). Verified on production, Nov 30:
-    - **Services hero, stacked** (320/375/390/430/768/820/1023, both themes): copy first, then
-      the whole lighthouse in the band below; header → eyebrow 38px, CTA → band 24px; no
-      vertical crop; no overflow;
-    - **Services hero, desktop** (11 sizes: 1024×768/600, 1280×800/720/600, 1440×900/700,
-      1920×1080/800, 2560×1440/1080, both themes): finial at least 26px below the header
-      everywhere; every measurement (clearance, padding, eyebrow and CTA positions) matches the
-      owner-approved build;
+  - The live deploy is **`6b0dc7348f93d598e14a0442`**, built from `08730bc` (PR #37) and
+    published 2026-11-30 18:58:43 UTC. It is the **current known-good production deploy**
+    (newsletter subscriptions enabled). Verified on production with the real WordPress data
+    (Bridget and Marlene; Robin not yet published), Nov 30:
+    - **Homepage and `/reviews`**, 390/768/1024/1440, both themes:
+      - Bridget then Marlene featured; Bridget's byline is "Founder & CEO • Living Better
+        Life"; Marlene's text is 3 paragraphs, with the sign-off lines separate;
+      - featured cards `#F9FAFB` in light, the unchanged navy gradient in dark;
+      - featured body text upright, the homepage excerpts italic;
+      - both "Read more" links open `/reviews`; contrast 0 failures (homepage 40 measurements,
+        Reviews 44 per theme); no overflow, no console errors;
+      - `?reviews-preview=after` does nothing on production (the fixture is inactive).
     - 12 routes × light/dark × 390/768/1440 (72 loads) against the previous production
-      (`6b0d32fa…`): every status, `h1`, newsletter band, separators, phase-card count and
-      featured-review count is unchanged, with no console errors. Only `/services` changes:
-      page height at 390 (8545 → 8537) and 768 (6494 → 6531), and the hero pixels at
-      390/768 and light 1440. The one other diff (a Portfolio card image) is known decode
-      noise;
+      (`6b0d9171…`):
+      - every status, `h1`, newsletter band, separators and featured-review count is unchanged;
+      - console: only the known `fetchPriority` warning on `/social-media` (item 12);
+      - changes, all expected: `/reviews` (the new layout); the homepage is 20px shorter at 390
+        and 1440 (Bridget's byline now fits on one line); a known Portfolio image decode
+        diff;
     - newsletter function 400 to a malformed request; newsletter and contact forms submitted
       empty in both themes: validation shown, **no request reached either API**, no
       subscriber touched.
-  - **Previous known-good:** `6b0d32facb3023bdb956ab9c` (`3f97d81`, PR #33, published
+  - **Previous known-good:** `6b0d91711c21df357bd5b7ed` (`a35b0bf`, PR #35, published
+    15:09:20 UTC), verified Nov 30 (the Services hero, 72 loads).
+  - **Older known-good:** `6b0d32facb3023bdb956ab9c` (`3f97d81`, PR #33, published
     08:26:08 UTC). It was verified Nov 30: all ten Dale Tiffany reels, and 72 loads matching
     `6b0d1e8f…`.
   - **Older known-good:** `6b0d1e8f1c22bd40c61f193a` (`d3ec739`, PR #31, published 06:59:08
@@ -64,9 +69,12 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
     previews: TEST group (`…8041`), also with flags `true`, so a PR preview's footer form
     subscribes into **TEST**. Never use a real or final-test address on a preview.
   - **Rollback targets** (`NEWSLETTER-SETUP.md`, "Rollback at any time"):
-    - **immediate:** a problem with PR #35 or a later deploy, newsletter staying on →
-      republish **`6b0d32facb3023bdb956ab9c`** (`3f97d81`, PR #33; the old Services hero comes
-      back);
+    - **immediate:** a problem with PR #37 or a later deploy, newsletter staying on →
+      republish **`6b0d91711c21df357bd5b7ed`** (`a35b0bf`, PR #35; the old review cards come
+      back). If Robin's review is published by then, it will show among the regular review
+      cards until this release is restored. WordPress data is untouched by a rollback;
+    - before the Services hero corrections (PR #35) → republish `6b0d32facb3023bdb956ab9c`
+      (`3f97d81`, PR #33);
     - before the Dale Tiffany reel refresh (PR #33) → republish `6b0d1e8f1c22bd40c61f193a`
       (`d3ec739`, PR #31; the old reels and thumbnails come back);
     - before the champagne release (PR #31) → republish `6b09c7be81d23d577cc9be3c`
@@ -115,6 +123,11 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   refresh (item 31, complete). Ten new reels, each with an owner-approved still generated by
   Cloudinary from its own versioned video (`buildCloudinaryVideoStillUrl`), plus 6 tests
   (127 total).
+- **Shipped Nov 30, 2026: PR #37** (`08730bc`, deploy `6b0dc734…`): the testimonial
+  improvements (items 32–33): paragraph-preserving text, the ACF featured flag and display
+  order, an optional heading, unrated support, off-white featured cards with upright text, a
+  three-card homepage. **Robin Walsh's review is not yet published** (owner, WordPress steps
+  3–4 in item 33).
 - **Shipped Nov 30, 2026: PR #35** (`a35b0bf`, deploy `6b0d9171…`): the Services hero
   corrections (item 35, complete). Below 1024px the lighthouse band follows the copy and shows
   the whole lighthouse. On desktop the finial clears the header by 26px or more: in light at
@@ -150,12 +163,11 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   reads this site. The Hostinger site `darkslategray-leopard-413935.hostingersite.com` is a
   separate, older installation, not production (item 33).
 - Fuller running log: the Claude auto-memory file `brightpath-state-2026-10.md`.
-- **Current development task: the testimonial improvements (register items 32–33), in review
-  on PR #37** (`feature/testimonial-improvements`). Awaiting the owner's visual approval; don't
-  merge, publish Robin's review or edit WordPress without approval. Then, in order (owner, Nov
-  30, 2026):
-  1. WordPress updates and Robin Walsh's review, following the publishing sequence in item 33.
-     Robin's review is published only after the testimonial code deploys;
+- **Current task: Robin Walsh's review.** PR #37 is released (`08730bc`, deploy
+  `6b0dc734…`). Next, in order (owner, Nov 30, 2026):
+  1. **The owner** uploads Robin's headshot and publishes her review on cms. (rating 5,
+     featured, display order 3; item 33, steps 3–4). Then verify production read-only. Then
+     remove the preview fixture in a separate follow-up PR, with approval;
   2. the **Case Study Visual Refresh** (item 30), which also carries the case-study player
      accessibility fixes listed there.
 
@@ -1020,6 +1032,9 @@ the white hero text and don't hide BrightPath artwork.
         homepage cards are equal height; contrast 0 failures (homepage 40 measurements,
         Reviews 44 per theme); no overflow and no console errors.
       - Production (old code) still shows both reviews correctly, with the new byline.
+    - **Step 2 DONE:** PR #37 merged (`08730bc`), production deploy
+      `6b0dc7348f93d598e14a0442`, verified Nov 30, 2026 (see "Production now"). Steps 3–5
+      (Robin) are next, by the owner.
     - **Publishing sequence (each step with approval):**
       1. **Before merging** (no visible change: the live code ignores the order and flag
          fields): add the two fields; set Bridget's `display_order` to 1; tick Marlene's
