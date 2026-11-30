@@ -141,9 +141,11 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   2. the **Case Study Visual Refresh** (item 30), which also carries the case-study player
      accessibility fixes listed there.
 
-  Item 31 (Dale Tiffany reels) is **complete** (PR #33). Also approved for separate future
-  PRs: the Services phase flip-card cues and accessibility (item 34) and the Services hero
-  below 1024px (item 35). Each starts on its own branch, with approval.
+  Item 31 (Dale Tiffany reels) is **complete** (PR #33). **Item 35 (Services hero) is in
+  review on PR #35** (owner moved it ahead of the testimonial PR on Dec 1, 2026; mobile/tablet
+  approved, and the light desktop correction approved; the dark short-height correction awaits
+  final visual approval; don't merge without it). Also approved for a separate future PR: the Services phase flip-card cues and
+  accessibility (item 34), on its own branch, with approval.
 
 ### Outstanding maintenance (each is its own future session; nothing here is approved yet)
 
@@ -998,8 +1000,58 @@ the white hero text and don't hide BrightPath artwork.
       flip animation. Estimated scope: `FlipCard.tsx`, `FlipCard.css`, one line in
       `ServicesPage.tsx`, about 60–90 lines.
 
-35. **Services hero below 1024px: lighthouse hidden under the navigation (pre-existing; found
-    Nov 30, 2026; documented only, NOT fixed).** A separate future PR, not PR #31.
+35. **Services hero: lighthouse hidden under the navigation below 1024px, and the light desktop
+    finial under it too on desktop: always in light, on shorter heroes in dark (pre-existing;
+    found Nov 30, 2026). FIXED on PR #35 (`feature/services-mobile-hero`, Dec 1, 2026).
+    Mobile/tablet and the light desktop correction are owner-approved. The dark short-height
+    correction awaits final visual approval.**
+    As built (CSS only, `globals.css`; no markup, artwork, Cloudinary, colour, overlay or filter
+    changes):
+    - **Below 1024px:** `.services-hero` is a flex column and `.services-hero__media` has
+      `order: 2`, so the band follows the copy. Band `height: max(16.5rem, 53.4vw)` is never
+      shorter than the image's 1717:916 ratio, so `cover` only crops the sides;
+      `object-position: 70% 0%`. Mask opaque by 9% (0.55 at 4%, 0.9 at 7%); the bottom fade runs
+      from 82%. The existing scrim stops were shortened (top: ground → 0 at 6%; bottom: ground →
+      0.45 at 10% → 0 at 26%). Copy padding `7.5rem 1.4rem 1.5rem`.
+      - Measured at 320/375/390/430/768/820/1023, both themes: the finial, lantern, beacon and
+        base are all in the band, with no vertical crop (it was cropped 21–52px at 768–1023);
+        header → eyebrow 38px (it was 294–454px); CTA → band 24px; no overflow. Contrast: 0
+        failures.
+    - **Light desktop (≥ 1024px), light only:** the light art's finial sits 6.5% down the image
+      (dark: 12%), and the panel is height-bound, so `object-position` has no vertical slack.
+      The finial was at y 41–94, under the 82px header at every size except 2560×1440 (12px).
+      Fix: `container-type: size` on `.services-hero__media` and `box-sizing: border-box;
+      mask-origin: border-box` on `.services-hero__img` (both themes, ≥ 1024px), plus
+      `html.light .services-hero__img--light { padding-top: max(6cqh, calc(116px - 7cqh)); }`.
+      The picture is drawn lower and about 6–11% smaller,
+      with the same proportions, inside the same box, so both mask fades are unchanged.
+      - Finial clearance below the header now matches dark: 27px at 1440×900 (dark 26), 49 at
+        1920×1080 (48), 92 at 2560×1440 (91). It's never less than 26px at short heights
+        (1024×600, 1280×600, 1440×700, 1920×800, 2560×1080). Headline, eyebrow and CTA
+        positions are unchanged.
+    - **Dark desktop, shorter heroes only (owner-requested Dec 1, 2026, same PR):** the dark
+      finial (12% down) cleared the header by less than 26px whenever the hero was under about
+      900px tall: 1024×600 (−6px), 1280×600 (−1), 1280×720 (4), 1440×700 (2), 1024×768 (10),
+      1280×800 (14) and 1920×800 (14).
+      - Fix: `html.dark .services-hero__img--dark { padding-top: max(0px, calc(122.7px -
+        13.637cqh)); }`. The padding is 0 from a 900px-tall hero up, and on shorter heroes it
+        holds the finial at 108px (82px header + 26px).
+      - The `container-type: size` on `.services-hero__media` and the border-box
+        sizing/`mask-origin` on `.services-hero__img` are shared by both themes at ≥ 1024px.
+      - Now 26px at all seven of those sizes, with the image 2–6% smaller.
+      - 1440×900 (26px), 1920×1080 (48), 2560×1440 (91) and 2560×1080 (48) are
+        pixel-identical to before.
+    - **Unchanged (verified):**
+      - the stacked widths are identical to the approved mobile/tablet build;
+      - light desktop is identical to its approved correction;
+      - headline, eyebrow and CTA positions are identical at all 11 desktop sizes in both themes;
+      - the homepage hero and other routes are untouched (72-load sweep).
+    - **Contrast-tool note:** on the desktop hero the scanner reports the eyebrow at 1.3–1.6:1
+      (light) and 4.43:1 (dark, 1280/1440) on `main` and the branch alike. That's an artefact: the eyebrow's box is 1232px wide and
+      runs into the artwork. The glyphs sit on the plain ground at 5.20:1.
+    - Evidence: `~/BrightPath-evidence/2026-12-01/item35-services-hero/`.
+
+    Original findings and plan:
     - **Pre-existing:** since `fb8b2be` (Aug 15, 2026). Production (`6b09c7be…`) and the PR #31
       preview measure identically at 10 viewports. PR #31 only recoloured the light
       `.services-hero__scrim`.
