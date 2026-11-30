@@ -103,8 +103,9 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   - the new desktop light art (register item 27);
   - the removal of the six light-mode artwork filters.
 
-  The next work is the **champagne palette** (register item 28): an audit only so far, with every
-  decision still pending. Don't merge PR #31 or implement item 28 without the owner's go-ahead.
+  The next work is the **champagne palette** (register item 28). **Phase 1 is implemented on
+  PR #31 and awaits the owner's visual approval.** Phases 2–5 (About, Reviews and the rest) are
+  not started. Don't merge PR #31 or start the next phase without the owner's go-ahead.
 
 ### Outstanding maintenance (each is its own future session; nothing here is approved yet)
 
@@ -300,8 +301,8 @@ the white hero text and don't hide BrightPath artwork.
         a paler cream behind headings (`#F6F0E2`) and at section edges (`#F9F3EA`).
       - Any change to either is a design decision.
 
-28. **Champagne light palette (`#FFF6E7`): audited Nov 29, 2026; nothing implemented, all
-    decisions pending.** The owner set `#FFF6E7` as the standard light background, aiming for a
+28. **Champagne light palette (`#FFF6E7`): audited Nov 29, 2026. Phase 1 implemented on PR #31
+    (`ee8b0a6`), awaiting the owner's visual approval; phases 2–5 not started.** The owner set `#FFF6E7` as the standard light background, aiming for a
     cohesive palette with seamless joins between illustrated and plain sections. Preserve card
     surfaces, navigation, typography, the accessible golds, the artwork, layouts and responsive
     behaviour. Dark mode stays untouched.
@@ -391,6 +392,54 @@ the white hero text and don't hide BrightPath artwork.
       4. a champagne body (Reviews);
       5. ship desktop first, or wait for the mobile/About art;
       6. merge PR #31 before or after this work.
+    - **Phase 1, as built** (owner-approved direction; commit `ee8b0a6`):
+      - **Tokens** in the light `:root`: `--ground-champagne` 255 246 231,
+        `--ground-champagne-lift` 251 240 221, `--ground-champagne-deep` 248 236 213. Plus a
+        Tailwind `champagne` / `champagne-lift` / `champagne-deep` colour
+        (`rgb(var(--…) / <alpha-value>)`).
+      - **85 lines in `globals.css` recoloured, same alphas:**
+        - `#FAF6EF` / `rgba(250,246,239,a)` → `--ground-champagne`;
+        - `#f5efe3`, `#f6f0e5`, `#f7f1e6` → `-lift`;
+        - `#f3ecdd`, `rgba(243,236,221)`, `rgba(241,233,218)` → `-deep`.
+
+        That covers the hero, My Work, Beacon, the footer, the newsletter band, the Services page
+        ground, the tonal, warm, atmosphere, hero and closing-CTA scrims, and the
+        `.home-services` / `.home-reviews` veils.
+      - **Also changed:** `index.html:45` → literal `#fff6e7`; `LegalPage.tsx` → `bg-champagne`.
+      - **Kept:** the 9 gold-label `#FAF6EF` uses (`--primary-foreground`, studio-cta,
+        nav-cta, `button`/`a.bg-primary`, listing-card buttons); `FlipCard.css`; every dark rule.
+      - **Hero V3:**
+        - the whole-photo veil is removed (desktop and stacked);
+        - `filter` → `saturate(1.03)`;
+        - the bottom settle uses `-deep` / 0.55. This replaces the `246,233,210` proposed in V3,
+          and the measured result matches.
+      - **Measured** (local, `VITE_NEWSLETTER_ENABLED=true`):
+        - **Hero:** ground `#FFF6E7`; photo shadows L* p5 13.4 → 5.5 (1440), 11.7 → 4.1
+          (1024), 31.7 → 21.0 (768), 31.0 → 20.4 (390); detail sd up at every width.
+        - **Joins:** homepage, Services and legal pages all ≤ 1.0, except band → footer at
+          1440px (3.0; was 2.7–2.8).
+        - **Contact → band:** 8.0 → 3.6 (1440) and 5.3 → 1.1 (768).
+        - **Social → band:** 3.8 → 1.5 (768).
+        - **Portfolio → band:** 10 → 5.5 at 1440px. The remaining step is the compass art's own
+          lower edge (`#FFF2DB`) against `#FFF6E7`: equal lightness, a slight warmth
+          difference, measured row by row. It can't be fixed with an overlay on that art.
+          Options: accept it, or a Photoshop re-export whose lower edge settles to `#FFF6E7`.
+        - **390px got worse, as predicted:** Portfolio/Social/Contact → band went 3–4 → 7–8.
+          The mobile art (`x49gkb`, `nonghd`) is still the old grey; this resolves with the
+          phase 4 re-export.
+        - **Contrast:** 1,037 light text elements matched before/after. Median Δ +0.00, no
+          element worse than −0.03, **no new failures**.
+        - **Pre-existing failures, unchanged:**
+          - footer "Inspired by" and "|" separators (4.1–4.2);
+          - homepage Beacon paragraph (4.14);
+          - "Hover over the cards…" (4.29);
+          - "Failed to load reviews." (local-only API error state).
+        - **Dark mode:** 146 shots across 9 routes × 3 widths. Captured in the same session,
+          old vs new differ by ≤ 2 px at Δ9 (noise). Image decoding varies slightly between
+          sessions.
+        - **Page heights:** unchanged.
+      - **Global side effect (expected):** the footer and newsletter band are champagne on
+        **every** page, including About and Reviews, whose own grounds are phase 2/3.
     - **Also open from PR #31:**
       - newsletter button corner radius (2px `.studio-cta`) vs the Portfolio card buttons (6px
         `rounded-md`), owner to choose;
