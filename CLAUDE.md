@@ -68,6 +68,20 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   - Replace these IDs only after a newer production deploy has been verified.
   - **Docs-only merges:** put `[skip netlify]` in the merge commit message, so production stays
     on the verified deploy. Confirmed working on this site on Nov 27.
+  - **Post-release cleanup procedure** (owner-approved, first run Nov 30, 2026 after PR #31).
+    Run it only after production is verified and the release-record docs PR is merged:
+    1. Confirm local `main` = `origin/main`, and production is still on the verified deploy.
+    2. Delete the merged feature and docs branches, locally and on GitHub (only if
+       `git branch --merged main` lists them), then `git fetch --prune`.
+    3. Stop this work's dev/preview servers (`vite`, `vite preview`, `netlify dev`) and any
+       automated (Puppeteer/headless Chrome) browsers. Leave the owner's own processes alone.
+    4. Delete temporary test scripts, screenshots and mockups from the session scratchpad,
+       keeping evidence still needed by open register items, and remove local build output
+       only if it isn't tracked.
+    5. **Never touch:** original artwork and Photoshop files, Cloudinary assets, `.env*`
+       files, unrelated branches, existing stashes. iCloud conflict copies are removed only
+       one at a time, with explicit approval and a byte-for-byte check against the original.
+    6. Confirm a clean working tree and record the outcome in the auto-memory state file.
 - **Shipped Nov 25–27, 2026:**
   - **PR #27** (`42b847e`):
     - Facebook and LinkedIn business links: footer icon row, Contact page "Follow BrightPath",
