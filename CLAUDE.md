@@ -1,6 +1,6 @@
 # BrightPath Web Studio - Project Context
 
-## Resume Here (updated November 30, 2026 — PR #33 released; The BrightPath Update is live)
+## Resume Here (updated November 30, 2026 — PR #35 released; The BrightPath Update is live)
 
 **Current focus:** subscriber acquisition and preparing the **inaugural edition** of The
 BrightPath Update (MailerLite). No application changes are planned for this phase. Each item in
@@ -33,35 +33,42 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   - Real subscribers are being invited. **Never create, delete or edit subscribers** during
     verification. Probe the endpoint only with a malformed request: a 400 means it's on, a 503
     means it's off.
-- **Production now** (verified Nov 30, 2026, after PR #33):
-  - `main` = `3f97d81` (merge of PR #33), plus this release-record docs PR, merged with
+- **Production now** (verified Nov 30, 2026, after PR #35):
+  - `main` = `a35b0bf` (merge of PR #35), plus this release-record docs PR, merged with
     `[skip netlify]` so it builds nothing.
-  - The live deploy is **`6b0d32facb3023bdb956ab9c`**, built from `3f97d81` (PR #33) and
-    published 2026-11-30 08:26:08 UTC. It is the **current known-good production deploy**
+  - The live deploy is **`6b0d91711c21df357bd5b7ed`**, built from `a35b0bf` (PR #35) and
+    published 2026-11-30 15:09:20 UTC. It is the **current known-good production deploy**
     (newsletter subscriptions enabled). Verified on production, Nov 30:
-    - **all ten Dale Tiffany reels**: each card shows its approved video-generated still
-      (600×800); Tab + Enter and a click open the player with the right versioned video, which
-      autoplays with audio and native controls (playing within about 2.5 s); the X button and
-      backdrop close it; no console errors; 10/10 stills at 390/768/1440 in both themes, card
-      sizes unchanged; all ten still URLs in the prerendered page;
-    - 12 routes × light/dark × 390/768/1440 (72 loads) **match the previous production**
-      (`6b0d1e8f…`): HTTP status, page heights, one `h1` each, newsletter band and form,
-      footer separators, 6 Services phase cards, 2 featured reviews, no horizontal overflow.
-      PR #33 changed no styles (data, Cloudinary helper, tests, docs), so the champagne
-      design is untouched;
+    - **Services hero, stacked** (320/375/390/430/768/820/1023, both themes): copy first, then
+      the whole lighthouse in the band below; header → eyebrow 38px, CTA → band 24px; no
+      vertical crop; no overflow;
+    - **Services hero, desktop** (11 sizes: 1024×768/600, 1280×800/720/600, 1440×900/700,
+      1920×1080/800, 2560×1440/1080, both themes): finial at least 26px below the header
+      everywhere; every measurement (clearance, padding, eyebrow and CTA positions) matches the
+      owner-approved build;
+    - 12 routes × light/dark × 390/768/1440 (72 loads) against the previous production
+      (`6b0d32fa…`): every status, `h1`, newsletter band, separators, phase-card count and
+      featured-review count is unchanged, with no console errors. Only `/services` changes:
+      page height at 390 (8545 → 8537) and 768 (6494 → 6531), and the hero pixels at
+      390/768 and light 1440. The one other diff (a Portfolio card image) is known decode
+      noise;
     - newsletter function 400 to a malformed request; newsletter and contact forms submitted
       empty in both themes: validation shown, **no request reached either API**, no
-      subscriber touched;
-    - console: only the known `fetchPriority` warning on `/social-media` (item 12).
-  - **Previous known-good:** `6b0d1e8f1c22bd40c61f193a` (`d3ec739`, PR #31, published
-    06:59:08 UTC), verified Nov 30 across 72 loads (identical to the PR #31 preview).
+      subscriber touched.
+  - **Previous known-good:** `6b0d32facb3023bdb956ab9c` (`3f97d81`, PR #33, published
+    08:26:08 UTC). It was verified Nov 30: all ten Dale Tiffany reels, and 72 loads matching
+    `6b0d1e8f…`.
+  - **Older known-good:** `6b0d1e8f1c22bd40c61f193a` (`d3ec739`, PR #31, published 06:59:08
+    UTC), verified Nov 30 across 72 loads (identical to the PR #31 preview).
   - Flags `true` in **Production only**. Production group: BrightPath Updates (`…5756`). Deploy
     previews: TEST group (`…8041`), also with flags `true`, so a PR preview's footer form
     subscribes into **TEST**. Never use a real or final-test address on a preview.
   - **Rollback targets** (`NEWSLETTER-SETUP.md`, "Rollback at any time"):
-    - **immediate:** a problem with PR #33 or a later deploy, newsletter staying on →
-      republish **`6b0d1e8f1c22bd40c61f193a`** (`d3ec739`, PR #31; the old reels and
-      thumbnails come back);
+    - **immediate:** a problem with PR #35 or a later deploy, newsletter staying on →
+      republish **`6b0d32facb3023bdb956ab9c`** (`3f97d81`, PR #33; the old Services hero comes
+      back);
+    - before the Dale Tiffany reel refresh (PR #33) → republish `6b0d1e8f1c22bd40c61f193a`
+      (`d3ec739`, PR #31; the old reels and thumbnails come back);
     - before the champagne release (PR #31) → republish `6b09c7be81d23d577cc9be3c`
       (`0047d2e`);
     - older newsletter-enabled fallback (before the Reviews fix) → republish
@@ -108,6 +115,10 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   refresh (item 31, complete). Ten new reels, each with an owner-approved still generated by
   Cloudinary from its own versioned video (`buildCloudinaryVideoStillUrl`), plus 6 tests
   (127 total).
+- **Shipped Nov 30, 2026: PR #35** (`a35b0bf`, deploy `6b0d9171…`): the Services hero
+  corrections (item 35, complete). Below 1024px the lighthouse band follows the copy and shows
+  the whole lighthouse. On desktop the finial clears the header by 26px or more: in light at
+  every size, and in dark on shorter heroes. CSS only.
 - **Newsletter rules that still apply:**
   - **Delete only Unconfirmed subscribers.** A Deleted Active subscriber who is submitted again
     is restored as Active, with **no** double opt-in. To take someone off the list, remove them
@@ -141,11 +152,10 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   2. the **Case Study Visual Refresh** (item 30), which also carries the case-study player
      accessibility fixes listed there.
 
-  Item 31 (Dale Tiffany reels) is **complete** (PR #33). **Item 35 (Services hero) is in
-  review on PR #35** (owner moved it ahead of the testimonial PR on Dec 1, 2026; mobile/tablet
-  approved, and the light desktop correction approved; the dark short-height correction awaits
-  final visual approval; don't merge without it). Also approved for a separate future PR: the Services phase flip-card cues and
-  accessibility (item 34), on its own branch, with approval.
+  Item 31 (Dale Tiffany reels) is **complete** (PR #33). Item 35 (Services hero) is
+  **complete** (PR #35; the owner moved it ahead of the testimonial PR). Also approved for a
+  separate future PR: the Services phase flip-card cues and accessibility (item 34), on its own
+  branch, with approval.
 
 ### Outstanding maintenance (each is its own future session; nothing here is approved yet)
 
@@ -1002,9 +1012,9 @@ the white hero text and don't hide BrightPath artwork.
 
 35. **Services hero: lighthouse hidden under the navigation below 1024px, and the light desktop
     finial under it too on desktop: always in light, on shorter heroes in dark (pre-existing;
-    found Nov 30, 2026). FIXED on PR #35 (`feature/services-mobile-hero`, Dec 1, 2026).
-    Mobile/tablet and the light desktop correction are owner-approved. The dark short-height
-    correction awaits final visual approval.**
+    found Nov 30, 2026). COMPLETE: all three corrections owner-approved and released Nov 30,
+    2026 in PR #35 (`a35b0bf`, production deploy `6b0d91711c21df357bd5b7ed`), verified on
+    production.**
     As built (CSS only, `globals.css`; no markup, artwork, Cloudinary, colour, overlay or filter
     changes):
     - **Below 1024px:** `.services-hero` is a flex column and `.services-hero__media` has
@@ -1029,7 +1039,7 @@ the white hero text and don't hide BrightPath artwork.
         1920×1080 (48), 92 at 2560×1440 (91). It's never less than 26px at short heights
         (1024×600, 1280×600, 1440×700, 1920×800, 2560×1080). Headline, eyebrow and CTA
         positions are unchanged.
-    - **Dark desktop, shorter heroes only (owner-requested Dec 1, 2026, same PR):** the dark
+    - **Dark desktop, shorter heroes only (owner-requested Nov 30, 2026, same PR):** the dark
       finial (12% down) cleared the header by less than 26px whenever the hero was under about
       900px tall: 1024×600 (−6px), 1280×600 (−1), 1280×720 (4), 1440×700 (2), 1024×768 (10),
       1280×800 (14) and 1920×800 (14).
@@ -1049,7 +1059,7 @@ the white hero text and don't hide BrightPath artwork.
     - **Contrast-tool note:** on the desktop hero the scanner reports the eyebrow at 1.3–1.6:1
       (light) and 4.43:1 (dark, 1280/1440) on `main` and the branch alike. That's an artefact: the eyebrow's box is 1232px wide and
       runs into the artwork. The glyphs sit on the plain ground at 5.20:1.
-    - Evidence: `~/BrightPath-evidence/2026-12-01/item35-services-hero/`.
+    - Evidence: `~/BrightPath-evidence/2026-11-30/item35-services-hero/` (`fix/`; tools in `../tools/`).
 
     Original findings and plan:
     - **Pre-existing:** since `fb8b2be` (Aug 15, 2026). Production (`6b09c7be…`) and the PR #31
