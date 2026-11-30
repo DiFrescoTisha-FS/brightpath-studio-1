@@ -420,6 +420,8 @@ the white hero text and don't hide BrightPath artwork.
         - **Band → footer at 1440+:** 0.0–0.3 (was 2.4–2.8). The band's bottom feather now ends
           on `-lift`, the footer gradient's colour at that boundary, as dark mode ends on
           `#0b1220`.
+        - **Services closing CTA → band:** 0.4–0.9 at all widths (was 2.2–2.8). Its bottom fade
+          ends on champagne, the footer and band's opening colour.
         - **Contact → band:** 8.0 → 3.6 (1440) and 5.3 → 1.1 (768).
         - **Social → band:** 3.8 → 1.5 (768).
         - **Portfolio → band:** 10 → 5.5 at 1440px. The remaining step is the compass art's own
