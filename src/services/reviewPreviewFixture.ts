@@ -9,8 +9,8 @@
  *
  * It takes the live posts from `/api/reviews` and applies the planned edits in memory:
  * Bridget featured (order 1), Marlene featured (order 2), and Robin Walsh added as a featured,
- * unrated review (order 3), built from the case-study testimonial so the text is exactly the
- * approved source. Nothing is written anywhere.
+ * five-star review (order 3; Robin confirmed the rating, Nov 30, 2026), built from the case-study
+ * testimonial so the text is exactly the approved source. Nothing is written anywhere.
  */
 import type { WpReviewPost } from '@/types';
 import { awestruckIntelligenceCaseStudy } from '@/data/caseStudies/awestruckIntelligence';
@@ -45,7 +45,7 @@ export const buildRobinPreviewPost = (): WpReviewPost => {
       reviewer_role: t.role,
       reviewer_company: '',
       project_context: 'AweStruck Intelligence',
-      rating: '',
+      rating: '5',
       featured: true,
       display_order: 3,
       review_heading: t.quoteTitle,

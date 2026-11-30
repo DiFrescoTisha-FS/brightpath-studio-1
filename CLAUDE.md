@@ -920,7 +920,8 @@ the white hero text and don't hide BrightPath artwork.
       - **Preview fixture:** `src/services/reviewPreviewFixture.ts`. It's active only off the
         production hosts, with `?reviews-preview=after` (kept for the tab; `=off` clears it). It
         applies the planned WordPress state in memory: Bridget 1, Marlene 2, both featured;
-        Robin added as featured, unrated, order 3, built from the case-study testimonial.
+        Robin added as featured, rated 5 (confirmed by Robin, Nov 30, 2026), order 3, built from
+        the case-study testimonial.
     - **Measured** (deploy preview with the fixture; 390/768/1024/1440, both themes):
       - Robin's rendered heading and 11 paragraphs are identical to the source at all 8;
       - homepage cards are equal height from 768px and the quotes aligned;
@@ -931,13 +932,48 @@ the white hero text and don't hide BrightPath artwork.
     - **Code deployed before any WordPress change:** only Bridget is featured, and Marlene moves to
       the regular grid (still shown). That's why Marlene's flag is ticked first (sequence
       below).
+    - **Which WordPress (investigated Nov 30, 2026, read-only):** production reads
+      **`https://cms.brightpathwebstudio.org`**; make every change in
+      `cms.brightpathwebstudio.org/wp-admin`.
+      - **`darkslategray-leopard-413935.hostingersite.com` is a separate, older installation, not
+        production.** Its REST site name is the temporary domain, and its review IDs differ
+        (Bridget 58; Marlene **twice**, 53 and 52, against 139/122 on production). Its Marlene
+        53 is `featured: true`, which is why its toggle shows Yes while production's 122 is
+        `false`. Its phase cards are older content ("Launch & Deployment", "Contact Now"). It
+        runs the repo plugins: our `brightpath/v1` case-studies route, and `acf` added by
+        `register_rest_field`. Its field groups are registered in PHP (`acf_add_local_field_group`
+        in `wordpress-plugin/brightpath-custom-content.php`), which is why ACF → Field Groups
+        shows All (0) there. Don't edit it for production.
+      - **Production's setup, from its public REST:**
+        - the `cptui/v1` namespace (Custom Post Type UI);
+        - `acf/v3` plus the schema text "Expose advanced custom fields." (the free "ACF to REST
+          API" plugin);
+        - date return format `d/m/Y`;
+        - ten review fields. The repo plugin defines only five and returns `Y-m-d`, so
+          production's groups are not this PHP; most likely field groups saved in the database.
+          To confirm: ACF → Field Groups **on cms.**
+      - **ACF Pro dependency:** production's Services phase cards use a **Repeater**
+        (`back_card_bullet_points` → `{list_item_text}` rows), a Pro-only field type. **Keep ACF
+        Pro installed and active.**
+      - ACF's licence docs (2024): an **expired** licence keeps existing Pro fields and the front
+        end working, still allows editing existing field definitions, and blocks only creating
+        new Pro-type fields and updates.
+      - `review_heading` (Text) and `display_order` (Number) are free field types, so adding them
+        needs no renewal.
     - **WordPress configuration (owner, after approval):**
       1. In the "Review Details" field group, add `review_heading` (Text, optional, label
          "Testimonial heading") and `display_order` (Number, optional, min 1, step 1, label
          "Display order"). The group already shows in REST.
+         - **If "Review Details" isn't listed under Field Groups on cms.** (code-registered), don't
+           edit code on the server. Create a **new, separate** field group "Review Display" with
+           just these two fields, location "Post Type is equal to reviews" and "Show in REST API"
+           on. Existing field keys and data stay untouched, and ACF to REST API returns every
+           field on the post, so the site reads them the same way.
       2. Check that `review_text` is a **Textarea** (any "New Lines" setting) or WYSIWYG, not a
          single-line Text field, which would drop Robin's paragraph breaks.
-      3. Check that `rating` is **not required**, so Robin's can stay empty.
+      3. `rating` **stays required** (no change): Robin's rating is 5, confirmed by Robin on Nov 30,
+         2026, so making it optional is no longer needed. Unrated reviews are still supported in
+         code for the future.
     - **Owner decisions (approved Nov 30, 2026):**
       - add both optional ACF fields;
       - Bridget `display_order` 1; Marlene `featured` ticked and `display_order` 2, **before
@@ -950,7 +986,8 @@ the white hero text and don't hide BrightPath artwork.
       - Marlene's sign-off: put "With sincere thanks," and "Marlene Fenton" on their own lines in
         `review_text`, with no wording changed. The code now shows each line as its own
         paragraph;
-      - Robin's `rating` stays empty, `display_order` 3;
+      - Robin's `rating` **5** (Robin confirmed it, Nov 30, 2026; this replaces the earlier "empty"
+        decision), `display_order` 3;
       - remove the preview fixture (`reviewPreviewFixture.ts` and its two lines in
         `reviews.service.ts`, plus the fixture test) in a **separate follow-up PR**, after
         Robin's published review is verified on production;
@@ -977,12 +1014,12 @@ the white hero text and don't hide BrightPath artwork.
          - `review_text` the 11 paragraphs exactly, a blank line between each;
          - `review_excerpt` "Tisha is not just a designer or developer. She is a creative
            partner who brings clarity, excellence, and heart to the entire process.";
-         - `rating` empty; `featured` ticked; `display_order` 3;
+         - `rating` 5; `featured` ticked; `display_order` 3;
          - `client_headshot` the uploaded photo; `review_date` day-first (e.g. 01/12/2026).
 
          **Publishing makes it live at once** (the REST API returns only published posts).
-      5. Verify production: 3 homepage cards; 3 featured reviews with Robin full width and no
-         stars. To roll back, switch Robin's review to Draft (immediate); no deploy is needed.
+      5. Verify production: 3 homepage cards (Robin with 5 stars); 3 featured reviews with Robin
+         full width. To roll back, switch Robin's review to Draft (immediate); no deploy is needed.
     - **The original audit and plan:** A separate branch and PR after
     PR #31; it also carries item 32. The owner will add Robin's review in WordPress **after**
     the code is deployed.

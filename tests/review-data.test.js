@@ -87,7 +87,7 @@ test("Robin's case-study testimonial keeps its 11 paragraphs exactly", () => {
 test('the preview fixture uses the approved homepage excerpt, word for word', () => {
   const fixture = readFileSync(new URL('../src/services/reviewPreviewFixture.ts', import.meta.url), 'utf8');
   assert.ok(fixture.includes("'Tisha is not just a designer or developer. She is a creative partner who brings clarity, excellence, and heart to the entire process.'"));
-  assert.ok(fixture.includes("rating: ''"), 'Robin is unrated in the fixture');
+  assert.ok(fixture.includes("rating: '5'"), 'Robin confirmed a five-star rating (Nov 30, 2026)');
   assert.ok(fixture.includes("'brightpathwebstudio.org', 'www.brightpathwebstudio.org'"), 'never active on production');
 });
 
