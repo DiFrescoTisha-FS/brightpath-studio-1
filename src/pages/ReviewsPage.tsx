@@ -46,6 +46,8 @@ const ReviewsPage = () => {
           as="h1"
           className="text-4xl md:text-6xl font-poppins font-bold mb-4"
           gradientWords={['Clients']}
+          // Light: the approved deep gold (the bright gradient measured 1.79:1 on champagne).
+          emphasis={theme === 'light' ? 'deep-gradient' : 'gradient'}
         >
           What Our Clients Say
         </BrightPathGradientTitle>

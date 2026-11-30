@@ -82,7 +82,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
         <BrightPathGradientTitle
           as="p"
           className="font-lato mt-2"
-          textColor='text-neutral-500 dark:text-gray-200'
+          textColor='text-[rgba(26,34,56,0.82)] dark:text-gray-200'
           gradientWords={["Edward", "Almeida"]}
           emphasis="solid"
         >
@@ -94,11 +94,11 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
           <Link to="/terms-of-service" className={`font-lato ${theme === 'dark' ? 'text-shadow-md' : ''} ${linkClasses}`}>
             Terms of Service
           </Link>
-          <span className="text-gray-500">|</span>
+          <span aria-hidden="true" className="text-gray-600 dark:text-gray-400">|</span>
           <Link to="/privacy-policy" className={`font-lato ${theme === 'dark' ? 'text-shadow-md' : ''} ${linkClasses}`}>
             Privacy Policy
           </Link>
-          <span className="text-gray-500">|</span>
+          <span aria-hidden="true" className="text-gray-600 dark:text-gray-400">|</span>
           <Link to="/contact" className={`font-lato ${theme === 'dark' ? 'text-shadow-md' : ''} ${linkClasses}`}>
             Contact Us
           </Link>

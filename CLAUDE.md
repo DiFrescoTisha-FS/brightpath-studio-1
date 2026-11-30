@@ -113,8 +113,11 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   owner's champagne mobile and About artwork, champagne About sections and Reviews page, and no
   white About fade-in flashes. They await the owner's final visual approval. Also on PR #31
   (Nov 30): the Reviews error message uses red-700 `#B91C1C` in light (6.04:1) and red-400
-  `#F87171` in dark (5.81:1). The remaining Reviews/footer contrast failures are inventoried
-  under item 28 and await the owner's review (not fixed). After PR #31 merges and production
+  `#F87171` in dark (5.81:1). The four remaining Reviews/footer contrast failures are fixed
+  ("Clients" deep gradient in light; footer "Inspired by" and separators); Reviews now has 0
+  failures in both themes. Documented, not changed: the light-blue featured review cards
+  (item 32) and Robin Walsh's testimonial as a third review (item 33, findings awaiting
+  review). After PR #31 merges and production
   is verified: first the **Dale Tiffany content refresh** (item 31, 10 reel + thumbnail
   pairings), then the **Case Study Visual Refresh** (item 30), each on its own branch. Don't merge PR #31 without the owner's go-ahead.
 
@@ -526,9 +529,25 @@ the white hero text and don't hide BrightPath artwork.
           the rendered ground `#18203A` at 390/768/1440: **5.81:1**. The light red-700, the
           shared `--destructive` token and the error handling are unchanged. Reviews dark
           failures 9 → 6 (the footer separators, below).
-        - **Remaining Reviews contrast failures: inventoried Nov 30, 2026, NOT fixed; awaiting
-          owner review.** The 12 light failures are 4 elements × 3 widths. Three of them are
-          in the global footer, so they fail on every page:
+        - **Remaining Reviews contrast failures: inventoried Nov 30, 2026; all four RESOLVED the
+          same day (owner-approved, PR #31).** As built:
+          - "Clients": `emphasis={theme === 'light' ? 'deep-gradient' : 'gradient'}` in
+            `ReviewsPage.tsx`, light **5.32:1** (p5, lowest 5.20); dark keeps the bright gradient
+            (5.52–5.86, unchanged). No other heading changed (item 8 stays deferred).
+          - Footer "Inspired by": `text-[rgba(26,34,56,0.82)] dark:text-gray-200`, light
+            **8.14:1**; dark unchanged (15.1:1); "Edward Almeida" keeps its solid gold
+            (4.90 light, 11.8 dark).
+          - Footer "|" ×2: `aria-hidden="true"`, `text-gray-600 dark:text-gray-400`: light
+            **6.57–6.59:1**, dark **7.43–7.50:1**. Links, spacing and layout unchanged.
+          - **Measured:** Reviews 0 failures in both themes at 390/768/1440 (was 12 light, 6
+            dark). Footer on 11 routes × 2 themes × 3 widths: computed colours correct
+            everywhere; pixel diffs only in the footer text rows (≈300–500 px light, 60 px
+            dark, max Δ49–51). The band → footer transitions are untouched. The large diffs on
+            `/case-study`, `/about` at 768 and the Dale Tiffany case study reproduce in a
+            same-code control (video posters, carousel, fixed backgrounds).
+
+          The original inventory (12 light failures, 4 elements × 3 widths; three in the global
+          footer, so they failed on every page):
 
           | Element | Where | Fg → bg (rendered) | Ratio | Shared? | Recommendation | Scope / risk |
           |---|---|---|---|---|---|---|
@@ -758,7 +777,48 @@ the white hero text and don't hide BrightPath artwork.
       reel; versioned URLs (item 24); the snapshot timing of `VideoCarousel` mount
       animations (see Known issues); page weight; video carousel keyboard access.
 
-## Project Overview
+32. **Reviews page featured-card surfaces (deferred styling consistency; documented Nov 30,
+    2026, not changed).** In light mode the two featured testimonials on `/reviews` are light
+    blue, not the approved off-white card surface. Cause: `FeaturedTestimonials.tsx` hard-codes
+    `bg-gradient-to-br from-[#f8fbff] to-[#edf4ff]` (dark: `#111a31 → #1A2238`). The regular
+    `ReviewCard` already uses the approved `bg-gray-50` (light) / `#1A2238` (dark), as do the
+    homepage "How I Help" and the listing cards. A likely fix is `bg-gray-50` in light only;
+    it needs a contrast re-measure (its label is `text-primary`, the body `text-gray-800`) and
+    visual approval. Its own change, not PR #31.
+
+33. **Robin Walsh testimonial as the third client review (investigated Nov 30, 2026; not
+    implemented, awaiting the owner's review).** The owner will add the review in WordPress.
+    - **How testimonials work today:** both the homepage and `/reviews` are **dynamic**, from
+      WordPress (`reviews` post type with ACF) via `netlify/functions/reviews.js` →
+      `/api/reviews` → `services/reviews.service.ts` (`fetchReviews`). Nothing is hard-coded.
+      Live today: 2 reviews (Bridget, Living Better Life, id 139; Marlene, Angel City
+      Massage, id 122). Fields: `reviewer_name`, `reviewer_role`, `reviewer_company`,
+      `project_context`, `rating`, `featured`, `review_excerpt`, `review_text`,
+      `client_headshot`, `review_date`.
+    - **Homepage** (`ReviewWidget.tsx`): renders **every** review as a `ReviewCard` showing
+      `review_excerpt` (or the first 180 characters of `review_text`) plus "Read more" →
+      `/reviews`, in `grid-cols-1 md:grid-cols-3`. A third review fills the empty third column.
+    - **`/reviews`:** `splitFeaturedReviews` features up to **2** reviews, chosen by the
+      hard-coded author names `['bridget', 'marlene']` (the ACF `featured` flag is ignored),
+      in `lg:grid-cols-2` featured cards with the full quote. Everyone else goes into the
+      `ReviewCard` grid (`md:grid-cols-2 lg:grid-cols-3`, full quote). Robin would be one
+      card alone in that grid, under the featured pair.
+    - **The existing testimonial:** `src/data/caseStudies/awestruckIntelligence.ts`,
+      `testimonial`: `quoteTitle` "Why Hire Tisha in the Age of DIY Website Builders and AI?",
+      13 paragraphs, `author` "Robin Walsh", `role` "Founder, AweStruck Intelligence", image
+      `/images/case-studies/awestruck/robin-profile.png`. Client metadata reads "Robin Walsh —
+      AweStruck Intelligence".
+    - **Things to settle before adding it:**
+      - `stripHtml` in the service collapses all whitespace, so the 13 paragraphs would show
+        as **one block**, and `quoteTitle` has no field;
+      - the case-study copy stays in the TS file, so the wording lives in two places. Paste
+        it into WordPress exactly; a WYSIWYG field could turn quotes into entities, and
+        `stripHtml` doesn't decode them (today's two reviews have none);
+      - `review_excerpt` should be set by hand (an auto 180-character cut ends mid-thought);
+      - on `/reviews`, decide whether Robin is featured (it means changing
+        `FEATURED_AUTHORS` or using the ACF `featured` flag, and a 3-up featured layout) or a
+        single card below the pair;
+      - the homepage 3-column grid at 768px is tight for three cards; measure it.
 Portfolio website for Tisha Di Fresco / BrightPath Web Studio LLC. Built with React + TypeScript + Vite + Tailwind CSS + Framer Motion.
 
 ## Tech Stack
