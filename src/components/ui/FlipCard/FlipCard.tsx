@@ -1,6 +1,7 @@
 // src/components/ui/FlipCard/FlipCard.tsx
 import { Link } from 'react-router-dom';
-import React from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { RotateCcw, RotateCw } from 'lucide-react';
 import './FlipCard.css';
 import BrightPathGradientTitle from '@/components/BrightPathGradientTitle';
 
@@ -23,6 +24,18 @@ interface FlipCardProps {
   frontCardDescription: string;
 }
 
+/**
+ * One "Our Process" phase card (CLAUDE.md item 34).
+ *
+ * - The shown face is React state (`flipped`). A tap or click anywhere on a face toggles it, as do
+ *   the "Explore this phase" / "Flip back" buttons (keyboard: Enter or Space).
+ * - A mouse still flips on hover: pointer enter shows the back, pointer leave shows the front.
+ *   Only `pointerType === 'mouse'` counts, so touch never triggers hover (no sticky hover), and
+ *   there is no CSS :hover flip. Taps produce one `click`, the only toggle event, so a tap can't
+ *   toggle twice.
+ * - The hidden face is `aria-hidden` and its controls are taken out of the tab order.
+ * - "Let's Talk" navigates without flipping the card (its click doesn't reach the face).
+ */
 const FlipCard: React.FC<FlipCardProps> = ({
   mainHeading,
   subheading,
@@ -33,16 +46,47 @@ const FlipCard: React.FC<FlipCardProps> = ({
   bulletPoints,
   frontCardDescription,
 }) => {
-  // Add this line to see the data
-  console.log('FlipCard props received:', { mainHeading, subheading, iconUrl, iconAlt, bulletPoints });
+  const [flipped, setFlipped] = useState(false);
+  const frontButtonRef = useRef<HTMLButtonElement>(null);
+  const backButtonRef = useRef<HTMLButtonElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const moveFocus = useRef(false);
+  const backId = useId();
+  const phaseName = [mainHeading, subheading].filter(Boolean).join(': ');
+
+  const toggle = () => {
+    // Keep keyboard focus on a visible control: if focus was inside this card, it follows the flip.
+    moveFocus.current = Boolean(containerRef.current?.contains(document.activeElement));
+    setFlipped((value) => !value);
+  };
+
+  useEffect(() => {
+    if (!moveFocus.current) return;
+    moveFocus.current = false;
+    (flipped ? backButtonRef : frontButtonRef).current?.focus({ preventScroll: true });
+  }, [flipped]);
+
+  const onButton = (event: React.MouseEvent) => {
+    event.stopPropagation();
+    toggle();
+  };
 
   return (
-    <div className="flip-card-container w-full mx-auto">
+    <div
+      ref={containerRef}
+      className={`flip-card-container w-full mx-auto${flipped ? ' is-flipped' : ''}`}
+      onPointerEnter={(event) => { if (event.pointerType === 'mouse') setFlipped(true); }}
+      onPointerLeave={(event) => { if (event.pointerType === 'mouse') setFlipped(false); }}
+    >
 
-      <div className="flip-card relative w-full h-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180">
+      <div className="flip-card relative w-full h-full transition-transform duration-700 transform-style-3d">
 
         {/* FRONT SIDE OF CARD */}
-        <div className="flip-card-front flip-card-face--front absolute w-full h-full backface-hidden p-3 sm:p-4 flex flex-col items-center justify-center">
+        <div
+          className="flip-card-front flip-card-face--front absolute w-full h-full backface-hidden p-3 sm:p-4 flex flex-col items-center justify-center"
+          aria-hidden={flipped || undefined}
+          onClick={flipped ? undefined : toggle}
+        >
           {/* Icon */}
           <div className="mb-1">
             <img
@@ -75,10 +119,28 @@ const FlipCard: React.FC<FlipCardProps> = ({
               <p className="mt-1 services-body text-center card-text line-clamp-2">{frontCardDescription}</p>
             )}
           </div>
+
+          <button
+            ref={frontButtonRef}
+            type="button"
+            className="flip-card-cue flip-card-cue--front"
+            aria-expanded={flipped}
+            aria-controls={backId}
+            tabIndex={flipped ? -1 : undefined}
+            onClick={onButton}
+          >
+            <RotateCw aria-hidden="true" className="flip-card-cue__icon" />
+            Explore this phase<span className="sr-only">: {phaseName}</span>
+          </button>
         </div>
 
         {/* BACK SIDE OF CARD */}
-        <div className="flip-card-back flip-card-face--back absolute inset-0 backface-hidden p-3 sm:p-4 flex flex-col justify-between text-[#10192b] rotate-y-180 overflow-hidden">
+        <div
+          id={backId}
+          className="flip-card-back flip-card-face--back absolute inset-0 backface-hidden p-3 sm:p-4 flex flex-col justify-between text-[#10192b] rotate-y-180 overflow-hidden"
+          aria-hidden={!flipped || undefined}
+          onClick={flipped ? toggle : undefined}
+        >
           <div
             className="absolute inset-0 z-0 opacity-10"
             style={{
@@ -103,14 +165,27 @@ const FlipCard: React.FC<FlipCardProps> = ({
               })}
             </ul>
 
-            <p className="card-text opacity-70 mt-1">
-              Tap to flip back →
-            </p>
-          </div>
-        <Link to="/contact">
-          <button className="flip-card-cta w-full mx-0 py-1.5 card-text relative z-10">
-            {backCardButtonText}
+            <button
+              ref={backButtonRef}
+              type="button"
+              className="flip-card-cue flip-card-cue--back card-text mt-1"
+              tabIndex={flipped ? undefined : -1}
+              onClick={onButton}
+            >
+              <RotateCcw aria-hidden="true" className="flip-card-cue__icon" />
+              Flip back<span className="sr-only">: {phaseName}</span>
             </button>
+          </div>
+
+          {/* One control (it was a <button> inside a <Link>: two tab stops). Its click stops
+              here, so following the link never flips the card. */}
+          <Link
+            to="/contact"
+            className="flip-card-cta block text-center w-full mx-0 py-1.5 card-text relative z-10"
+            tabIndex={flipped ? undefined : -1}
+            onClick={(event) => event.stopPropagation()}
+          >
+            {backCardButtonText}
           </Link>
         </div>
 
