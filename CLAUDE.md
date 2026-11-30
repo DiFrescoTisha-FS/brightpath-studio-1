@@ -144,11 +144,18 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
 - **Environment note.** The repo lives on the iCloud-synced Desktop, set to **Keep Downloaded**
   (Nov 25). If the CLI looks hung, check for offloaded files first (see auto-memory
   `icloud-desktop-offloading.md`).
+- **WordPress CMS (production):** `https://cms.brightpathwebstudio.org/wp-admin/`, hosted in
+  **mytCreative's GoHighLevel account** (not the owner's personal Hostinger account). Its REST
+  API shows the LeadConnector (GoHighLevel) plugin namespace. Netlify's `WORDPRESS_API_URL`
+  reads this site. The Hostinger site `darkslategray-leopard-413935.hostingersite.com` is a
+  separate, older installation, not production (item 33).
 - Fuller running log: the Claude auto-memory file `brightpath-state-2026-10.md`.
-- **Next development task: the testimonial improvements (register items 32–33)**, on a fresh
-  branch and PR, with approval. Not started. Then, in order (owner, Nov 30, 2026):
-  1. WordPress updates (Marlene's `featured`, any new ACF fields) and Robin Walsh's review,
-     published only after the testimonial code deploys;
+- **Current development task: the testimonial improvements (register items 32–33), in review
+  on PR #37** (`feature/testimonial-improvements`). Awaiting the owner's visual approval; don't
+  merge, publish Robin's review or edit WordPress without approval. Then, in order (owner, Nov
+  30, 2026):
+  1. WordPress updates and Robin Walsh's review, following the publishing sequence in item 33.
+     Robin's review is published only after the testimonial code deploys;
   2. the **Case Study Visual Refresh** (item 30), which also carries the case-study player
      accessibility fixes listed there.
 
@@ -876,8 +883,9 @@ the white hero text and don't hide BrightPath artwork.
       reel; versioned URLs (item 24); the snapshot timing of `VideoCarousel` mount
       animations (see Known issues); page weight; video carousel keyboard access.
 
-32. **Reviews page featured-card surfaces (styling consistency; documented Nov 30, 2026, not
-    changed). Planned for the testimonial PR (item 33), not PR #31.** In light mode the
+32. **Reviews page featured-card surfaces. IMPLEMENTED on PR #37 (Nov 30, 2026), awaiting
+    visual approval:** light `bg-gray-50` `#F9FAFB`; dark unchanged (`#111a31 → #1A2238`). The
+    finding as documented: In light mode the
     featured testimonials on `/reviews` are light blue, not the approved off-white card
     surface. Cause: `FeaturedTestimonials.tsx` hard-codes
     `bg-gradient-to-br from-[#f8fbff] to-[#edf4ff]` (dark: `#111a31 → #1A2238`). The regular
@@ -885,8 +893,160 @@ the white hero text and don't hide BrightPath artwork.
     homepage "How I Help" and the listing cards. Likely fix: `bg-gray-50` in light only, then
     re-measure contrast (label `text-primary`, body `text-gray-800`) and get visual approval.
 
-33. **Testimonial improvements and Robin Walsh as the third client review (audited Nov 30,
-    2026; planned decisions recorded, NOT implemented).** A separate branch and PR after
+33. **Testimonial improvements and Robin Walsh as the third client review. IMPLEMENTED on PR
+    #37 (Nov 30, 2026), awaiting visual approval; WordPress not touched.**
+    - **As built:**
+      - **Data rules:** `src/services/reviewData.ts`, pure and unit-tested
+        (`tests/review-data.test.js`, 18 tests, 145 in total):
+        - every line break, `<br>` or `<p>` is a paragraph boundary; tags are removed and
+          entities decoded once, after the tags;
+        - each paragraph renders as React text (no `dangerouslySetInnerHTML`); whitespace within
+          a paragraph collapses as before, so Marlene's text is unchanged.
+      - **Ratings:** `rating` is `number | null`; an empty or 0 rating shows no stars.
+      - **Optional ACF fields:** `review_heading` and `display_order`. Ordered reviews come first,
+        lowest first; the rest follow in WordPress order (newest first).
+      - **Featured:** the ACF flag decides, in display order. The old name list
+        (`LEGACY_FEATURED_AUTHORS`) applies only when **no** review is flagged.
+        `featuredTestimonials.utils.ts` was removed. Labels come from `project_context` or the
+        company (the same text as today).
+      - **Reviews page:** featured cards in two columns from 1024px; an odd final card spans both
+        (`lg:col-span-2`), with its text held to `lg:max-w-[45rem]` (about 65–75 characters
+        per line). The optional heading is an `h3` under a visually hidden
+        `h2 "Featured reviews"`. Type classes sit on each `<p>`, because the site's mobile
+        paragraph rule would otherwise make them 14px. Photo `alt=""` (the name is next to it).
+        Quotes are typographic “ ” (they were " "); otherwise dark mode is unchanged. The
+        featured body text is **upright, not italic** (owner, Nov 30, 2026), in both themes.
+        The homepage excerpts stay italic.
+      - **Homepage:** `selectHomepageReviews`, the first 3 in display order; equal-height cards.
+        An unrated card keeps the star row's height from md up (an `aria-hidden` spacer), so the
+        quotes line up. Reviewer names are `h3` (were `h4` under the section `h2`); light mode
+        uses `deep-gradient` (the legacy gradient measured 1.84:1), dark keeps `gradient`.
+        "Read more" carries `aria-label="Read more from <name>'s review"`.
+      - **Preview fixture:** `src/services/reviewPreviewFixture.ts`. It's active only off the
+        production hosts, with `?reviews-preview=after` (kept for the tab; `=off` clears it). It
+        applies the planned WordPress state in memory: Bridget 1, Marlene 2, both featured;
+        Robin added as featured, rated 5 (confirmed by Robin, Nov 30, 2026), order 3, built from
+        the case-study testimonial.
+    - **Measured** (deploy preview with the fixture; 390/768/1024/1440, both themes):
+      - Robin's rendered heading and 11 paragraphs are identical to the source at all 8;
+      - homepage cards are equal height from 768px and the quotes aligned;
+      - contrast: 0 failures (homepage section 42 measurements, Reviews 72). Production light
+        has 6 failures, the reviewer names at 1.84:1;
+      - no overflow and no console errors;
+      - at 1024/1440, Bridget and Marlene's card sizes are identical to production.
+    - **Code deployed before any WordPress change:** only Bridget is featured, and Marlene moves to
+      the regular grid (still shown). That's why Marlene's flag is ticked first (sequence
+      below).
+    - **Which WordPress (investigated Nov 30, 2026, read-only):** production reads
+      **`https://cms.brightpathwebstudio.org`**; make every change in
+      `cms.brightpathwebstudio.org/wp-admin`. It's hosted in **mytCreative's GoHighLevel
+      account** (owner, Nov 30, 2026), which matches the `leadconnector-antivirus-shield/v1`
+      REST namespace.
+      - **`darkslategray-leopard-413935.hostingersite.com` is a separate, older installation, not
+        production.** Its REST site name is the temporary domain, and its review IDs differ
+        (Bridget 58; Marlene **twice**, 53 and 52, against 139/122 on production). Its Marlene
+        53 is `featured: true`, which is why its toggle shows Yes while production's 122 is
+        `false`. Its phase cards are older content ("Launch & Deployment", "Contact Now"). It
+        runs the repo plugins: our `brightpath/v1` case-studies route, and `acf` added by
+        `register_rest_field`. Its field groups are registered in PHP (`acf_add_local_field_group`
+        in `wordpress-plugin/brightpath-custom-content.php`), which is why ACF → Field Groups
+        shows All (0) there. Don't edit it for production.
+      - **Production's setup, from its public REST:**
+        - the `cptui/v1` namespace (Custom Post Type UI);
+        - `acf/v3` plus the schema text "Expose advanced custom fields." (the free "ACF to REST
+          API" plugin);
+        - date return format `d/m/Y`;
+        - ten review fields. The repo plugin defines only five and returns `Y-m-d`, so
+          production's groups are not this PHP; most likely field groups saved in the database.
+          To confirm: ACF → Field Groups **on cms.**
+      - **ACF Pro dependency:** production's Services phase cards use a **Repeater**
+        (`back_card_bullet_points` → `{list_item_text}` rows), a Pro-only field type. **Keep ACF
+        Pro installed and active.**
+      - ACF's licence docs (2024): an **expired** licence keeps existing Pro fields and the front
+        end working, still allows editing existing field definitions, and blocks only creating
+        new Pro-type fields and updates.
+      - `review_heading` (Text) and `display_order` (Number) are free field types, so adding them
+        needs no renewal.
+    - **WordPress configuration (owner, after approval):**
+      1. In the "Review Details" field group, add `review_heading` (Text, optional, label
+         "Testimonial heading") and `display_order` (Number, optional, min 1, step 1, label
+         "Display order"). The group already shows in REST.
+         - **If "Review Details" isn't listed under Field Groups on cms.** (code-registered), don't
+           edit code on the server. Create a **new, separate** field group "Review Display" with
+           just these two fields, location "Post Type is equal to reviews" and "Show in REST API"
+           on. Existing field keys and data stay untouched, and ACF to REST API returns every
+           field on the post, so the site reads them the same way.
+      2. Check that `review_text` is a **Textarea** (any "New Lines" setting) or WYSIWYG, not a
+         single-line Text field, which would drop Robin's paragraph breaks.
+      3. `rating` **stays required** (no change): Robin's rating is 5, confirmed by Robin on Nov 30,
+         2026, so making it optional is no longer needed. Unrated reviews are still supported in
+         code for the future.
+    - **Owner decisions (approved Nov 30, 2026):**
+      - add both optional ACF fields;
+      - Bridget `display_order` 1; Marlene `featured` ticked and `display_order` 2, **before
+        merging**;
+      - correct Bridget's duplicated attribution, which reads "Founder & CEO, Living Better Life
+        • Living Better Life". Set `reviewer_role` to "Founder & CEO" and keep
+        `reviewer_company` "Living Better Life", so it reads "Founder & CEO • Living Better
+        Life", the same pattern as Marlene's "Owner • Angel City Massage". Her `review_text`,
+        excerpt and `project_context` are unchanged;
+      - Marlene's sign-off: put "With sincere thanks," and "Marlene Fenton" on their own lines in
+        `review_text`, with no wording changed. The code now shows each line as its own
+        paragraph;
+      - Robin's `rating` **5** (Robin confirmed it, Nov 30, 2026; this replaces the earlier "empty"
+        decision), `display_order` 3;
+      - remove the preview fixture (`reviewPreviewFixture.ts` and its two lines in
+        `reviews.service.ts`, plus the fixture test) in a **separate follow-up PR**, after
+        Robin's published review is verified on production;
+      - keyboard focus styling (the browser's default blue ring on the homepage "Read more"
+        links and other content links and buttons) is deferred to a future accessibility
+        review.
+    - **Step 1 DONE by the owner (Nov 30, 2026) on cms.** with ACF Pro left installed and active:
+      - added `review_heading` (Text) and `display_order` (Number);
+      - Bridget: role "Founder & CEO", company "Living Better Life", order 1;
+      - Marlene: `featured` on, order 2, sign-off on separate lines.
+    - **Verified read-only, Nov 30, 2026**, on the cms. REST API and production `/api/reviews`
+      (identical):
+      - Bridget 139: `reviewer_role` "Founder & CEO", `reviewer_company` "Living Better Life",
+        `featured` true, `display_order` "1";
+      - Marlene 122: `featured` true, `display_order` "2", `review_text` ends `…web designer.
+        \r\nWith sincere thanks, \r\nMarlene Fenton`. Her wording is identical to before,
+        whitespace aside;
+      - both expose `review_heading` (empty) and `display_order`. ACF returns the order as a
+        string; `parseOrder` handles it;
+      - on the PR #37 preview with real data (fixture off), 390/768/1024/1440 in both themes:
+        both reviews featured in order; Bridget's byline is "Founder & CEO • Living Better
+        Life"; Marlene has 3 paragraphs (the sign-off lines get normal paragraph spacing);
+        homepage cards are equal height; contrast 0 failures (homepage 40 measurements,
+        Reviews 44 per theme); no overflow and no console errors.
+      - Production (old code) still shows both reviews correctly, with the new byline.
+    - **Publishing sequence (each step with approval):**
+      1. **Before merging** (no visible change: the live code ignores the order and flag
+         fields): add the two fields; set Bridget's `display_order` to 1; tick Marlene's
+         `featured` and set her `display_order` to 2. Check `/api/reviews` (read-only) shows
+         both as `featured: true`.
+         - The Bridget attribution and Marlene sign-off edits **are** visible on the live
+           site at once: the byline, and Marlene's line breaks once the new code renders them.
+           Today's code collapses the breaks into spaces, so her text looks the same until the
+           merge.
+      2. Merge PR #37 and verify production: 2 homepage cards and 2 featured reviews, as before,
+         on the off-white surface.
+      3. Upload `public/images/case-studies/awestruck/robin-profile.png` (400×400) to the
+         WordPress Media Library, alt "Robin Walsh".
+      4. Create Robin's review (title "Robin Walsh's Review") with these fields:
+         - `reviewer_name` Robin Walsh; `reviewer_role` "Founder, AweStruck Intelligence";
+           `reviewer_company` blank; `project_context` AweStruck Intelligence;
+         - `review_heading` "Why Hire Tisha in the Age of DIY Website Builders and AI?";
+         - `review_text` the 11 paragraphs exactly, a blank line between each;
+         - `review_excerpt` "Tisha is not just a designer or developer. She is a creative
+           partner who brings clarity, excellence, and heart to the entire process.";
+         - `rating` 5; `featured` ticked; `display_order` 3;
+         - `client_headshot` the uploaded photo; `review_date` day-first (e.g. 01/12/2026).
+
+         **Publishing makes it live at once** (the REST API returns only published posts).
+      5. Verify production: 3 homepage cards (Robin with 5 stars); 3 featured reviews with Robin
+         full width. To roll back, switch Robin's review to Draft (immediate); no deploy is needed.
+    - **The original audit and plan:** A separate branch and PR after
     PR #31; it also carries item 32. The owner will add Robin's review in WordPress **after**
     the code is deployed.
     - **How testimonials work today:** both the homepage and `/reviews` are **dynamic**, from
