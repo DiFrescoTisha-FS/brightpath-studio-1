@@ -2083,33 +2083,45 @@ html.light .services-hero__lede { color: rgba(26, 34, 56, 0.82); }
 html.light .services-body { color: rgba(26, 34, 56, 0.74); }
 
 /* Below the desktop breakpoint the photo becomes a band under the copy, the
-   same recomposition the homepage hero uses. */
+   same recomposition the homepage hero uses. The media div comes first in the
+   DOM (the desktop layout needs it there), so the hero becomes a flex column
+   and `order` puts the band after the copy.
+
+   The band is never shorter than the image's own 1717:916 ratio at full width
+   (53.4vw), so `cover` only ever crops the sides, never the top: the finial
+   sits 6.5% (light) / 12% (dark) from the image's top edge and the lantern
+   at 14-28%. Below about 500px the 16.5rem floor takes over and the sides
+   crop, with `object-position` keeping the tower (about 75% across) in frame.
+   The top fade is therefore short (opaque by 9%, above the lantern; the light finial tip keeps about 85%); the longer
+   bottom fade runs over the rocks and settles into the ground before the
+   "What I Build" section. */
 @media (max-width: 1023px) {
-  .services-hero { display: block; min-height: 0; }
-  .services-hero__inner { padding: 7.5rem 1.4rem 2.5rem; }
+  .services-hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+  .services-hero__inner { padding: 7.5rem 1.4rem 1.5rem; }
   .services-hero__title, .services-hero__lede { max-width: none; }
   .services-hero__media {
+    order: 2;
     position: relative;
     inset: auto;
     width: 100%;
-    height: clamp(16rem, 34vw + 6rem, 26rem);
+    height: max(16.5rem, 53.4vw);
   }
   .services-hero__img {
-    object-position: 72% 40%;
+    object-position: 70% 0%;
     -webkit-mask-image: linear-gradient(to bottom,
-      rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 16%, rgba(0,0,0,1) 46%, rgba(0,0,0,1) 84%, rgba(0,0,0,0) 100%);
+      rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 4%, rgba(0,0,0,0.9) 7%, rgba(0,0,0,1) 9%, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%);
     -webkit-mask-composite: source-over;
     mask-image: linear-gradient(to bottom,
-      rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 16%, rgba(0,0,0,1) 46%, rgba(0,0,0,1) 84%, rgba(0,0,0,0) 100%);
+      rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 4%, rgba(0,0,0,0.9) 7%, rgba(0,0,0,1) 9%, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%);
     mask-composite: add;
   }
   html.dark .services-hero__scrim {
-    background: linear-gradient(to bottom, #0a0f18 0%, rgba(10,15,24,0.45) 26%, rgba(10,15,24,0) 54%),
-      linear-gradient(to top, #0a0f18 0%, rgba(10,15,24,0.45) 20%, rgba(10,15,24,0) 48%);
+    background: linear-gradient(to bottom, #0a0f18 0%, rgba(10,15,24,0) 6%),
+      linear-gradient(to top, #0a0f18 0%, rgba(10,15,24,0.45) 10%, rgba(10,15,24,0) 26%);
   }
   html.light .services-hero__scrim {
-    background: linear-gradient(to bottom, rgb(var(--ground-champagne)) 0%, rgb(var(--ground-champagne) / 0.45) 26%, rgb(var(--ground-champagne) / 0) 54%),
-      linear-gradient(to top, rgb(var(--ground-champagne)) 0%, rgb(var(--ground-champagne) / 0.45) 20%, rgb(var(--ground-champagne) / 0) 48%);
+    background: linear-gradient(to bottom, rgb(var(--ground-champagne)) 0%, rgb(var(--ground-champagne) / 0) 6%),
+      linear-gradient(to top, rgb(var(--ground-champagne)) 0%, rgb(var(--ground-champagne) / 0.45) 10%, rgb(var(--ground-champagne) / 0) 26%);
   }
 }
 
