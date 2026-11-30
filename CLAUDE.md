@@ -103,9 +103,12 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   - the new desktop light art (register item 27);
   - the removal of the six light-mode artwork filters.
 
-  The next work is the **champagne palette** (register item 28). **Phase 1 is implemented on
-  PR #31 and awaits the owner's visual approval.** Phases 2–5 (About, Reviews and the rest) are
-  not started. Don't merge PR #31 or start the next phase without the owner's go-ahead.
+  The next work is the **champagne palette** (register item 28). **Phase 1's desktop palette is
+  visually approved (Nov 29, 2026):** the champagne palette, hero V3, the Services hero and the
+  illustrated desktop backgrounds. Preserve them. Three follow-up refinements are investigated
+  and **awaiting approval** (register item 29): listing-card surfaces, the Contact/newsletter
+  background, and a 6px button radius. Phases 2–5 (About, Reviews and the rest) are not started.
+  Don't merge PR #31 or implement item 29 without the owner's go-ahead.
 
 ### Outstanding maintenance (each is its own future session; nothing here is approved yet)
 
@@ -302,7 +305,10 @@ the white hero text and don't hide BrightPath artwork.
       - Any change to either is a design decision.
 
 28. **Champagne light palette (`#FFF6E7`): audited Nov 29, 2026. Phase 1 implemented on PR #31
-    (`ee8b0a6`), awaiting the owner's visual approval; phases 2–5 not started.** The owner set `#FFF6E7` as the standard light background, aiming for a
+    (`ee8b0a6`, `211da4c`, `db9d685`). Desktop palette VISUALLY APPROVED by the owner on
+    Nov 29, 2026:** the champagne palette, homepage hero V3, the Services hero and the
+    illustrated desktop backgrounds. Preserve them. Phases 2–5 not started. Follow-ups are in
+    item 29. The owner set `#FFF6E7` as the standard light background, aiming for a
     cohesive palette with seamless joins between illustrated and plain sections. Preserve card
     surfaces, navigation, typography, the accessible golds, the artwork, layouts and responsive
     behaviour. Dark mode stays untouched.
@@ -449,6 +455,75 @@ the white hero text and don't hide BrightPath artwork.
         `rounded-md`), owner to choose;
       - Services lede single-pixel dips (lowest 3.52:1, typical 6.3:1);
       - the homepage reviewer names in the legacy gradient (1.84:1), part of item 8.
+
+29. **Owner review of Phase 1: three refinements, investigated Nov 29, 2026; recommendations
+    awaiting approval, nothing implemented.** Preserve the approved tokens and hero. Don't touch
+    Cloudinary art or the About/Reviews backgrounds. Keep dark mode, except for the shared
+    button radius if it's approved.
+    1. **Listing-card surfaces.** The `/portfolio` and `/social-media` cards look champagne and
+       translucent, while the homepage and Contact cards are solid off-white. **This is not
+       intentional:** the cards use `bg-card`, and `--card` is never defined, so they render
+       transparent and the page artwork shows through. Light-mode card surfaces today:
+
+       | Cards | Surface |
+       |---|---|
+       | Homepage "How I Help" (`HomePage.tsx:85`) | `bg-gray-50` `#F9FAFB` |
+       | Contact (approved Nov 25) | `bg-gray-50` |
+       | Homepage My Work | `bg-white` |
+       | Services | white at 0.72 |
+       | Listing cards | **transparent** |
+
+       `bg-card` is also used by the deferred case-study pages, so **don't define `--card`
+       globally** (it would change them, in both themes).
+       - **Recommended:** a scoped light rule beside the existing listing-card rules,
+         `html.light :is(.portfolio-page-bg, .social-media-page-bg) .group { background-color: #f9fafb; }`.
+         That's the approved homepage/Contact off-white; borders, images, spacing and hover are
+         unchanged. Mock-up reviewed in the browser only.
+       - **Text on `#F9FAFB`:** `#846300` 5.34:1; the deep gradient ≥ 5.34:1; the 0.82 grey and
+         navy pass comfortably; the button labels are unchanged at 5.18:1.
+       - **Dark mode not changed.** The dark listing cards are also transparent, against
+         `#1A2238` on the homepage; that's a separate decision.
+    2. **Contact page → newsletter band repeats the lighthouse.** The Contact page shows the
+       lighthouse art (`kqoevq`, fixed from md). The band then restarts with the lighthouse
+       emblem below 1440px, or the newsletter's own lighthouse art at 1440+. Both options were
+       mocked in the browser at 1440/768/390.
+       - **Recommended (B), continuous canvas:** a route modifier `newsletter-band--contact`
+         added in `Footer.tsx` via `useLocation`. Its art layer shows the **Contact page's own
+         background**, using the same image, `cover`, centre and `background-attachment: fixed`.
+         Because both layers are pinned to the viewport, page and band read as **one image**
+         with no second lighthouse. The band veil keeps only its heading pool (no edge
+         feathers).
+         - Only on `(min-width: 768px) and (hover: hover) and (pointer: fine)`. Touch devices
+           (iOS ignores fixed attachment) and phones get a **plain champagne band**.
+         - Move the Contact image URLs into `src/config/pageBackgrounds.ts` and pass the band
+           its image through a CSS custom property, so there's one source.
+         - `NewsletterSignup` (the semantic section, form and accessibility) is untouched; the
+           art and veil stay `aria-hidden`; other routes are unchanged; light mode only.
+       - **Fallback (A):** a plain champagne band on `/contact` at all widths. Hide the art
+         layer, and below 1440 drop the emblem's reserved `padding-top: 13.5rem` to `3rem`.
+         Simplest and lowest-risk.
+       - **Dark mode** has the same repetition (the dark lighthouse page plus the dark emblem).
+         Not changed; a separate decision.
+    3. **Button radius.** Three radii are in use today:
+
+       | Radius | Used by |
+       |---|---|
+       | **2px** | `.studio-cta--primary` (homepage, Services and About hero CTAs, newsletter "Keep Me Updated"); `.nav-cta` "Contact Us"; the About hero bordered secondary; the newsletter inputs |
+       | **6px** (`rounded-md`) | Portfolio/Social card CTAs; homepage "Tell Me About Your Business"; About "Let's Talk" and "Explore My Portfolio"; Reviews "Start Your Project" |
+       | **8px** (`rounded-lg`) | Contact "Send Message" and the Contact inputs and textarea |
+
+       - **Recommended:** 6px everywhere via `calc(var(--radius) - 2px)`, so it tracks
+         Tailwind's `rounded-md`. Apply it to:
+         - `.studio-cta--primary`, `.nav-cta` and `.about-hero__cta .studio-cta--ghost`;
+         - `.newsletter__input` (to match its 6px button);
+         - Contact's `rounded-lg` button, inputs and textarea → `rounded-md`.
+       - **Unchanged:** colours, sizes and padding (the radius doesn't change the box), focus
+         rings (outlines follow `border-radius` in current browsers) and functionality. It
+         applies in both themes (owner-allowed).
+       - **This supersedes the 2px "considered button" detail** of the approved Aug 2026
+         homepage system and the `.nav-cta` comment. Text-link CTAs (the hero "View Our Work"),
+         `.services-pill` (2px) and `.services-card` (3px) aren't buttons and stay as they are
+         unless the owner says otherwise.
 
 ## Project Overview
 Portfolio website for Tisha Di Fresco / BrightPath Web Studio LLC. Built with React + TypeScript + Vite + Tailwind CSS + Framer Motion.
