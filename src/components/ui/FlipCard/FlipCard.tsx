@@ -69,10 +69,18 @@ const FlipCard: React.FC<FlipCardProps> = ({
     moveFocus.current = false;
     // The incoming face becomes visible halfway through the turn (FlipCard.css), and a hidden
     // element can't take focus, so wait for it; with reduced motion the swap is instant.
+    // Retry briefly in case the style change lands a frame late.
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const timer = window.setTimeout(() => {
-      (flipped ? backButtonRef : frontButtonRef).current?.focus({ preventScroll: true });
-    }, reduce ? 0 : FACE_SWAP_MS);
+    const target = (flipped ? backButtonRef : frontButtonRef).current;
+    let timer = 0;
+    const started = Date.now();
+    const tryFocus = () => {
+      target?.focus({ preventScroll: true });
+      if (target && document.activeElement !== target && Date.now() - started < 800) {
+        timer = window.setTimeout(tryFocus, 40);
+      }
+    };
+    timer = window.setTimeout(tryFocus, reduce ? 0 : FACE_SWAP_MS);
     return () => window.clearTimeout(timer);
   }, [flipped]);
 
