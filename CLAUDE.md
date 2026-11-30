@@ -1,6 +1,6 @@
 # BrightPath Web Studio - Project Context
 
-## Resume Here (updated November 27, 2026 — The BrightPath Update is live)
+## Resume Here (updated November 30, 2026 — PR #31 released; The BrightPath Update is live)
 
 **Current focus:** subscriber acquisition and preparing the **inaugural edition** of The
 BrightPath Update (MailerLite). No application changes are planned for this phase. Each item in
@@ -33,24 +33,33 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   - Real subscribers are being invited. **Never create, delete or edit subscribers** during
     verification. Probe the endpoint only with a malformed request: a 400 means it's on, a 503
     means it's off.
-- **Production now** (verified Nov 27, 2026):
-  - `main` = `b7526f6` (PR #29, docs only, merged with `[skip netlify]`, so it built nothing).
-  - The live deploy is **`6b09c7be81d23d577cc9be3c`**, built from `0047d2e` (PR #28) and
-    published 2026-11-27 18:11:56 UTC. It is the **current known-good production deploy with
-    newsletter subscriptions enabled**. Verified:
-    - navigation at 320–1280px;
-    - `/review` → `/reviews`, a single 301 that keeps the query string;
-    - footer and social links;
-    - the band in both themes, with the function answering 400 to a malformed request;
-    - the contact form;
-    - layout pixel-identical to `6b07a38f`;
-    - no console errors.
+- **Production now** (verified Nov 30, 2026):
+  - `main` = `d3ec739` (merge of PR #31), plus this release-record docs PR, merged with
+    `[skip netlify]` so it builds nothing.
+  - The live deploy is **`6b0d1e8f1c22bd40c61f193a`**, built from `d3ec739` (PR #31) and
+    published 2026-11-30 06:59:08 UTC. It is the **current known-good production deploy**
+    (newsletter subscriptions enabled). Verified on production, Nov 30:
+    - 12 routes × light/dark × 390/768/1440 (72 loads): HTTP 200/304, one `h1` each, no
+      horizontal overflow, newsletter band and form on every route, `aria-hidden` footer
+      separators, 6 Services phase cards, 2 featured reviews;
+    - **identical to the approved PR #31 preview**: same page heights; same 37 Cloudinary
+      assets, all 200/304; settled screenshots pixel-identical apart from image-decode noise
+      reproduced by a production-vs-production control (84 px on Portfolio, 9 px on About);
+    - prerendered routes serve their own `h1` (after Netlify's trailing-slash 301, unchanged);
+      `/review?x=1` → 301 `/reviews?x=1`;
+    - newsletter function 400 and contact function 400 to malformed requests;
+    - both forms submitted empty in both themes: the newsletter shows "Please enter your email
+      address." (`aria-invalid`, focus to the field, 6px input) and the contact form blocks 3
+      invalid fields; **no request reached either API** (intercepted), no subscriber touched;
+    - `/api/reviews` 2 reviews, `/api/phases` 6 phases;
+    - console: only the known `fetchPriority` warning on `/social-media` (item 12).
   - Flags `true` in **Production only**. Production group: BrightPath Updates (`…5756`). Deploy
     previews: TEST group (`…8041`), also with flags `true`, so a PR preview's footer form
     subscribes into **TEST**. Never use a real or final-test address on a preview.
   - **Rollback targets** (`NEWSLETTER-SETUP.md`, "Rollback at any time"):
-    - a problem with a later deploy, newsletter staying on → republish `6b09c7be81d23d577cc9be3c`;
-    - immediate newsletter-enabled fallback (before the Reviews fix) → republish
+    - a problem with PR #31 or a later deploy, newsletter staying on → republish
+      **`6b09c7be81d23d577cc9be3c`** (`0047d2e`, the pre-PR #31 known-good deploy);
+    - older newsletter-enabled fallback (before the Reviews fix) → republish
       `6b07a38fd4a87a8d14616ced` (`42b847e`). It brings back the mobile `/review` 404 and
       removes the 301;
     - emergency: turn subscriptions **off** → republish `6b07a2691286132cf6f47cc2` (`42b847e`,
@@ -59,6 +68,20 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   - Replace these IDs only after a newer production deploy has been verified.
   - **Docs-only merges:** put `[skip netlify]` in the merge commit message, so production stays
     on the verified deploy. Confirmed working on this site on Nov 27.
+  - **Post-release cleanup procedure** (owner-approved, first run Nov 30, 2026 after PR #31).
+    Run it only after production is verified and the release-record docs PR is merged:
+    1. Confirm local `main` = `origin/main`, and production is still on the verified deploy.
+    2. Delete the merged feature and docs branches, locally and on GitHub (only if
+       `git branch --merged main` lists them), then `git fetch --prune`.
+    3. Stop this work's dev/preview servers (`vite`, `vite preview`, `netlify dev`) and any
+       automated (Puppeteer/headless Chrome) browsers. Leave the owner's own processes alone.
+    4. Delete temporary test scripts, screenshots and mockups from the session scratchpad,
+       keeping evidence still needed by open register items, and remove local build output
+       only if it isn't tracked.
+    5. **Never touch:** original artwork and Photoshop files, Cloudinary assets, `.env*`
+       files, unrelated branches, existing stashes. iCloud conflict copies are removed only
+       one at a time, with explicit approval and a byte-for-byte check against the original.
+    6. Confirm a clean working tree and record the outcome in the auto-memory state file.
 - **Shipped Nov 25–27, 2026:**
   - **PR #27** (`42b847e`):
     - Facebook and LinkedIn business links: footer icon row, Contact page "Follow BrightPath",
@@ -72,6 +95,10 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
     - a forced 301 `/review` → `/reviews` in `netlify.toml`;
     - `tests/navigation-routes.test.js` (121 tests in total).
   - **PR #29** (`b7526f6`): rollback docs.
+- **Shipped Nov 30, 2026: PR #31** (`d3ec739`, deploy `6b0d1e8f…`): Social Media artwork;
+  the champagne light palette, phases 1–4 (register items 27–29); listing cards and aligned
+  buttons; Contact continuity; 6px buttons and inputs; the BEFORE badge; Reviews and footer
+  accessibility fixes (item 28). Owner-approved Nov 30.
 - **Newsletter rules that still apply:**
   - **Delete only Unconfirmed subscribers.** A Deleted Active subscriber who is submitted again
     is restored as Active, with **no** double opt-in. To take someone off the list, remove them
@@ -98,30 +125,16 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   (Nov 25). If the CLI looks hung, check for offloaded files first (see auto-memory
   `icloud-desktop-offloading.md`).
 - Fuller running log: the Claude auto-memory file `brightpath-state-2026-10.md`.
-- **Paused Nov 29, 2026 — resume here.** PR #31 (`feature/social-media-background`) is
-  **open and unmerged**, and production is still on `6b09c7be…`. The owner has visually approved:
-  - the new desktop light art (register item 27);
-  - the removal of the six light-mode artwork filters.
+- **Next, in order (owner, Nov 30, 2026; nothing started):**
+  1. the **testimonial PR** (register items 32–33);
+  2. WordPress updates (Marlene's `featured`, any new ACF fields) and Robin Walsh's review,
+     published only after that code deploys;
+  3. the **Dale Tiffany content refresh** (item 31, 10 reel + thumbnail pairings);
+  4. the **Case Study Visual Refresh** (item 30).
 
-  The next work is the **champagne palette** (register item 28). **Phase 1's desktop palette is
-  visually approved (Nov 29, 2026):** the champagne palette, hero V3, the Services hero and the
-  illustrated desktop backgrounds. Preserve them. The three follow-up refinements (register
-  item 29) are **approved and implemented**, awaiting the owner's visual approval: solid
-  `#F9FAFB` listing cards, a continuous Contact background into the newsletter band (light,
-  fine-pointer ≥768px; plain champagne on touch and phones), and a 6px button/input radius.
-  **Phases 2–4 implemented Nov 30, 2026** (register item 28, "Phases 2–4, as built"): the
-  owner's champagne mobile and About artwork, champagne About sections and Reviews page, and no
-  white About fade-in flashes. They await the owner's final visual approval. Also on PR #31
-  (Nov 30): the Reviews error message uses red-700 `#B91C1C` in light (6.04:1) and red-400
-  `#F87171` in dark (5.81:1). The four remaining Reviews/footer contrast failures are fixed
-  ("Clients" deep gradient in light; footer "Inspired by" and separators); Reviews now has 0
-  failures in both themes. Documented, not changed: the light-blue featured review cards
-  (item 32) and Robin Walsh's testimonial as a third review (item 33). **PR #31's scope is
-  closed (Nov 30, 2026).** Planned order, each on its own branch: (1) merge PR #31 and verify
-  production; (2) the **testimonial PR** (items 32–33); (3) WordPress updates and Robin's
-  review, published after that code deploys; (4) the **Dale Tiffany content refresh**
-  (item 31, 10 reel + thumbnail pairings); (5) the **Case Study Visual Refresh** (item 30).
-  Don't merge PR #31 without the owner's go-ahead.
+  Also approved for separate future PRs: the Services phase flip-card cues and accessibility
+  (item 34) and the Services hero below 1024px (item 35). Each starts on its own branch, with
+  approval.
 
 ### Outstanding maintenance (each is its own future session; nothing here is approved yet)
 
