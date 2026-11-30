@@ -2075,6 +2075,24 @@ html.light .services-hero__scrim {
 .services-hero__lede { color: rgba(245, 240, 232, 0.88); }
 html.light .services-hero__lede { color: rgba(26, 34, 56, 0.82); }
 
+/* Light desktop: the light artwork's finial sits 6.5% down the image (the
+   dark one's at 12%), and the panel is height-bound, so `object-position`
+   has no vertical slack and the finial landed under the 82px navigation bar.
+   Top padding draws the picture lower inside the same box (object-fit works
+   in the content box; the mask still spans the whole box, so both fades are
+   unchanged). 6% of the panel height puts the finial at about 12%, matching
+   dark; the second term keeps it about 108px down (dark's clearance at
+   900px) on short or content-stretched heroes. */
+@media (min-width: 1024px) {
+  html.light .services-hero__media { container-type: size; }
+  html.light .services-hero__img--light {
+    box-sizing: border-box;
+    padding-top: max(6cqh, calc(116px - 7cqh));
+    -webkit-mask-origin: border-box;
+    mask-origin: border-box;
+  }
+}
+
 /* Body copy. `text-muted-foreground` resolves to a mid-slate that measures
    4.15-4.42:1 on the cream ground - under the 4.5:1 bar for normal text. These
    are the values the approved homepage lede already uses (6.49:1 on cream),
