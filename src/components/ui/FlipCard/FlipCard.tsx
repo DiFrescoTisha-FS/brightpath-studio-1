@@ -33,7 +33,8 @@ interface FlipCardProps {
  *   Only `pointerType === 'mouse'` counts, so touch never triggers hover (no sticky hover), and
  *   there is no CSS :hover flip. Taps produce one `click`, the only toggle event, so a tap can't
  *   toggle twice.
- * - The hidden face is `aria-hidden` and its controls are taken out of the tab order.
+ * - The hidden face is `aria-hidden`, its controls are taken out of the tab order, and it takes
+ *   no pointer events (FlipCard.css), so a hidden "Let's Talk" can't be tapped.
  * - "Let's Talk" navigates without flipping the card (its click doesn't reach the face).
  */
 const FlipCard: React.FC<FlipCardProps> = ({
@@ -77,6 +78,9 @@ const FlipCard: React.FC<FlipCardProps> = ({
       className={`flip-card-container w-full mx-auto${flipped ? ' is-flipped' : ''}`}
       onPointerEnter={(event) => { if (event.pointerType === 'mouse') setFlipped(true); }}
       onPointerLeave={(event) => { if (event.pointerType === 'mouse') setFlipped(false); }}
+      // One handler for the whole card, so every tap toggles exactly once, whichever face the
+      // browser hit-tests mid-turn (WebKit still hits the face that is turning away).
+      onClick={toggle}
     >
 
       <div className="flip-card relative w-full h-full transition-transform duration-700 transform-style-3d">
@@ -85,7 +89,6 @@ const FlipCard: React.FC<FlipCardProps> = ({
         <div
           className="flip-card-front flip-card-face--front absolute w-full h-full backface-hidden p-3 sm:p-4 flex flex-col items-center justify-center"
           aria-hidden={flipped || undefined}
-          onClick={flipped ? undefined : toggle}
         >
           {/* Icon */}
           <div className="mb-1">
@@ -139,7 +142,6 @@ const FlipCard: React.FC<FlipCardProps> = ({
           id={backId}
           className="flip-card-back flip-card-face--back absolute inset-0 backface-hidden p-3 sm:p-4 flex flex-col justify-between text-[#10192b] rotate-y-180 overflow-hidden"
           aria-hidden={!flipped || undefined}
-          onClick={flipped ? toggle : undefined}
         >
           <div
             className="absolute inset-0 z-0 opacity-10"

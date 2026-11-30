@@ -41,6 +41,13 @@
   transform: rotateY(180deg);
 }
 
+/* Only the shown face takes pointer events: a tap can never reach the hidden
+   face's buttons or "Let's Talk" link, mid-turn included. */
+.flip-card-container:not(.is-flipped) .flip-card-face--back,
+.flip-card-container.is-flipped .flip-card-face--front {
+  pointer-events: none;
+}
+
 /* Both faces are tappable surfaces. */
 .flip-card-face--front,
 .flip-card-face--back {
