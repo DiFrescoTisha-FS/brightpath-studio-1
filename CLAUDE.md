@@ -1,6 +1,6 @@
 # BrightPath Web Studio - Project Context
 
-## Resume Here (updated November 30, 2026 — PR #31 released; The BrightPath Update is live)
+## Resume Here (updated November 30, 2026 — PR #33 released; The BrightPath Update is live)
 
 **Current focus:** subscriber acquisition and preparing the **inaugural edition** of The
 BrightPath Update (MailerLite). No application changes are planned for this phase. Each item in
@@ -33,32 +33,37 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   - Real subscribers are being invited. **Never create, delete or edit subscribers** during
     verification. Probe the endpoint only with a malformed request: a 400 means it's on, a 503
     means it's off.
-- **Production now** (verified Nov 30, 2026):
-  - `main` = `d3ec739` (merge of PR #31), plus this release-record docs PR, merged with
+- **Production now** (verified Nov 30, 2026, after PR #33):
+  - `main` = `3f97d81` (merge of PR #33), plus this release-record docs PR, merged with
     `[skip netlify]` so it builds nothing.
-  - The live deploy is **`6b0d1e8f1c22bd40c61f193a`**, built from `d3ec739` (PR #31) and
-    published 2026-11-30 06:59:08 UTC. It is the **current known-good production deploy**
+  - The live deploy is **`6b0d32facb3023bdb956ab9c`**, built from `3f97d81` (PR #33) and
+    published 2026-11-30 08:26:08 UTC. It is the **current known-good production deploy**
     (newsletter subscriptions enabled). Verified on production, Nov 30:
-    - 12 routes × light/dark × 390/768/1440 (72 loads): HTTP 200/304, one `h1` each, no
-      horizontal overflow, newsletter band and form on every route, `aria-hidden` footer
-      separators, 6 Services phase cards, 2 featured reviews;
-    - **identical to the approved PR #31 preview**: same page heights; same 37 Cloudinary
-      assets, all 200/304; settled screenshots pixel-identical apart from image-decode noise
-      reproduced by a production-vs-production control (84 px on Portfolio, 9 px on About);
-    - prerendered routes serve their own `h1` (after Netlify's trailing-slash 301, unchanged);
-      `/review?x=1` → 301 `/reviews?x=1`;
-    - newsletter function 400 and contact function 400 to malformed requests;
-    - both forms submitted empty in both themes: the newsletter shows "Please enter your email
-      address." (`aria-invalid`, focus to the field, 6px input) and the contact form blocks 3
-      invalid fields; **no request reached either API** (intercepted), no subscriber touched;
-    - `/api/reviews` 2 reviews, `/api/phases` 6 phases;
+    - **all ten Dale Tiffany reels**: each card shows its approved video-generated still
+      (600×800); Tab + Enter and a click open the player with the right versioned video, which
+      autoplays with audio and native controls (playing within about 2.5 s); the X button and
+      backdrop close it; no console errors; 10/10 stills at 390/768/1440 in both themes, card
+      sizes unchanged; all ten still URLs in the prerendered page;
+    - 12 routes × light/dark × 390/768/1440 (72 loads) **match the previous production**
+      (`6b0d1e8f…`): HTTP status, page heights, one `h1` each, newsletter band and form,
+      footer separators, 6 Services phase cards, 2 featured reviews, no horizontal overflow.
+      PR #33 changed no styles (data, Cloudinary helper, tests, docs), so the champagne
+      design is untouched;
+    - newsletter function 400 to a malformed request; newsletter and contact forms submitted
+      empty in both themes: validation shown, **no request reached either API**, no
+      subscriber touched;
     - console: only the known `fetchPriority` warning on `/social-media` (item 12).
+  - **Previous known-good:** `6b0d1e8f1c22bd40c61f193a` (`d3ec739`, PR #31, published
+    06:59:08 UTC), verified Nov 30 across 72 loads (identical to the PR #31 preview).
   - Flags `true` in **Production only**. Production group: BrightPath Updates (`…5756`). Deploy
     previews: TEST group (`…8041`), also with flags `true`, so a PR preview's footer form
     subscribes into **TEST**. Never use a real or final-test address on a preview.
   - **Rollback targets** (`NEWSLETTER-SETUP.md`, "Rollback at any time"):
-    - a problem with PR #31 or a later deploy, newsletter staying on → republish
-      **`6b09c7be81d23d577cc9be3c`** (`0047d2e`, the pre-PR #31 known-good deploy);
+    - **immediate:** a problem with PR #33 or a later deploy, newsletter staying on →
+      republish **`6b0d1e8f1c22bd40c61f193a`** (`d3ec739`, PR #31; the old reels and
+      thumbnails come back);
+    - before the champagne release (PR #31) → republish `6b09c7be81d23d577cc9be3c`
+      (`0047d2e`);
     - older newsletter-enabled fallback (before the Reviews fix) → republish
       `6b07a38fd4a87a8d14616ced` (`42b847e`). It brings back the mobile `/review` 404 and
       removes the 301;
@@ -99,6 +104,10 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   the champagne light palette, phases 1–4 (register items 27–29); listing cards and aligned
   buttons; Contact continuity; 6px buttons and inputs; the BEFORE badge; Reviews and footer
   accessibility fixes (item 28). Owner-approved Nov 30.
+- **Shipped Nov 30, 2026: PR #33** (`3f97d81`, deploy `6b0d32fa…`): the Dale Tiffany reel
+  refresh (item 31, complete). Ten new reels, each with an owner-approved still generated by
+  Cloudinary from its own versioned video (`buildCloudinaryVideoStillUrl`), plus 6 tests
+  (127 total).
 - **Newsletter rules that still apply:**
   - **Delete only Unconfirmed subscribers.** A Deleted Active subscriber who is submitted again
     is restored as Active, with **no** double opt-in. To take someone off the list, remove them
@@ -125,16 +134,16 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   (Nov 25). If the CLI looks hung, check for offloaded files first (see auto-memory
   `icloud-desktop-offloading.md`).
 - Fuller running log: the Claude auto-memory file `brightpath-state-2026-10.md`.
-- **Next, in order (owner, Nov 30, 2026; nothing started):**
-  1. the **testimonial PR** (register items 32–33);
-  2. WordPress updates (Marlene's `featured`, any new ACF fields) and Robin Walsh's review,
-     published only after that code deploys;
-  3. the **Dale Tiffany content refresh** (item 31, 10 reel + thumbnail pairings);
-  4. the **Case Study Visual Refresh** (item 30).
+- **Next development task: the testimonial improvements (register items 32–33)**, on a fresh
+  branch and PR, with approval. Not started. Then, in order (owner, Nov 30, 2026):
+  1. WordPress updates (Marlene's `featured`, any new ACF fields) and Robin Walsh's review,
+     published only after the testimonial code deploys;
+  2. the **Case Study Visual Refresh** (item 30), which also carries the case-study player
+     accessibility fixes listed there.
 
-  Also approved for separate future PRs: the Services phase flip-card cues and accessibility
-  (item 34) and the Services hero below 1024px (item 35). Each starts on its own branch, with
-  approval.
+  Item 31 (Dale Tiffany reels) is **complete** (PR #33). Also approved for separate future
+  PRs: the Services phase flip-card cues and accessibility (item 34) and the Services hero
+  below 1024px (item 35). Each starts on its own branch, with approval.
 
 ### Outstanding maintenance (each is its own future session; nothing here is approved yet)
 
@@ -794,8 +803,8 @@ the white hero text and don't hide BrightPath artwork.
       decision on autoplay with sound. Verify keyboard and screen reader behaviour in both
       themes.
 
-31. **Dale Tiffany social media content refresh. IMPLEMENTED Nov 30, 2026 on
-    `feature/dale-tiffany-reel-refresh` (its own PR), awaiting the owner's visual approval.**
+31. **Dale Tiffany social media content refresh. COMPLETE: released Nov 30, 2026 in PR #33
+    (`3f97d81`, production deploy `6b0d32facb3023bdb956ab9c`), verified on production.**
     The owner moved it ahead of the testimonial PR (the overwritten thumbnails were already
     live and playing the wrong videos). As built:
     - `src/data/caseStudies/daleTiffanySocial.ts` only. Each entry was located by its
