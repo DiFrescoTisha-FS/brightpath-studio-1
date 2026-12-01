@@ -43,9 +43,12 @@ const ReviewWidget: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-10 pt-10">
       {Array.isArray(reviews) && reviews.length > 0 ?(
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        // From md each card is a six-row subgrid (alignRows), so photos, stars, excerpts, "Read
+        // more", names and bylines line up across the row. No row gap from md: the cards share one
+        // row, and a parent row gap would open inside every card.
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-y-0">
           {reviews.map((review) => (
-            <ReviewCard key={review.id} review={review} showReadMoreLink />
+            <ReviewCard key={review.id} review={review} showReadMoreLink alignRows />
           ))}
         </div>
       ) : (

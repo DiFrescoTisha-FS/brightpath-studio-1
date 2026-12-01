@@ -84,11 +84,44 @@ test("Robin's case-study testimonial keeps its 11 paragraphs exactly", () => {
   assert.match(src, /quoteTitle: 'Why Hire Tisha in the Age of DIY Website Builders and AI\?'/);
 });
 
-test('the preview fixture uses the approved homepage excerpt, word for word', () => {
-  const fixture = readFileSync(new URL('../src/services/reviewPreviewFixture.ts', import.meta.url), 'utf8');
-  assert.ok(fixture.includes("'Tisha is not just a designer or developer. She is a creative partner who brings clarity, excellence, and heart to the entire process.'"));
-  assert.ok(fixture.includes("rating: '5'"), 'Robin confirmed a five-star rating (Nov 30, 2026)');
-  assert.ok(fixture.includes("'brightpathwebstudio.org', 'www.brightpathwebstudio.org'"), 'never active on production');
+test("Robin's published review (post 157) renders as approved", () => {
+  // As /api/reviews returns it since Nov 30, 2026 (verified identical to WordPress); the text is
+  // the case-study source with blank lines, as entered in the Textarea.
+  const src = readFileSync(new URL('../src/data/caseStudies/awestruckIntelligence.ts', import.meta.url), 'utf8');
+  const source = src.match(/testimonial: \{[\s\S]*?quote: `([\s\S]*?)`,/)[1].split(/\n\s*\n/).map((p) => p.trim());
+  const excerpt = 'Tisha is not just a designer or developer. She is a creative partner who brings clarity, excellence, and heart to the entire process.';
+  const robin = normalizeReview({
+    id: 157,
+    acf: {
+      reviewer_name: 'Robin Walsh', reviewer_role: 'Founder', reviewer_company: 'AweStruck Intelligence',
+      project_context: 'AweStruck Intelligence', rating: '5', featured: true, review_excerpt: excerpt,
+      review_text: source.join('\r\n\r\n'), review_date: '11/06/2026', display_order: '3',
+      review_heading: 'Why Hire Tisha in the Age of DIY Website Builders and AI?',
+      client_headshot: 'https://cms.brightpathwebstudio.org/wp-content/uploads/2026/11/robin-profile.png',
+    },
+  });
+  assert.deepEqual(robin.paragraphs, source);
+  assert.equal(robin.paragraphs.length, 11);
+  assert.equal(robin.excerpt, excerpt);
+  assert.equal(robin.heading, 'Why Hire Tisha in the Age of DIY Website Builders and AI?');
+  assert.equal(robin.rating, 5);
+  assert.equal(robin.order, 3);
+  assert.equal(getFeaturedLabel(robin), 'Featured Endorsement • AweStruck Intelligence');
+
+  const bridget = normalizeReview({ ...BRIDGET, acf: { ...BRIDGET.acf, reviewer_role: 'Founder & CEO', display_order: '1' } });
+  const marlene = normalizeReview({ ...MARLENE, acf: { ...MARLENE.acf, featured: true, display_order: '2' } });
+  // WordPress returns newest first; display order puts Robin third everywhere.
+  const all = [robin, bridget, marlene];
+  assert.deepEqual(ids(selectHomepageReviews(all)), [139, 122, 157]);
+  const { featuredReviews, remainingReviews } = splitFeaturedReviews(all);
+  assert.deepEqual(ids(featuredReviews), [139, 122, 157]);
+  assert.deepEqual(remainingReviews, []);
+});
+
+test('the temporary review preview fixture is gone: reviews come only from WordPress', () => {
+  const service = readFileSync(new URL('../src/services/reviews.service.ts', import.meta.url), 'utf8');
+  assert.doesNotMatch(service, /reviewPreview|reviews-preview|applyReviewPreview/);
+  assert.throws(() => readFileSync(new URL('../src/services/reviewPreviewFixture.ts', import.meta.url)), { code: 'ENOENT' });
 });
 
 // ---- fields ----------------------------------------------------------------------------------
