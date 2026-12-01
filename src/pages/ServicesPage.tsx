@@ -22,12 +22,15 @@ import { PhaseCard } from "../types/phaseCard";
 import BrightPathGradientTitle from "@/components/BrightPathGradientTitle";
 import { PageMeta } from "@/components/PageMeta";
 
-// Versioned (v1796090051) so a later re-export under the same ID can be cache-busted (CLAUDE.md
-// item 24). Full size (1718px, WebP about 40 KB, the previous local file was 57 KB) at every
-// width: `object-fit: cover` draws it about 1,690px wide on a 1440x900 desktop and about 1,490
-// device pixels wide on a 3x phone, so smaller srcset candidates would be upscaled.
-const LIGHT_HERO_URL =
-  'https://res.cloudinary.com/djqw1de3s/image/upload/f_auto,q_auto:good,w_1718,c_limit/v1796090051/brightpath/about-page/lighthouse-hero-light-feathered_pgqxl6';
+// The owner's feathered light hero photo, a transparent 1718x915 export (replaced Nov 30, 2026).
+// Versioned (v1796090837 = that upload) so browsers holding an earlier copy fetch this one
+// (CLAUDE.md item 24). Full size at every width: `object-fit: cover` draws it about 1,690px wide
+// on a 1440x900 desktop and about 1,490 device pixels wide on a 3x phone. Transparent WebP stays
+// lossless on Cloudinary (about 285 KB), so AVIF (about 57 KB, alpha kept; Safari 16+, Chrome,
+// Firefox) is offered first; `f_auto` doesn't choose AVIF on this account.
+const LIGHT_HERO_ASSET = 'v1796090837/brightpath/about-page/lighthouse-hero-light-feathered_pgqxl6';
+const LIGHT_HERO_AVIF = `https://res.cloudinary.com/djqw1de3s/image/upload/f_avif,q_auto:good,w_1718,c_limit/${LIGHT_HERO_ASSET}`;
+const LIGHT_HERO_URL = `https://res.cloudinary.com/djqw1de3s/image/upload/f_auto,q_auto:good,w_1718,c_limit/${LIGHT_HERO_ASSET}`;
 
 const SERVICES_META = {
   title: "Web Design & Development Services",
@@ -157,17 +160,21 @@ const ServicesPage: React.FC = () => {
             decoding="async"
             className="services-hero__img services-hero__img--dark"
           />
-          {/* Light: the owner's Photoshop-feathered export (Nov 30, 2026), edges feathered into
-              the champagne ground #FFF6E7, so the CSS masks are off for it (globals.css). Same
-              1718x915 as the previous local file, which stays in public/images for rollback. */}
-          <img
-            src={LIGHT_HERO_URL}
-            alt=""
-            width={1718}
-            height={915}
-            decoding="async"
-            className="services-hero__img services-hero__img--light"
-          />
+          {/* Light: the owner's Photoshop-feathered transparent export, so the CSS masks are off
+              for it (globals.css). Same 1718x915 as the previous local file, which stays in
+              public/images for rollback. `display: contents` keeps <picture> out of the layout,
+              so the <img> sizes against the media box exactly as before. */}
+          <picture style={{ display: 'contents' }}>
+            <source type="image/avif" srcSet={LIGHT_HERO_AVIF} />
+            <img
+              src={LIGHT_HERO_URL}
+              alt=""
+              width={1718}
+              height={915}
+              decoding="async"
+              className="services-hero__img services-hero__img--light"
+            />
+          </picture>
           <span className="services-hero__scrim" />
         </div>
         <motion.div

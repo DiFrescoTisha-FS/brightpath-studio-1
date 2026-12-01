@@ -2044,9 +2044,9 @@ html.light .services-page { background-color: rgb(var(--ground-champagne)); }
 html.light .services-hero__img--dark { display: none; }
 html.light .services-hero__img--light { display: block; }
 
-/* The light photograph is the owner's Photoshop-feathered export: every edge
-   already fades into the champagne ground (#FFF6E7), so the CSS masks are off
-   for it at every width (they would fade it twice). Dark keeps its masks.
+/* The light photograph is the owner's Photoshop-feathered transparent export:
+   every edge already fades out, onto the champagne ground (#FFF6E7), so the CSS
+   masks are off for it at every width (they would fade it twice). Dark keeps its masks.
    Outranks the unscoped `.services-hero__img` masks, including the <1024px
    one. Desktop keeps the light scrim below: the right-hand panel crops the
    image's left side (and its feather) away, and the scrim's leftward dissolve
