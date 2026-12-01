@@ -2,7 +2,6 @@ import axios from "axios";
 import type { AxiosResponseHeaders, RawAxiosResponseHeaders } from "axios";
 import type { Review, WpReviewPost } from "@/types";
 import { normalizeReview, sortReviews } from "./reviewData";
-import { applyReviewPreview, isReviewPreviewActive } from "./reviewPreviewFixture";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || "";
 
@@ -100,8 +99,7 @@ export const fetchReviews = async (): Promise<Review[]> => {
       }
 
       // Text handling, field parsing and ordering live in ./reviewData (pure, unit-tested).
-      const posts = isReviewPreviewActive() ? applyReviewPreview(rawPosts) : rawPosts;
-      return sortReviews(posts.map(normalizeReview));
+      return sortReviews(rawPosts.map(normalizeReview));
     } catch (error: unknown) {
       lastError = error;
       if (axios.isAxiosError(error)) {
