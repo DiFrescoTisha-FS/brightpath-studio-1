@@ -23,9 +23,11 @@ import BrightPathGradientTitle from "@/components/BrightPathGradientTitle";
 import { PageMeta } from "@/components/PageMeta";
 
 // Versioned (v1796090051) so a later re-export under the same ID can be cache-busted (CLAUDE.md
-// item 24). `w_N,c_limit` in one step never upscales (item 26); f_auto serves WebP.
-const LIGHT_HERO_URL = (width: number) =>
-  `https://res.cloudinary.com/djqw1de3s/image/upload/f_auto,q_auto:good,w_${width},c_limit/v1796090051/brightpath/about-page/lighthouse-hero-light-feathered_pgqxl6`;
+// item 24). Full size (1718px, WebP about 40 KB, the previous local file was 57 KB) at every
+// width: `object-fit: cover` draws it about 1,690px wide on a 1440x900 desktop and about 1,490
+// device pixels wide on a 3x phone, so smaller srcset candidates would be upscaled.
+const LIGHT_HERO_URL =
+  'https://res.cloudinary.com/djqw1de3s/image/upload/f_auto,q_auto:good,w_1718,c_limit/v1796090051/brightpath/about-page/lighthouse-hero-light-feathered_pgqxl6';
 
 const SERVICES_META = {
   title: "Web Design & Development Services",
@@ -159,9 +161,7 @@ const ServicesPage: React.FC = () => {
               the champagne ground #FFF6E7, so the CSS masks are off for it (globals.css). Same
               1718x915 as the previous local file, which stays in public/images for rollback. */}
           <img
-            src={LIGHT_HERO_URL(1718)}
-            srcSet={`${LIGHT_HERO_URL(800)} 800w, ${LIGHT_HERO_URL(1200)} 1200w, ${LIGHT_HERO_URL(1718)} 1718w`}
-            sizes="(max-width: 1023px) 100vw, 62vw"
+            src={LIGHT_HERO_URL}
             alt=""
             width={1718}
             height={915}
