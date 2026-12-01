@@ -1,6 +1,6 @@
 # BrightPath Web Studio - Project Context
 
-## Resume Here (updated November 30, 2026 — PR #37 released; The BrightPath Update is live)
+## Resume Here (updated December 1, 2026 — PRs #39 and #40 released; The BrightPath Update is live)
 
 **Current focus:** subscriber acquisition and preparing the **inaugural edition** of The
 BrightPath Update (MailerLite). No application changes are planned for this phase. Each item in
@@ -33,32 +33,41 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   - Real subscribers are being invited. **Never create, delete or edit subscribers** during
     verification. Probe the endpoint only with a malformed request: a 400 means it's on, a 503
     means it's off.
-- **Production now** (verified Nov 30, 2026, after PR #37):
-  - `main` = `08730bc` (merge of PR #37), plus this release-record docs PR, merged with
-    `[skip netlify]` so it builds nothing.
-  - The live deploy is **`6b0dc7348f93d598e14a0442`**, built from `08730bc` (PR #37) and
-    published 2026-11-30 18:58:43 UTC. It is the **current known-good production deploy**
-    (newsletter subscriptions enabled). Verified on production with the real WordPress data
-    (Bridget and Marlene; Robin not yet published), Nov 30:
-    - **Homepage and `/reviews`**, 390/768/1024/1440, both themes:
-      - Bridget then Marlene featured; Bridget's byline is "Founder & CEO • Living Better
-        Life"; Marlene's text is 3 paragraphs, with the sign-off lines separate;
-      - featured cards `#F9FAFB` in light, the unchanged navy gradient in dark;
-      - featured body text upright, the homepage excerpts italic;
-      - both "Read more" links open `/reviews`; contrast 0 failures (homepage 40 measurements,
-        Reviews 44 per theme); no overflow, no console errors;
-      - `?reviews-preview=after` does nothing on production (the fixture is inactive).
+- **Production now** (verified Dec 1, 2026, after PRs #39 and #40):
+  - `main` = `5f7ee52` (merge of PR #40, which includes PR #39's merge `c4f3b4a`), plus this
+    release-record docs PR, merged with `[skip netlify]` so it builds nothing.
+  - The live deploy is **`6b0e354ef3150e32717760ca`**, built from `5f7ee52` and published
+    2026-12-01 02:48:24 UTC. It is the **current known-good production deploy** (newsletter
+    subscriptions enabled). Verified on production, Dec 1 (Chromium unless noted):
+    - **Homepage testimonials (PR #39):** from 768px the three cards' photos, stars, quotes,
+      "Read more", names and bylines line up (0px spread) in both themes at 768/1024/1440;
+      390 keeps the single column; card heights unchanged (441/608/491/412). Reviews page: 3
+      featured (Bridget, Marlene, Robin full width from 1024), real WordPress data only (the
+      preview fixture is gone); `/api/reviews` 157 order 3, 139 order 1, 122 order 2.
+    - **Services flip cards (PR #40, item 34):** 230/230 Chromium checks (emulated iPhone touch,
+      mouse hover/click/leave, keyboard, CTA, reduced motion, all six cards, both themes) and
+      328/328 in Playwright WebKit 18.2 (iPhone 13 and iPad emulation, including quick double
+      taps and the visibility of only the shown face). **Simulated only**; the owner tested the
+      preview on a physical iPhone before approving.
+    - **Services hero (PR #40):** light photo served as AVIF 57 KB (one download in WebKit and
+      Chromium); dark unchanged apart from the softer CSS fade below 1024px.
+    - **Contrast:** homepage testimonials 0 failures (56 per theme); Services flip fronts and
+      hero 0 real failures (the eyebrow reading is the known artefact in item 35).
     - 12 routes × light/dark × 390/768/1440 (72 loads) against the previous production
-      (`6b0d9171…`):
-      - every status, `h1`, newsletter band, separators and featured-review count is unchanged;
-      - console: only the known `fetchPriority` warning on `/social-media` (item 12);
-      - changes, all expected: `/reviews` (the new layout); the homepage is 20px shorter at 390
-        and 1440 (Bridget's byline now fits on one line); a known Portfolio image decode
-        diff;
-    - newsletter function 400 to a malformed request; newsletter and contact forms submitted
-      empty in both themes: validation shown, **no request reached either API**, no
-      subscriber touched.
-  - **Previous known-good:** `6b0d91711c21df357bd5b7ed` (`a35b0bf`, PR #35, published
+      (`6b0dc734…`, measured the same evening): every status (200), page height, `h1`,
+      newsletter band, separator and console entry unchanged (only the known `fetchPriority`
+      warning on `/social-media`, item 12). Pixel changes only where expected: the Services hero
+      (light photo; dark fade at 390/768) plus known decode noise (Portfolio, Reviews, 3px on
+      the homepage).
+    - Newsletter function 400 to a malformed request; newsletter and contact forms submitted
+      empty in both themes: validation shown, **no request reached either API**, no subscriber
+      touched. `/review` still 301 → `/reviews`.
+  - **Previous known-good:** `6b0e3309e24efbc38a91e4d1` (`c4f3b4a`, PR #39 only, published
+    2026-12-01 02:38:47 UTC; homepage alignment checked on the PR #40 preview built on it).
+  - **Older known-good:** `6b0dc7348f93d598e14a0442` (`08730bc`, PR #37, published
+    2026-11-30 18:58:43 UTC), verified Nov 30 (72 loads), and with Robin's review after its
+    publication.
+  - **Older known-good:** `6b0d91711c21df357bd5b7ed` (`a35b0bf`, PR #35, published
     15:09:20 UTC), verified Nov 30 (the Services hero, 72 loads).
   - **Older known-good:** `6b0d32facb3023bdb956ab9c` (`3f97d81`, PR #33, published
     08:26:08 UTC). It was verified Nov 30: all ten Dale Tiffany reels, and 72 loads matching
@@ -69,10 +78,18 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
     previews: TEST group (`…8041`), also with flags `true`, so a PR preview's footer form
     subscribes into **TEST**. Never use a real or final-test address on a preview.
   - **Rollback targets** (`NEWSLETTER-SETUP.md`, "Rollback at any time"):
-    - **immediate:** a problem with PR #37 or a later deploy, newsletter staying on →
-      republish **`6b0d91711c21df357bd5b7ed`** (`a35b0bf`, PR #35; the old review cards come
-      back). If Robin's review is published by then, it will show among the regular review
-      cards until this release is restored. WordPress data is untouched by a rollback;
+    - **immediate:** a problem with PR #40 (flip cards, Services hero photo), newsletter staying
+      on → republish **`6b0e3309e24efbc38a91e4d1`** (`c4f3b4a`, PR #39 only: hover-only flip
+      cards and the previous hero come back);
+    - a problem with PR #39 as well → republish `6b0dc7348f93d598e14a0442` (`08730bc`, PR #37;
+      the homepage "Read more" links unaligned again; Robin stays featured, since that's
+      WordPress data);
+    - before the testimonial release (PR #37) → republish `6b0d91711c21df357bd5b7ed`
+      (`a35b0bf`, PR #35; the old review cards come back, and Robin shows among the regular
+      cards). WordPress data is untouched by any rollback;
+    - **hero photo only:** the previous light photo is still in the repo
+      (`public/images/lighthouse-hero-light.webp`); restoring it is a code change (the `<img>`
+      `src` and the light mask/scrim rules in `globals.css`), not a deploy rollback;
     - before the Services hero corrections (PR #35) → republish `6b0d32facb3023bdb956ab9c`
       (`3f97d81`, PR #33);
     - before the Dale Tiffany reel refresh (PR #33) → republish `6b0d1e8f1c22bd40c61f193a`
@@ -123,11 +140,18 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   refresh (item 31, complete). Ten new reels, each with an owner-approved still generated by
   Cloudinary from its own versioned video (`buildCloudinaryVideoStillUrl`), plus 6 tests
   (127 total).
+- **Shipped Dec 1, 2026: PR #39** (`c4f3b4a`, deploy `6b0e3309…`): homepage testimonial row
+  alignment (CSS subgrid from 768px, `alignRows` on `ReviewCard`, flex fallback under
+  `@supports`) and removal of the `?reviews-preview` fixture (its test replaced by one built
+  on Robin's published post 157; 146 tests).
+- **Shipped Dec 1, 2026: PR #40** (`5f7ee52`, deploy `6b0e354e…`): item 34, the Services
+  phase flip cards (complete; details in item 34), plus the Services hero photo refinements
+  (item 35, "Follow-up, Dec 1").
 - **Shipped Nov 30, 2026: PR #37** (`08730bc`, deploy `6b0dc734…`): the testimonial
   improvements (items 32–33): paragraph-preserving text, the ACF featured flag and display
   order, an optional heading, unrated support, off-white featured cards with upright text, a
-  three-card homepage. **Robin Walsh's review is not yet published** (owner, WordPress steps
-  3–4 in item 33).
+  three-card homepage. Robin Walsh's review was published by the owner on Nov 30 (post 157;
+  `review_date` 18/05/2026) and verified on production.
 - **Shipped Nov 30, 2026: PR #35** (`a35b0bf`, deploy `6b0d9171…`): the Services hero
   corrections (item 35, complete). Below 1024px the lighthouse band follows the copy and shows
   the whole lighthouse. On desktop the finial clears the header by 26px or more: in light at
@@ -163,18 +187,11 @@ BrightPath Update (MailerLite). No application changes are planned for this phas
   reads this site. The Hostinger site `darkslategray-leopard-413935.hostingersite.com` is a
   separate, older installation, not production (item 33).
 - Fuller running log: the Claude auto-memory file `brightpath-state-2026-10.md`.
-- **Current task: Robin Walsh's review.** PR #37 is released (`08730bc`, deploy
-  `6b0dc734…`). Next, in order (owner, Nov 30, 2026):
-  1. **The owner** uploads Robin's headshot and publishes her review on cms. (rating 5,
-     featured, display order 3; item 33, steps 3–4). Then verify production read-only. Then
-     remove the preview fixture in a separate follow-up PR, with approval;
-  2. the **Case Study Visual Refresh** (item 30), which also carries the case-study player
-     accessibility fixes listed there.
-
-  Item 31 (Dale Tiffany reels) is **complete** (PR #33). Item 35 (Services hero) is
-  **complete** (PR #35; the owner moved it ahead of the testimonial PR). Also approved for a
-  separate future PR: the Services phase flip-card cues and accessibility (item 34), on its own
-  branch, with approval.
+- **Current task: none in progress.** PRs #39 and #40 are released and verified (Dec 1, 2026);
+  the production verification report awaits the owner's approval. **Next, only with the
+  owner's approval:** the Dale Tiffany reel replacement (owner, Dec 1, 2026), then the **Case
+  Study Visual Refresh** (item 30, which also carries the case-study player accessibility
+  fixes listed there). Items 31, 33, 34 and 35 are **complete**.
 
 ### Outstanding maintenance (each is its own future session; nothing here is approved yet)
 
@@ -934,7 +951,7 @@ the white hero text and don't hide BrightPath artwork.
         quotes line up. Reviewer names are `h3` (were `h4` under the section `h2`); light mode
         uses `deep-gradient` (the legacy gradient measured 1.84:1), dark keeps `gradient`.
         "Read more" carries `aria-label="Read more from <name>'s review"`.
-      - **Preview fixture:** `src/services/reviewPreviewFixture.ts`. It's active only off the
+      - **Preview fixture (REMOVED in PR #39, Dec 1, 2026):** `src/services/reviewPreviewFixture.ts`. It was active only off the
         production hosts, with `?reviews-preview=after` (kept for the tab; `=off` clears it). It
         applies the planned WordPress state in memory: Bridget 1, Marlene 2, both featured;
         Robin added as featured, rated 5 (confirmed by Robin, Nov 30, 2026), order 3, built from
@@ -1033,8 +1050,15 @@ the white hero text and don't hide BrightPath artwork.
         Reviews 44 per theme); no overflow and no console errors.
       - Production (old code) still shows both reviews correctly, with the new byline.
     - **Step 2 DONE:** PR #37 merged (`08730bc`), production deploy
-      `6b0dc7348f93d598e14a0442`, verified Nov 30, 2026 (see "Production now"). Steps 3–5
-      (Robin) are next, by the owner.
+      `6b0dc7348f93d598e14a0442`, verified Nov 30, 2026.
+    - **Steps 3–5 DONE (Nov 30, 2026):** the owner published Robin's review (post 157, slug
+      `robin-walsh-review`, published 19:44:02 UTC; rating 5, featured, order 3; `review_date`
+      corrected to 18/05/2026). Verified read-only on production: all 11 paragraphs, the
+      approved excerpt and heading, the headshot (pixel-identical to the reference), Bridget →
+      Marlene → Robin. Robin's byline is "Founder • AweStruck Intelligence" (`reviewer_role`
+      "Founder", `reviewer_company` "AweStruck Intelligence"), kept by the owner for consistency.
+    - **Follow-up DONE: PR #39** (`c4f3b4a`, Dec 1, 2026): homepage row alignment and the fixture
+      removal (see "Resume Here").
     - **Publishing sequence (each step with approval):**
       1. **Before merging** (no visible change: the live code ignores the order and flag
          fields): add the two fields; set Bridget's `display_order` to 1; tick Marlene's
@@ -1128,8 +1152,36 @@ the white hero text and don't hide BrightPath artwork.
       4. Dale Tiffany content refresh (item 31).
       5. Case Study Visual Refresh (item 30).
 
-34. **Services "Our Process" phase flip cards: interaction cues and accessibility (investigated
-    Nov 30, 2026; approach APPROVED by the owner for a separate future PR; NOT implemented).**
+34. **Services "Our Process" phase flip cards: interaction cues and accessibility. COMPLETE:
+    released Dec 1, 2026 in PR #40 (`5f7ee52`, production deploy `6b0e354ef3150e32717760ca`),
+    verified on production; the owner tested the preview on a physical iPhone.**
+    - **As built** (`FlipCard.tsx`, `FlipCard.css`):
+      - the shown face is React state (`is-flipped`); one `onClick` on the card container
+        toggles it, so every tap toggles exactly once whichever face is hit mid-turn; mouse
+        hover flips via `pointerenter`/`pointerleave` with `pointerType === 'mouse'` only (no
+        CSS `:hover` flip, so no sticky hover on touch); `touch-action: manipulation`;
+      - cues: "Explore this phase" (front, absolute, 10px above the bottom; front
+        `padding-bottom: 30px`) and "Flip back" (back), real buttons with lucide
+        `RotateCw`/`RotateCcw`; names include the phase (visually hidden); front button
+        `aria-expanded`/`aria-controls`;
+      - hidden face: `aria-hidden`, controls `tabIndex={-1}`, `pointer-events: none`, and
+        `visibility: hidden` switched at 325ms (half of the 650ms turn). **WebKit (Safari, every
+        iOS browser) drew the back face, mirrored, over the front** with `backface-visibility`
+        alone, on production too; the visibility swap fixes it. Focus follows the flip once the
+        new face is visible (340ms, short retry);
+      - "Let's Talk" is one `<Link>` (was `<button>` inside `<Link>`), `stopPropagation`;
+      - focus rings: theme gold on the front; midnight on the dark back, cream on the light back
+        (the CTA ring was midnight on `#846300`, 2.83:1, now cream 5.18:1);
+      - reduced motion: instant swap;
+      - **gold border and glow restored** (owner, Nov 30; reverses the Aug 15 "no glow" for
+        these six cards only): `border: 1px solid hsl(var(--primary) / 0.5)` and
+        `box-shadow: 0 0 8px 0 hsl(var(--primary) / 0.45)` on both faces, the Portfolio card
+        recipe resolved per theme; 3px radius and 220px height unchanged;
+      - removed a per-render `console.log` and the dead `group-hover:rotate-y-180`.
+    - **Known:** Phase 6 at 1024px has a 4px gap between its description and the cue (no
+      overlap). The back titles are blank because `back_card_title` is empty in WordPress.
+    - Evidence: `~/BrightPath-evidence/2026-11-30/item34-flip-cards/` (`preview/`, `webkit/`,
+      sheets); release checks in `../release-pr39-40/`. The original investigation follows.
     Only the six WordPress-driven phase cards (`src/components/ui/FlipCard/FlipCard.tsx`,
     `FlipCard.css`, rendered by `FlipCardContainer` in `ServicesPage.tsx`), not the other
     Services cards.
@@ -1235,6 +1287,32 @@ the white hero text and don't hide BrightPath artwork.
       (light) and 4.43:1 (dark, 1280/1440) on `main` and the branch alike. That's an artefact: the eyebrow's box is 1232px wide and
       runs into the artwork. The glyphs sit on the plain ground at 5.20:1.
     - Evidence: `~/BrightPath-evidence/2026-11-30/item35-services-hero/` (`fix/`; tools in `../tools/`).
+    - **Follow-up, Dec 1, 2026 (PR #40, owner-approved after physical iPhone testing):** the
+      band's top edge under "Let's Talk" read as a hard line.
+      - **Below 1024px, both themes:** the band mask is now a 72px eased top fade plus an 88px
+        eased bottom fade (smoothstep stops), with a narrow ellipse (4.5% × 38% at 79% 40%) that
+        keeps the finial and lantern clear. In effect for **dark** mode.
+      - **Light mode, every width:** the photo is the owner's Photoshop-feathered **transparent**
+        export on Cloudinary, `brightpath/about-page/lighthouse-hero-light-feathered_pgqxl6`,
+        version **`v1796090837`** (1718 × 915, real alpha; an earlier `v1796090051` upload was
+        flattened onto champagne). The `<img>` loads `f_avif,q_auto:good,w_1718,c_limit` (57 KB,
+        alpha kept) and switches once to `f_auto` (transparent WebP 285 KB, lossless on
+        Cloudinary, or PNG) on a decode error. A React-built `<picture>` made Safari download
+        both, so it isn't used. Full size at every width: `cover` draws it about 1,690px wide on
+        a 1440×900 desktop.
+      - Light CSS masks are **off** for that photo at every width
+        (`html.light .services-hero__img--light`); the light scrim is **none below 1024px** (it
+        only paled the rocks); desktop keeps its approved scrim, which blends the left edge the
+        panel crops away (without it, a hard vertical edge).
+      - **Rollback:** `public/images/lighthouse-hero-light.webp` is kept; restoring it means
+        pointing the `<img>` back at it and restoring the light mask/scrim rules (code change).
+      - Measured (steepest row-to-row step, light): phones top edge 5.7 → 3.6–3.7, into "What I
+        Build" 6.6–9.3 → 4.3–5.2; 768 top 4.4 → 2.3, bottom 8.2 → 3.7. Section, band and button
+        positions and page heights unchanged. Dark at 1024/1440 pixel-identical.
+      - At 768px the photo's own side feathers show (a soft-edged picture on champagne, not a
+        full-width band); accepted by the owner.
+      - Evidence: `~/BrightPath-evidence/2026-11-30/hero-feather/` (CSS feather) and
+        `../hero-feathered-photo/` (Photoshop photo).
 
     Original findings and plan:
     - **Pre-existing:** since `fb8b2be` (Aug 15, 2026). Production (`6b09c7be…`) and the PR #31
