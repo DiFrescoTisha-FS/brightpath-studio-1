@@ -26,8 +26,9 @@ import { PageMeta } from "@/components/PageMeta";
 // Versioned (v1796090837 = that upload) so browsers holding an earlier copy fetch this one
 // (CLAUDE.md item 24). Full size at every width: `object-fit: cover` draws it about 1,690px wide
 // on a 1440x900 desktop and about 1,490 device pixels wide on a 3x phone. Transparent WebP stays
-// lossless on Cloudinary (about 285 KB), so AVIF (about 57 KB, alpha kept; Safari 16+, Chrome,
-// Firefox) is offered first; `f_auto` doesn't choose AVIF on this account.
+// lossless on Cloudinary (about 285 KB), so the image loads AVIF (about 57 KB, alpha kept; Safari
+// 16+, Chrome, Firefox) and falls back to `f_auto` (WebP/PNG) only on a decode error; `f_auto`
+// itself doesn't choose AVIF on this account.
 const LIGHT_HERO_ASSET = 'v1796090837/brightpath/about-page/lighthouse-hero-light-feathered_pgqxl6';
 const LIGHT_HERO_AVIF = `https://res.cloudinary.com/djqw1de3s/image/upload/f_avif,q_auto:good,w_1718,c_limit/${LIGHT_HERO_ASSET}`;
 const LIGHT_HERO_URL = `https://res.cloudinary.com/djqw1de3s/image/upload/f_auto,q_auto:good,w_1718,c_limit/${LIGHT_HERO_ASSET}`;
@@ -162,19 +163,20 @@ const ServicesPage: React.FC = () => {
           />
           {/* Light: the owner's Photoshop-feathered transparent export, so the CSS masks are off
               for it (globals.css). Same 1718x915 as the previous local file, which stays in
-              public/images for rollback. `display: contents` keeps <picture> out of the layout,
-              so the <img> sizes against the media box exactly as before. */}
-          <picture style={{ display: 'contents' }}>
-            <source type="image/avif" srcSet={LIGHT_HERO_AVIF} />
-            <img
-              src={LIGHT_HERO_URL}
-              alt=""
-              width={1718}
-              height={915}
-              decoding="async"
-              className="services-hero__img services-hero__img--light"
-            />
-          </picture>
+              public/images for rollback. AVIF first; a browser that can't decode it falls back
+              to WebP/PNG once. (A React-built <picture> made Safari download both files.) */}
+          <img
+            src={LIGHT_HERO_AVIF}
+            onError={(event) => {
+              const img = event.currentTarget;
+              if (img.src !== LIGHT_HERO_URL) img.src = LIGHT_HERO_URL;
+            }}
+            alt=""
+            width={1718}
+            height={915}
+            decoding="async"
+            className="services-hero__img services-hero__img--light"
+          />
           <span className="services-hero__scrim" />
         </div>
         <motion.div
