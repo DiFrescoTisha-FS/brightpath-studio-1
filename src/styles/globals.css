@@ -2044,6 +2044,18 @@ html.light .services-page { background-color: rgb(var(--ground-champagne)); }
 html.light .services-hero__img--dark { display: none; }
 html.light .services-hero__img--light { display: block; }
 
+/* The light photograph is the owner's Photoshop-feathered transparent export:
+   every edge already fades out, onto the champagne ground (#FFF6E7), so the CSS
+   masks are off for it at every width (they would fade it twice). Dark keeps its masks.
+   Outranks the unscoped `.services-hero__img` masks, including the <1024px
+   one. Desktop keeps the light scrim below: the right-hand panel crops the
+   image's left side (and its feather) away, and the scrim's leftward dissolve
+   is what blends that cut edge. */
+html.light .services-hero__img--light {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
 .services-hero__scrim { position: absolute; inset: 0; pointer-events: none; }
 
 html.dark .services-hero__scrim {
@@ -2129,22 +2141,83 @@ html.light .services-body { color: rgba(26, 34, 56, 0.74); }
     width: 100%;
     height: max(16.5rem, 53.4vw);
   }
+  /* Feathered edges (owner, Nov 30, 2026): the old top fade was opaque by 9%
+     (about 24px), which left a visible line where the photo's grey-blue sky
+     met the ground under "Let's Talk". The sky now eases in over 72px and the
+     rocks ease out over 88px into "What I Build" (smoothstep stops, so no
+     visible band). The finial sits only 6.5-12% down the image, inside that
+     feather, so a narrow ellipse over the tower keeps the finial and lantern
+     clear; it is fitted to the roof so no dome of sky shows around it. The
+     tower is about 79% across the band at every width below 1024px. Mask
+     only: no overlay or filter, and desktop is unchanged. */
   .services-hero__img {
     object-position: 70% 0%;
-    -webkit-mask-image: linear-gradient(to bottom,
-      rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 4%, rgba(0,0,0,0.9) 7%, rgba(0,0,0,1) 9%, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image:
+      linear-gradient(to bottom,
+        rgba(0,0,0,0.000) 0px,
+        rgba(0,0,0,0.028) 7px,
+        rgba(0,0,0,0.104) 14px,
+        rgba(0,0,0,0.216) 22px,
+        rgba(0,0,0,0.352) 29px,
+        rgba(0,0,0,0.500) 36px,
+        rgba(0,0,0,0.648) 43px,
+        rgba(0,0,0,0.784) 50px,
+        rgba(0,0,0,0.896) 58px,
+        rgba(0,0,0,0.972) 65px,
+        rgba(0,0,0,1.000) 72px,
+        rgba(0,0,0,1.000) calc(100% - 88px),
+        rgba(0,0,0,0.972) calc(100% - 79px),
+        rgba(0,0,0,0.896) calc(100% - 70px),
+        rgba(0,0,0,0.784) calc(100% - 62px),
+        rgba(0,0,0,0.648) calc(100% - 53px),
+        rgba(0,0,0,0.500) calc(100% - 44px),
+        rgba(0,0,0,0.352) calc(100% - 35px),
+        rgba(0,0,0,0.216) calc(100% - 26px),
+        rgba(0,0,0,0.104) calc(100% - 18px),
+        rgba(0,0,0,0.028) calc(100% - 9px),
+        rgba(0,0,0,0.000) calc(100% - 0px)),
+      radial-gradient(ellipse 4.5% 38% at 79% 40%,
+        #000 0%, #000 50%, rgba(0,0,0,0.5) 75%, rgba(0,0,0,0) 100%);
     -webkit-mask-composite: source-over;
-    mask-image: linear-gradient(to bottom,
-      rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 4%, rgba(0,0,0,0.9) 7%, rgba(0,0,0,1) 9%, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%);
+    mask-image:
+      linear-gradient(to bottom,
+        rgba(0,0,0,0.000) 0px,
+        rgba(0,0,0,0.028) 7px,
+        rgba(0,0,0,0.104) 14px,
+        rgba(0,0,0,0.216) 22px,
+        rgba(0,0,0,0.352) 29px,
+        rgba(0,0,0,0.500) 36px,
+        rgba(0,0,0,0.648) 43px,
+        rgba(0,0,0,0.784) 50px,
+        rgba(0,0,0,0.896) 58px,
+        rgba(0,0,0,0.972) 65px,
+        rgba(0,0,0,1.000) 72px,
+        rgba(0,0,0,1.000) calc(100% - 88px),
+        rgba(0,0,0,0.972) calc(100% - 79px),
+        rgba(0,0,0,0.896) calc(100% - 70px),
+        rgba(0,0,0,0.784) calc(100% - 62px),
+        rgba(0,0,0,0.648) calc(100% - 53px),
+        rgba(0,0,0,0.500) calc(100% - 44px),
+        rgba(0,0,0,0.352) calc(100% - 35px),
+        rgba(0,0,0,0.216) calc(100% - 26px),
+        rgba(0,0,0,0.104) calc(100% - 18px),
+        rgba(0,0,0,0.028) calc(100% - 9px),
+        rgba(0,0,0,0.000) calc(100% - 0px)),
+      radial-gradient(ellipse 4.5% 38% at 79% 40%,
+        #000 0%, #000 50%, rgba(0,0,0,0.5) 75%, rgba(0,0,0,0) 100%);
     mask-composite: add;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
   }
   html.dark .services-hero__scrim {
     background: linear-gradient(to bottom, #0a0f18 0%, rgba(10,15,24,0) 6%),
       linear-gradient(to top, #0a0f18 0%, rgba(10,15,24,0.45) 10%, rgba(10,15,24,0) 26%);
   }
+  /* Light, below 1024px: no scrim. The feathered photo already fades into the
+     champagne ground at the top and bottom of the band, and the old champagne
+     wash (to 26% up from the bottom) only paled the rocks and tower base. */
   html.light .services-hero__scrim {
-    background: linear-gradient(to bottom, rgb(var(--ground-champagne)) 0%, rgb(var(--ground-champagne) / 0) 6%),
-      linear-gradient(to top, rgb(var(--ground-champagne)) 0%, rgb(var(--ground-champagne) / 0.45) 10%, rgb(var(--ground-champagne) / 0) 26%);
+    background: none;
   }
 }
 

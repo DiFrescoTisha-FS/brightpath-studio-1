@@ -29,30 +29,153 @@
   transform: rotateY(180deg);
 }
 
-.flip-card-container:hover .flip-card {
+/* The shown face is React state (`is-flipped`): tap/click, the cue buttons, and mouse hover
+   (pointer enter/leave, mouse only) all set it. No CSS :hover flip, so touch devices can't get a
+   sticky hover. `manipulation` drops double-tap-to-zoom, so a quick second tap flips back. */
+.flip-card-container {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flip-card-container.is-flipped .flip-card {
   transform: rotateY(180deg);
+}
+
+/* Only the shown face takes pointer events: a tap can never reach the hidden
+   face's buttons or "Let's Talk" link, mid-turn included. */
+.flip-card-container:not(.is-flipped) .flip-card-face--back,
+.flip-card-container.is-flipped .flip-card-face--front {
+  pointer-events: none;
+}
+
+/* Don't rely on backface-visibility alone: WebKit (Safari, every iOS browser)
+   drew the back face, mirrored, over the front (measured Nov 30, 2026, on
+   production too). The turned-away face is hidden with `visibility`, switched
+   at the halfway point (325ms of the 650ms turn), when the card is edge-on,
+   so the turn itself looks the same. 340ms in FlipCard.tsx waits for it before
+   moving focus. */
+.flip-card-face--front,
+.flip-card-face--back {
+  transition: visibility 0s linear 325ms;
+}
+
+.flip-card-container:not(.is-flipped) .flip-card-face--back,
+.flip-card-container.is-flipped .flip-card-face--front {
+  visibility: hidden;
+}
+
+/* Both faces are tappable surfaces. */
+.flip-card-face--front,
+.flip-card-face--back {
+  cursor: pointer;
+}
+
+.flip-card-face--back .flip-card-cta {
+  cursor: pointer;
+}
+
+/* Instant swap instead of the 3D turn. */
+@media (prefers-reduced-motion: reduce) {
+  .flip-card,
+  .flip-card-face--front,
+  .flip-card-face--back { transition: none !important; }
 }
 /* ------------------------------------------------------------------
    Card faces — Services redesign.
-   Front adopts the same surface as `.services-card` (hairline border, no
-   glow, 3px radius). Back uses solid brand gold rather than the old
-   yellow-400→yellow-500 gradient, with midnight type on top.
+   Front keeps the `.services-card` surface and 3px radius. Back uses solid
+   brand gold rather than the old yellow-400→yellow-500 gradient, with
+   midnight type on top.
+
+   Gold border and glow (owner, Nov 30, 2026; restores the pre-Aug 15 glow
+   on these six cards only): the Portfolio/Social card recipe,
+   `border-primary/50` + `shadow-glow-primary` (0 0 8px at 0.45). Both use
+   `--primary`, so each theme gets its own single gold (dark #F2C94C, light
+   #846300). On both faces, so it turns with the card and shows without
+   hover. Decorative only; focus rings are separate outlines on the controls.
    ------------------------------------------------------------------ */
+.flip-card-face--front,
+.flip-card-face--back {
+  border: 1px solid hsl(var(--primary) / 0.5);
+  box-shadow: 0 0 8px 0 hsl(var(--primary) / 0.45);
+}
+
 .flip-card-face--front {
   border-radius: 3px;
-  border: 1px solid rgba(242, 201, 76, 0.16);
   background: rgba(19, 28, 46, 0.78);
 }
 
 html.light .flip-card-face--front {
-  /* Decorative hairline in the light theme's single gold. */
-  border: 1px solid rgba(132, 99, 0, 0.2);
   background: rgba(255, 255, 255, 0.82);
 }
 
 .flip-card-face--back {
   border-radius: 3px;
   background: #f2c94c;
+}
+
+/* ------------------------------------------------------------------
+   Cues: "Explore this phase" (front, pinned 10px above the bottom edge, the
+   same place on all six cards) and "Flip back" (back, where the old
+   "Tap to flip back →" line was). Real buttons with a rotate icon.
+   Front: the theme gold (light #846300, dark #F2C94C). Back: the face's
+   label colour (midnight on dark gold, cream on light gold).
+   ------------------------------------------------------------------ */
+.flip-card-container .flip-card-face--front {
+  padding-bottom: 30px;
+}
+
+.flip-card-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0 0.25rem;
+  border-radius: 2px;
+  background: none;
+  font-family: Poppins, sans-serif;
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.flip-card-cue__icon {
+  width: 0.8rem;
+  height: 0.8rem;
+  flex: none;
+}
+
+.flip-card-cue--front {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: hsl(var(--primary));
+}
+
+.flip-card-cue--back {
+  color: #10192b;
+}
+
+html.light .flip-card-cue--back {
+  color: #faf6ef;
+}
+
+/* Focus rings, separate from the decorative glow. Front: theme gold on the
+   card surface. Back: the face's label colour on the gold. */
+.flip-card-cue:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+
+.flip-card-cue--back:focus-visible {
+  outline-color: #10192b;
+}
+
+html.light .flip-card-cue--back:focus-visible,
+html.light .flip-card-cta:focus-visible {
+  outline-color: #faf6ef;
 }
 
 /* The light theme's gold, matching every other gold fill in that theme. The
