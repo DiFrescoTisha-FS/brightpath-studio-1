@@ -22,6 +22,11 @@ import { PhaseCard } from "../types/phaseCard";
 import BrightPathGradientTitle from "@/components/BrightPathGradientTitle";
 import { PageMeta } from "@/components/PageMeta";
 
+// Versioned (v1796090051) so a later re-export under the same ID can be cache-busted (CLAUDE.md
+// item 24). `w_N,c_limit` in one step never upscales (item 26); f_auto serves WebP.
+const LIGHT_HERO_URL = (width: number) =>
+  `https://res.cloudinary.com/djqw1de3s/image/upload/f_auto,q_auto:good,w_${width},c_limit/v1796090051/brightpath/about-page/lighthouse-hero-light-feathered_pgqxl6`;
+
 const SERVICES_META = {
   title: "Web Design & Development Services",
   description: "Websites built around how your business works and what your customers need — from improving the site you have to building something new, with support after launch.",
@@ -150,8 +155,13 @@ const ServicesPage: React.FC = () => {
             decoding="async"
             className="services-hero__img services-hero__img--dark"
           />
+          {/* Light: the owner's Photoshop-feathered export (Nov 30, 2026), edges feathered into
+              the champagne ground #FFF6E7, so the CSS masks are off for it (globals.css). Same
+              1718x915 as the previous local file, which stays in public/images for rollback. */}
           <img
-            src="/images/lighthouse-hero-light.webp"
+            src={LIGHT_HERO_URL(1718)}
+            srcSet={`${LIGHT_HERO_URL(800)} 800w, ${LIGHT_HERO_URL(1200)} 1200w, ${LIGHT_HERO_URL(1718)} 1718w`}
+            sizes="(max-width: 1023px) 100vw, 62vw"
             alt=""
             width={1718}
             height={915}

@@ -2044,6 +2044,18 @@ html.light .services-page { background-color: rgb(var(--ground-champagne)); }
 html.light .services-hero__img--dark { display: none; }
 html.light .services-hero__img--light { display: block; }
 
+/* The light photograph is the owner's Photoshop-feathered export: every edge
+   already fades into the champagne ground (#FFF6E7), so the CSS masks are off
+   for it at every width (they would fade it twice). Dark keeps its masks.
+   Outranks the unscoped `.services-hero__img` masks, including the <1024px
+   one. Desktop keeps the light scrim below: the right-hand panel crops the
+   image's left side (and its feather) away, and the scrim's leftward dissolve
+   is what blends that cut edge. */
+html.light .services-hero__img--light {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
 .services-hero__scrim { position: absolute; inset: 0; pointer-events: none; }
 
 html.dark .services-hero__scrim {
@@ -2201,9 +2213,11 @@ html.light .services-body { color: rgba(26, 34, 56, 0.74); }
     background: linear-gradient(to bottom, #0a0f18 0%, rgba(10,15,24,0) 6%),
       linear-gradient(to top, #0a0f18 0%, rgba(10,15,24,0.45) 10%, rgba(10,15,24,0) 26%);
   }
+  /* Light, below 1024px: no scrim. The feathered photo already fades into the
+     champagne ground at the top and bottom of the band, and the old champagne
+     wash (to 26% up from the bottom) only paled the rocks and tower base. */
   html.light .services-hero__scrim {
-    background: linear-gradient(to bottom, rgb(var(--ground-champagne)) 0%, rgb(var(--ground-champagne) / 0) 6%),
-      linear-gradient(to top, rgb(var(--ground-champagne)) 0%, rgb(var(--ground-champagne) / 0.45) 10%, rgb(var(--ground-champagne) / 0) 26%);
+    background: none;
   }
 }
 
