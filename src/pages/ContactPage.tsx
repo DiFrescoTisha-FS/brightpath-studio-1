@@ -214,8 +214,10 @@ const ContactPage: React.FC = () => {
                 {/* Business Name */}
                 <div className="flex items-center space-x-4">
                   <img
-                    src="/images/brightpath-logo-light.png"
+                    src="/images/brightpath-logo-light.webp"
                     alt="BrightPath Web Studio Logo"
+                    width={536}
+                    height={320}
                     className="h-16 w-auto flex-shrink-0"
                   />
                   <div>
