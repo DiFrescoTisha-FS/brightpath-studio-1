@@ -46,15 +46,17 @@ const Navbar = ({ theme }: NavbarProps) => {
             </div>
           </div>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation. Tighter gaps from 768 to 1023px only: with the wider WebP logo
+              the desktop spacing wrapped "Contact Us" onto two lines there. From lg (1024px)
+              the approved ml-10 / space-x-4 spacing is unchanged. */}
           <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-4">
+            <div className="ml-4 lg:ml-10 flex items-baseline space-x-2 lg:space-x-4">
               <NavLink to="/" end className={desktopLinkClass}>Home</NavLink>
               <NavLink to="/services" className={desktopLinkClass}>Services</NavLink>
               <NavLink to="/about" className={desktopLinkClass}>About</NavLink>
               <NavLink to="/reviews" className={desktopLinkClass}>Reviews</NavLink>
               <NavLink to="/portfolio" className={desktopLinkClass}>Portfolio</NavLink>
-              <Link to="/contact" className="nav-cta">Contact Us</Link>
+              <Link to="/contact" className="nav-cta whitespace-nowrap">Contact Us</Link>
               <ModeToggle />
             </div>
           </div>

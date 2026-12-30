@@ -73,7 +73,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
         <div className="my-4 inline-block">
           <img
             src={cloudinaryAssets.lighthouseGift}
-            alt="Lighthouse logo"
+            alt="Lighthouse figurine, a gift from Edward Almeida"
             className="h-24 w-auto mx-auto rounded-full pb-4 pt-1 border border-primary shadow-glow-primary"
           />
         </div>

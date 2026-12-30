@@ -177,6 +177,7 @@ const AboutPage = () => {
       description:
         "At my graduation, one of my instructors gifted me a lighthouse, symbolizing guidance, resilience, and perseverance. It was a reminder that even in the darkest times, we can find our way forward. This symbol became the foundation for BrightPath Web Studio LLC, inspiring me to help businesses navigate the digital world with confidence and clarity.",
       imageUrl: cloudinaryAssets.lighthouseGift,
+      imageAlt: "Lighthouse figurine, a gift from Edward Almeida",
     },
     {
       title: "Building for Real Businesses",
@@ -188,7 +189,13 @@ const AboutPage = () => {
       title: "How I Approach Every Project",
       description:
         "Start with the business: who its customers are, what they need to do, and where the website can help. Then build what solves it well, with clean, component-based code that's fast, accessible and easy to maintain.",
-      imageUrl: "/images/brightpath-logo-dark.png",
+      // These timeline cards are navy in both themes (inline background below), so the logo
+      // drawn for dark grounds (cream lettering) is the one that stays visible in either theme.
+      imageUrl: "/images/brightpath-logo-dark.webp",
+      imageAlt: "BrightPath Web Studio logo",
+      imageWidth: 439,
+      imageHeight: 262,
+      imageFit: "contain" as const,
     },
   ];
 
@@ -405,8 +412,15 @@ const AboutPage = () => {
                   {/* Card Image */}
                   <img
                     src={event.imageUrl}
-                    alt={event.title}
-                    className="h-32 pt-4 rounded-t-xl object-cover"
+                    alt={"imageAlt" in event ? event.imageAlt : event.title}
+                    {...("imageWidth" in event ? { width: event.imageWidth, height: event.imageHeight } : {})}
+                    className={`h-32 pt-4 rounded-t-xl ${
+                      "imageFit" in event
+                        ? // At least 16px clear of the card's border on narrow cards (768-819px);
+                          // object-contain keeps the logo's proportions inside the same 128px row.
+                          "w-auto max-w-[calc(100%-2rem)] object-contain"
+                        : "object-cover"
+                    }`}
                   />
 
                   <div className="p-4 md:p-8 text-[#F2C94C] text-center">
